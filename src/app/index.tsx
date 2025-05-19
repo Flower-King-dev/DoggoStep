@@ -1,4 +1,6 @@
-import { View, Text, Image, StyleSheet } from 'react-native'
+import { View, Text, Image, ImageBackground, StyleSheet } from 'react-native'
+
+
 
 const Index = (): React.JSX.Element => {
   return (
@@ -11,44 +13,48 @@ const Index = (): React.JSX.Element => {
         </View>
       </View>
 
-      <View>
-
-        <View style={styles.profile}>
-          <View style={styles.profilePictureBox}>
-            <Image />
-          </View>
-          <View style={styles.profileTextBox}>
-            <Text style={styles.profileName}>ユキ</Text>
-            <Text style={styles.profileAgeAndSex}>1歳・女の子</Text>
-          </View>
-        </View>
-
+      <ImageBackground>
         <View>
-          <View style={styles.recordItem}>
-            <View style={styles.recordItemInner}>
-              <View>
-                <Text style={styles.recordItemText}>歩数 : 5,600歩</Text>
-              </View>
-              <View style={styles.recordButtonContainer}>
-                <Text style={styles.recordItemButton}>GET</Text>
-              </View>
+
+          <View style={styles.profile}>
+            <View style={styles.profilePictureBox}>
+              <Image />
+            </View>
+            <View style={styles.profileTextBox}>
+              <Text style={styles.profileName}>ユキ</Text>
+              <Text style={styles.profileAgeAndSex}>1歳・女の子</Text>
             </View>
           </View>
 
-          <View style={styles.recordItem}>
-            <View style={styles.recordItemInner}>
-              <View>
-                <Text style={styles.recordItemText}>消費カロリー : 100kcal</Text>
+          <View>
+            <View style={styles.recordItem}>
+              <View style={styles.recordItemInner}>
+                <View>
+                  <Text style={styles.recordItemText}>歩数 : 5,600歩</Text>
+                </View>
+                <View style={styles.recordItemButton}>
+                  <Text style={styles.recordItemButtonLabel}>GET</Text>
+                </View>
               </View>
             </View>
+
+            <View style={styles.recordItem}>
+              <View style={styles.recordItemInner}>
+                <View>
+                  <Text style={styles.recordItemText}>消費カロリー : 100kcal</Text>
+                </View>
+              </View>
+            </View>
+
           </View>
 
+          <View style={styles.circleButtonContainer}>
+            <View style={styles.circleButton}>
+              <Text style={styles.circleButtonLabel}>START</Text>
+            </View>
+          </View>
         </View>
-
-        <View>
-          <Text>Start</Text>
-        </View>
-      </View>
+      </ImageBackground>
     </View>
   )
 }
@@ -121,7 +127,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24
   },
-  recordButtonContainer: {
+  recordItemButton: {
     width: 72,
     height: 32,
     borderColor: '#919191',
@@ -130,9 +136,32 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center'
   },
-  recordItemButton: {
+  recordItemButtonLabel: {
     fontSize: 16,
     lineHeight: 24
+  },
+  circleButtonContainer: {
+    paddingVertical: 36,
+    alignItems: 'center'
+  },
+  circleButton: {
+    width: 184,
+    height: 184,
+    borderRadius: 92,
+    backgroundColor: '#F48C66',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: .25,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 8
+  },
+  circleButtonLabel: {
+    color: '#fff',
+    fontSize: 32,
+    lineHeight: 40,
+    letterSpacing: 2
   }
 })
 

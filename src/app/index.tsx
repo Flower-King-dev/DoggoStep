@@ -3,10 +3,11 @@ import { View, Text, Image, StyleSheet } from 'react-native'
 const Index = (): React.JSX.Element => {
   return (
     <View style={styles.container}>
-      <View>
-        <View>
-          <Text>DoggoStep</Text>
-          <Text>ポイント</Text>
+
+      <View style={styles.header}>
+        <View style={styles.headerInner}>
+          <Text style={styles.headerTitle}>DoggoStep</Text>
+          <Text style={styles.headerRight}>ポイント</Text>
         </View>
       </View>
 
@@ -49,9 +50,29 @@ const Index = (): React.JSX.Element => {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    justifyContent: 'center',
+    flex: 1
+  },
+  header: {
+    backgroundColor: '#F48C66',
+    height: 112,
+    justifyContent: 'flex-end'
+  },
+  headerInner: {
     alignItems: 'center'
+  },
+  headerTitle: {
+    marginBottom: 8,
+    fontSize: 24,
+    lineHeight: 32,
+    fontWeight: 'bold',
+    color: '#fff'
+  },
+  headerRight: {
+    position: 'absolute',
+    right: 16,
+    bottom: 8,
+    lineHeight: 24,
+    color: '#fff'
   }
 })
 

@@ -1,24 +1,28 @@
 import { View, Text, Image, ImageBackground, StyleSheet } from 'react-native'
 
-
+import bgImage from '../../assets/home-bg.png'
+import profilePic from '../../assets/profile-pic.png'
+import Header from '../componets/Header'
+import CircleButton from '../componets/CircleButton'
 
 const Index = (): React.JSX.Element => {
   return (
     <View style={styles.container}>
 
-      <View style={styles.header}>
-        <View style={styles.headerInner}>
-          <Text style={styles.headerTitle}>DoggoStep</Text>
-          <Text style={styles.headerRight}>ポイント</Text>
-        </View>
-      </View>
+      <Header />
 
-      <ImageBackground>
+      <ImageBackground
+        source={bgImage}
+        style={styles.bg}
+      >
         <View>
 
           <View style={styles.profile}>
             <View style={styles.profilePictureBox}>
-              <Image />
+              <Image
+                source={profilePic}
+                style={styles.profilePicture}
+              />
             </View>
             <View style={styles.profileTextBox}>
               <Text style={styles.profileName}>ユキ</Text>
@@ -48,10 +52,8 @@ const Index = (): React.JSX.Element => {
 
           </View>
 
-          <View style={styles.circleButtonContainer}>
-            <View style={styles.circleButton}>
-              <Text style={styles.circleButtonLabel}>START</Text>
-            </View>
+          <View style={styles.bottomContainer}>
+            <CircleButton>START</CircleButton>
           </View>
         </View>
       </ImageBackground>
@@ -63,27 +65,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1
   },
-  header: {
-    backgroundColor: '#F48C66',
-    height: 112,
-    justifyContent: 'flex-end'
-  },
-  headerInner: {
-    alignItems: 'center'
-  },
-  headerTitle: {
-    marginBottom: 8,
-    fontSize: 24,
-    lineHeight: 32,
-    fontWeight: 'bold',
-    color: '#fff'
-  },
-  headerRight: {
-    position: 'absolute',
-    right: 16,
-    bottom: 8,
-    lineHeight: 24,
-    color: '#fff'
+  bg: {
+    flex: 1
   },
   profile: {
     flexDirection: 'row',
@@ -91,11 +74,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 32
   },
   profilePictureBox: {
+    marginRight: 40
+  },
+  profilePicture: {
     width: 160,
     height: 160,
-    borderRadius: 80,
-    backgroundColor: '#D9D9D9',
-    marginRight: 40
+    borderRadius: 80
+
   },
   profileTextBox: {
     justifyContent: 'center'
@@ -140,28 +125,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24
   },
-  circleButtonContainer: {
+  bottomContainer: {
     paddingVertical: 36,
     alignItems: 'center'
-  },
-  circleButton: {
-    width: 184,
-    height: 184,
-    borderRadius: 92,
-    backgroundColor: '#F48C66',
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOpacity: .25,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 8
-  },
-  circleButtonLabel: {
-    color: '#fff',
-    fontSize: 32,
-    lineHeight: 40,
-    letterSpacing: 2
   }
 })
 

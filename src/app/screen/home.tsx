@@ -45,7 +45,7 @@ const Home = (): React.JSX.Element => {
           </View>
 
           <View style={styles.bottomContainer}>
-            <CircleButton>START</CircleButton>
+            <CircleButton buttonLabel='START' />
           </View>
         </View>
       </ImageBackground>

@@ -1,0 +1,42 @@
+import { View, StyleSheet } from "react-native"
+
+import Header from "../../componets/Header"
+import RewardItem from "../../componets/RewardItem"
+import InviteItem from "../../componets/InviteItem"
+
+const Reward = (): React.JSX.Element => {
+  return (
+    <View style={styles.container}>
+      <Header />
+      <View style={styles.listContainer}>
+        <RewardItem
+          text='ログイン : 3日目'
+          desc='連続3日ログイン中'
+          buttonLabel='GET'
+        />
+        <RewardItem
+          text='CM視聴'
+          desc='あと5回'
+          buttonLabel='GET'
+        />
+        <RewardItem
+          text='今日の歩数 : 5600歩'
+          desc='あと11回'
+          buttonLabel='GET'
+        />
+        <InviteItem />
+      </View>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1
+  },
+  listContainer: {
+    paddingHorizontal: 20
+  }
+})
+
+export default Reward

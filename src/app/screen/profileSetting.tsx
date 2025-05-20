@@ -4,6 +4,7 @@ import DropDownPicker from 'react-native-dropdown-picker'
 import DateTimePicker from '@react-native-community/datetimepicker'
 
 import Header from '../../componets/Header'
+import CommonButton from '../../componets/CommonButton'
 
 const ProfileSetting = (): React.JSX.Element => {
   const [open, setOpen] = useState(false)
@@ -71,6 +72,18 @@ const ProfileSetting = (): React.JSX.Element => {
               onChange={selectedCalendar}
             />
           </View>
+        </View>
+
+        <View>
+          <CommonButton
+            label='保存'
+            style={{ marginBottom: 24}}
+          />
+          <CommonButton
+            label='キャンセル'
+            style={{ backgroundColor: '#ACACAB' }
+            }
+          />
         </View>
 
       </View>

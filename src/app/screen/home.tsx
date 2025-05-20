@@ -72,7 +72,6 @@ const styles = StyleSheet.create({
     width: 160,
     height: 160,
     borderRadius: 80
-
   },
   profileTextBox: {
     justifyContent: 'center'

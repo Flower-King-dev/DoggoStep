@@ -5,7 +5,7 @@ const Header = (): React.JSX.Element => {
     <View style={styles.header}>
       <View style={styles.headerInner}>
         <Text style={styles.headerTitle}>DoggoStep</Text>
-        <Text style={styles.headerRight}>ポイント</Text>
+        <Text style={styles.headerRight}>5,200 P</Text>
       </View>
     </View>
   )
@@ -32,7 +32,8 @@ const styles = StyleSheet.create({
     right: 16,
     bottom: 8,
     lineHeight: 24,
-    color: '#fff'
+    color: '#fff',
+    fontWeight: 'bold'
   }
 })
 

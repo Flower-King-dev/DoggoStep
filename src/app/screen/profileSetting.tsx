@@ -1,6 +1,7 @@
-import { View, Text, TextInput, StyleSheet } from 'react-native'
+import { View, Text, TextInput, StyleSheet, Platform, TouchableOpacity } from 'react-native'
 import { useState } from 'react'
 import DropDownPicker from 'react-native-dropdown-picker'
+import DateTimePicker from '@react-native-community/datetimepicker'
 
 import Header from '../../componets/Header'
 
@@ -11,6 +12,14 @@ const ProfileSetting = (): React.JSX.Element => {
     { label : '男の子', value: 'boy' },
     { label : '女の子', value: 'girl' }
   ])
+  const [date, setDate] = useState(new Date())
+  const [show, setShow] = useState(false)
+
+  const selectedCalendar = (event: any, selectedDate: any) => {
+    const currentDate = selectedDate || date
+    setShow(Platform.OS === 'ios')
+    setDate(currentDate)
+  }
 
   return (
     <View style={styles.container}>
@@ -48,6 +57,18 @@ const ProfileSetting = (): React.JSX.Element => {
               setValue={setValue}
               setItems={setItems}
               placeholder='性別を選択'
+            />
+          </View>
+          <View>
+            <Text>誕生日</Text>
+            <TouchableOpacity onPress={() => setShow(true)}>
+              <Text>日付を選択</Text>
+            </TouchableOpacity>
+            <DateTimePicker
+              value={date}
+              mode='date'
+              display='default'
+              onChange={selectedCalendar}
             />
           </View>
         </View>

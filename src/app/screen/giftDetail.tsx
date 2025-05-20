@@ -2,6 +2,7 @@ import { View, ScrollView, Text, StyleSheet } from "react-native"
 
 import Header from "../../componets/Header"
 import PointBox from "../../componets/PointBox"
+import CommonButton from "../../componets/CommonButton"
 
 const GiftDetail = (): React.JSX.Element => {
   return (
@@ -63,9 +64,19 @@ const GiftDetail = (): React.JSX.Element => {
             <Text style={styles.giftRequirePoint}>必要ポイント : 12,000 P</Text>
           </View>
           <View style={styles.bottomContainer}>
-            <View style={styles.commonButton}>
-              <Text style={styles.commonButtonLabel}>交換する</Text>
-            </View>
+            <CommonButton
+              label='交換する'
+              style={{
+                shadowColor: '#000',
+                shadowOpacity: 0.25,
+                shadowOffset: {
+                  width: 4,
+                  height: 4
+                },
+                shadowRadius: 8,
+                elevation: 4
+              }}
+            />
           </View>
         </View>
       </ScrollView>
@@ -129,27 +140,6 @@ const styles = StyleSheet.create({
   bottomContainer: {
     alignItems: 'center',
     marginBottom: 32
-  },
-  commonButton: {
-    width: 160,
-    height: 56,
-    backgroundColor: '#F48C66',
-    borderRadius: 28,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.25,
-    shadowOffset: {
-      width: 4,
-      height: 4
-    },
-    shadowRadius: 20
-  },
-  commonButtonLabel: {
-    fontSize: 20,
-    lineHeight: 32,
-    fontWeight: 'bold',
-    color: '#fff'
   }
 })
 

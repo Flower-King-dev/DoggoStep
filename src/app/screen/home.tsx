@@ -10,7 +10,12 @@ const Home = (): React.JSX.Element => {
   return (
     <View style={styles.container}>
 
-      <Header />
+      <Header
+        title='DoggoStep'
+        rightText='5,200 P'
+        isRightText
+        isLeftText={false}
+      />
 
       <ImageBackground
         source={bgImage}

@@ -1,11 +1,21 @@
 import { View, Text, StyleSheet } from 'react-native'
 
-const Header = (): React.JSX.Element => {
+interface Props {
+  title: string
+  rightText?: string | React.JSX.Element
+  leftText?: string
+  isRightText: boolean
+  isLeftText: boolean
+}
+
+const Header = (props: Props): React.JSX.Element => {
+  const { title, rightText, leftText, isRightText, isLeftText } = props
   return (
     <View style={styles.header}>
       <View style={styles.headerInner}>
-        <Text style={styles.headerTitle}>DoggoStep</Text>
-        <Text style={styles.headerRight}>5,200 P</Text>
+        {isLeftText ? <Text style={styles.headerLeft}>{leftText}</Text> : <></>}
+        {isRightText ? <Text style={styles.headerRight}>{rightText}</Text> : <></>}
+        <Text style={styles.headerTitle}>{title}</Text>
       </View>
     </View>
   )
@@ -19,6 +29,14 @@ const styles = StyleSheet.create({
   },
   headerInner: {
     alignItems: 'center'
+  },
+  headerLeft: {
+    position: 'absolute',
+    left: 16,
+    bottom: 8,
+    lineHeight: 24,
+    color: '#fff',
+    fontWeight: 'bold'
   },
   headerTitle: {
     marginBottom: 8,

@@ -7,7 +7,12 @@ import InviteItem from "../../componets/InviteItem"
 const Reward = (): React.JSX.Element => {
   return (
     <View style={styles.container}>
-      <Header />
+      <Header
+        title='DoggoStep'
+        rightText='5,200 P'
+        isRightText
+        isLeftText={false}
+      />
       <View style={styles.listContainer}>
         <RewardItem
           text='ログイン : 3日目'

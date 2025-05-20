@@ -1,7 +1,7 @@
 import { Redirect } from "expo-router"
 
 const Index = (): React.JSX.Element => {
-  return <Redirect href="screen/home" />
+  return <Redirect href="screen/setting" />
 }
 
 export default Index

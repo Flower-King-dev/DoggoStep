@@ -40,7 +40,8 @@ const Home = (): React.JSX.Element => {
             <RecordItem
               text='歩数 : 5600歩'
               isButton
-              buttonLabel='GET'
+              buttonLabel='獲得画面へ'
+              style={{ width: 104 }}
             />
             <RecordItem
               text='消費カロリー : 300kcal'

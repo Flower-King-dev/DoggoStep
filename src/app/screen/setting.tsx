@@ -1,14 +1,25 @@
 import { View, Text, Image, StyleSheet } from 'react-native'
+import { Feather } from '@expo/vector-icons'
 
 import Header from '../../componets/Header'
 import profilePic from '../../../assets/profile-pic.png'
+
+const settingIcon = (): React.JSX.Element => {
+  return (
+    <Feather
+      name='settings'
+      size={24}
+      color='#FFFFFF'
+    />
+  )
+}
 
 const Setting = (): React.JSX.Element => {
   return (
     <View style={styles.container}>
       <Header
         title='設定'
-        rightText='設定'
+        rightText={settingIcon()}
         isRightText
         isLeftText={false}
       />

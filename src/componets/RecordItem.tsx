@@ -1,13 +1,14 @@
-import { View, Text, StyleSheet } from "react-native"
+import { View, Text, StyleSheet, type ViewStyle } from "react-native"
 
 interface Props {
   text: string
   isButton: boolean
-  buttonLabel?: string
+  buttonLabel?: string,
+  style?: ViewStyle
 }
 
 const RecordItem = (props: Props): React.JSX.Element => {
-  const { text, isButton, buttonLabel } = props
+  const { text, isButton, buttonLabel, style } = props
   return (
     <View style={styles.recordItem}>
       <View style={styles.recordItemInner}>
@@ -15,7 +16,7 @@ const RecordItem = (props: Props): React.JSX.Element => {
           <Text style={styles.recordItemText}>{text}</Text>
         </View>
         {isButton ?
-          <View style={styles.recordItemButton}>
+          <View style={[styles.recordItemButton, style]}>
             <Text style={styles.recordItemButtonLabel}>{buttonLabel}</Text>
           </View>
           :

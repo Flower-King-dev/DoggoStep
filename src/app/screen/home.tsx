@@ -50,7 +50,7 @@ const Home = (): React.JSX.Element => {
           </View>
 
           <View style={styles.bottomContainer}>
-            <CircleButton buttonLabel='START' />
+            <CircleButton>START</CircleButton>
           </View>
         </View>
       </ImageBackground>

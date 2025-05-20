@@ -1,14 +1,14 @@
 import { View, Text, StyleSheet } from "react-native"
 
 interface Props {
-  buttonLabel: string
+  children: string
 }
 
 const CircleButton = (props: Props): React.JSX.Element => {
-  const { buttonLabel } = props
+  const { children } = props
   return (
     <View style={styles.circleButton}>
-      <Text style={styles.circleButtonLabel}>{buttonLabel}</Text>
+      <Text style={styles.circleButtonLabel}>{children}</Text>
     </View>
   )
 }

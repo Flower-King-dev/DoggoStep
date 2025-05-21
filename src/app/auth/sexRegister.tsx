@@ -64,7 +64,10 @@ const SexRegister = (): React.JSX.Element => {
       lineHeight: 48,
       fontWeight: 'bold',
       color: '#FFFFFF',
-      marginBottom: 40
+      marginBottom: 40,
+      textShadowColor: '#000000',
+      textShadowOffset: { width: 0, height: 1 },
+      textShadowRadius: 1
     },
     select: {
       height: 48,

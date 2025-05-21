@@ -47,7 +47,10 @@ const NameRegister = (): React.JSX.Element => {
       fontSize: 32,
       lineHeight: 48,
       fontWeight: 'bold',
-      color: '#FFFFFF'
+      color: '#FFFFFF',
+      textShadowColor: '#000000',
+      textShadowOffset: { width: 0, height: 1 },
+      textShadowRadius: 1
     },
     input: {
       height: 48,

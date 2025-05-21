@@ -1,6 +1,6 @@
 import { View, Text, TextInput, ImageBackground, StyleSheet, Image } from 'react-native'
 
-import bgImage from '../../../assets/login-bg.png'
+import bgImage from '../../../assets/login-signup-bg.png'
 import logo from '../../../assets/logo.png'
 import CommonButton from '../../componets/CommonButton'
 
@@ -24,12 +24,14 @@ const Login = (): React.JSX.Element => {
               autoCapitalize="none"
               autoCorrect={false}
               keyboardType="email-address"
+              textContentType='emailAddress'
             />
             <TextInput
               style={styles.input}
               placeholder="パスワード"
               autoCapitalize="none"
               secureTextEntry
+              textContentType='password'
             />
           </View>
           <View style={styles.buttonContainer}>

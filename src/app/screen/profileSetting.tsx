@@ -7,6 +7,7 @@ import { useState } from 'react'
 import DropDownPicker from 'react-native-dropdown-picker'
 import DateTimePickerModal from 'react-native-modal-datetime-picker'
 import * as ImagePicker from 'expo-image-picker'
+import { Feather } from '@expo/vector-icons'
 
 import Header from '../../componets/Header'
 import CommonButton from '../../componets/CommonButton'
@@ -71,9 +72,15 @@ const ProfileSetting = (): React.JSX.Element => {
 
         <View style={styles.imageContainer}>
           <TouchableOpacity style={styles.imageButton} onPress={pickImage}>
-            {image && (
+            {image ?
               <Image source={{ uri: image }} style={styles.image} />
-            )}
+              :
+              <Feather
+                name='camera'
+                size={64}
+                color='#FFFFFF'
+              />
+            }
           </TouchableOpacity>
         </View>
 
@@ -150,7 +157,9 @@ const styles = StyleSheet.create({
     width: 160,
     height: 160,
     borderRadius: 80,
-    backgroundColor: '#D9D9D9'
+    backgroundColor: '#D9D9D9',
+    justifyContent: 'center',
+    alignItems: 'center'
   },
   image : {
     width: 160,

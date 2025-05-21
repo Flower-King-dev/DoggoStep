@@ -1,27 +1,61 @@
-import { View, Text, TextInput, StyleSheet, Platform, TouchableOpacity } from 'react-native'
+import {
+  View, Text, StyleSheet,
+  TextInput, Platform, TouchableOpacity,
+  Alert, Image
+} from 'react-native'
 import { useState } from 'react'
 import DropDownPicker from 'react-native-dropdown-picker'
-import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker'
+import DateTimePickerModal from 'react-native-modal-datetime-picker'
+import * as ImagePicker from 'expo-image-picker'
 
 import Header from '../../componets/Header'
 import CommonButton from '../../componets/CommonButton'
 
 const ProfileSetting = (): React.JSX.Element => {
+  // 画像選択関連
+  const [image, setImage] = useState<string | null>(null)
   // 性別の選択関連
-  const [open, setOpen] = useState(false)
-  const [value, setValue] = useState(null)
+  const [open, setOpen] = useState<boolean>(false)
+  const [value, setValue] = useState<string | null>(null)
   const [items, setItems] = useState([
     { label : '男の子', value: 'boy' },
     { label : '女の子', value: 'girl' }
   ])
   // 誕生日の選択関連
-  const [date, setDate] = useState(new Date())
-  const [show, setShow] = useState(false)
+  const [isDatePickerVisible, setDatePickerVisible] = useState<boolean>(false)
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null)
 
-  const selectedCalendar = (_event: DateTimePickerEvent, selectedDate?: Date) => {
-    const currentDate = selectedDate || date
-    setShow(Platform.OS === 'ios')
-    setDate(currentDate)
+  const handleConfirmDate = (date: Date) => {
+    setSelectedDate(date)
+    setDatePickerVisible(false)
+  }
+
+  // 画像選択
+  const pickImage = async () => {
+    // 画像選択の権限を取得
+    if (Platform.OS !== 'web') {
+      const { status } = await ImagePicker.getMediaLibraryPermissionsAsync()
+      // 未許可ならリクエスト
+      if (status !== 'granted') {
+        const { status: newStatus } =
+          await ImagePicker.requestMediaLibraryPermissionsAsync()
+        if (newStatus !== 'granted') {
+          Alert.alert('画像ライブラリへのアクセスが拒否されました。')
+          return
+        }
+      }
+    }
+    // 許可されていれば、ピッカーを表示
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: 'images',
+      allowsEditing: true,
+      aspect: [4, 4],
+      quality: 1
+    })
+    if (!result.canceled) {
+      // 画像が選択された場合、stateに保存
+      setImage(result.assets[0].uri)
+    }
   }
 
   return (
@@ -35,23 +69,25 @@ const ProfileSetting = (): React.JSX.Element => {
 
       <View>
 
-        <View>
-          <View>
-
-          </View>
+        <View style={styles.imageContainer}>
+          <TouchableOpacity style={styles.imageButton} onPress={pickImage}>
+            {image && (
+              <Image source={{ uri: image }} style={styles.image} />
+            )}
+          </TouchableOpacity>
         </View>
 
-        <View>
-          <View>
-            <Text>名前</Text>
-            <TextInput placeholder='ユキ' />
+        <View style={styles.profileInfoContainer}>
+          <View style={styles.profileInfoEachBox}>
+            <Text style={styles.profileInfoLabel}>名前</Text>
+            <TextInput style={styles.profileInfoTextInput} placeholder='ユキ' />
           </View>
-          <View>
-            <Text>犬種</Text>
-            <TextInput placeholder='柴犬' />
+          <View style={styles.profileInfoEachBox}>
+            <Text style={styles.profileInfoLabel}>犬種</Text>
+            <TextInput style={styles.profileInfoTextInput} placeholder='柴犬' />
           </View>
-          <View>
-            <Text>性別</Text>
+          <View style={styles.profileInfoEachBox}>
+            <Text style={styles.profileInfoLabel}>性別</Text>
             <DropDownPicker
               open={open}
               value={value}
@@ -60,25 +96,26 @@ const ProfileSetting = (): React.JSX.Element => {
               setValue={setValue}
               setItems={setItems}
               placeholder='性別を選択'
+              style={styles.profileInfoSexSelect}
             />
           </View>
-          <View>
-            <Text>誕生日</Text>
-            <TouchableOpacity onPress={() => setShow(true)}>
-              {show ? <></> : <Text>日付を選択</Text>}
+          <View style={styles.profileInfoEachBox}>
+            <Text style={styles.profileInfoLabel}>誕生日</Text>
+            <TouchableOpacity style={styles.profileInfoDateSelectButton} onPress={() => setDatePickerVisible(true)}>
+              <Text style={styles.profileInfoDateSelect}>
+                {selectedDate ? selectedDate.toLocaleDateString() : '日付を選択'}
+              </Text>
             </TouchableOpacity>
-            {show && (
-              <DateTimePicker
-                value={date}
-                mode='date'
-                display='default'
-                onChange={selectedCalendar}
-              />
-            )}
+            <DateTimePickerModal
+              isVisible={isDatePickerVisible}
+              mode='date'
+              onConfirm={handleConfirmDate}
+              onCancel={() => setDatePickerVisible(false)}
+            />
           </View>
         </View>
 
-        <View>
+        <View style={styles.bottomContainer}>
           <CommonButton
             label='保存'
             style={{ marginBottom: 24}}
@@ -98,7 +135,67 @@ const ProfileSetting = (): React.JSX.Element => {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1
+    flex: 1,
+    paddingBottom: 32
+  },
+  imageContainer: {
+    marginTop: 24,
+    marginBottom: 16,
+    alignItems: 'center'
+  },
+  imageButton: {
+    width: 160,
+    height: 160,
+    borderRadius: 80,
+    backgroundColor: '#D9D9D9'
+  },
+  image : {
+    width: 160,
+    height: 160,
+    borderRadius: 80
+  },
+  profileInfoContainer: {
+    paddingHorizontal: 32
+  },
+  profileInfoEachBox: {
+    marginBottom: 16,
+    justifyContent: 'center'
+  },
+  profileInfoLabel: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: 'bold',
+    marginBottom: 8
+  },
+  profileInfoTextInput: {
+    height: 48,
+    borderWidth: 1,
+    borderColor: '#D9D9D9',
+    borderRadius: 8,
+    paddingHorizontal: 16,
+    fontSize: 16
+  },
+  profileInfoSexSelect: {
+    height: 48,
+    borderWidth: 1,
+    borderColor: '#D9D9D9',
+    borderRadius: 8,
+    paddingHorizontal: 16
+  },
+  profileInfoDateSelectButton:{
+    height: 48,
+    borderWidth: 1,
+    borderColor: '#D9D9D9',
+    borderRadius: 8,
+    paddingHorizontal: 16,
+    justifyContent: 'center'
+  },
+  profileInfoDateSelect: {
+    fontSize: 16
+  },
+  bottomContainer: {
+    paddingTop: 8,
+    alignItems: 'center'
   }
 })
 

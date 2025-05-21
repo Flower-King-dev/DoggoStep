@@ -1,0 +1,78 @@
+import { View, Text, ImageBackground, StyleSheet } from 'react-native'
+import DropDownPicker from 'react-native-dropdown-picker'
+import { useState } from 'react'
+
+import bgImage from '../../../assets/sex-register-bg.png'
+import CommonButton from '../../componets/CommonButton'
+
+const NameRegister = (): React.JSX.Element => {
+  const [open, setOpen] = useState<boolean>(false)
+  const [value, setValue] = useState<string | null>(null)
+  const [items, setItems] = useState([
+    { label : '男の子', value: 'boy' },
+    { label : '女の子', value: 'girl' }
+  ])
+
+  return (
+    <View style={styles.container}>
+      <ImageBackground
+        source={bgImage}
+        style={styles.bg}
+        resizeMode="cover"
+      >
+        <View style={styles.mainContainer}>
+          <Text style={styles.title}>ワンちゃんの性別</Text>
+          <DropDownPicker
+              open={open}
+              value={value}
+              items={items}
+              setOpen={setOpen}
+              setValue={setValue}
+              setItems={setItems}
+              placeholder='性別を選択'
+              style={styles.select}
+            />
+          <CommonButton
+            label="次へ"
+          />
+        </View>
+
+      </ImageBackground>
+    </View>
+  )
+}
+
+  const styles = StyleSheet.create({
+    container: {
+      flex: 1
+    },
+    bg: {
+      flex: 1
+    },
+    mainContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: 32
+    },
+    title: {
+      fontSize: 32,
+      lineHeight: 48,
+      fontWeight: 'bold',
+      color: '#FFFFFF',
+      marginBottom: 40
+    },
+    select: {
+      height: 48,
+      width: '100%',
+      borderWidth: 1,
+      borderColor: '#D9D9D9',
+      borderRadius: 10,
+      paddingHorizontal: 16,
+      backgroundColor: '#fff',
+      fontSize: 16,
+      marginBottom: 40
+    }
+  })
+
+  export default NameRegister

@@ -1,0 +1,85 @@
+import { View, Text, TouchableOpacity, ImageBackground, StyleSheet } from 'react-native'
+import { useState } from 'react'
+import DateTimePickerModal from 'react-native-modal-datetime-picker'
+
+import bgImage from '../../../assets/birthday-register-bg.png'
+import CommonButton from '../../componets/CommonButton'
+
+const BirthdayRegister = (): React.JSX.Element => {
+  const [isDatePickerVisible, setDatePickerVisible] = useState<boolean>(false)
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null)
+
+  const handleConfirmDate = (date: Date) => {
+    setSelectedDate(date)
+    setDatePickerVisible(false)
+  }
+  return (
+    <View style={styles.container}>
+      <ImageBackground
+        source={bgImage}
+        style={styles.bg}
+        resizeMode="cover"
+      >
+        <View style={styles.mainContainer}>
+          <Text style={styles.title}>ワンちゃんの誕生日</Text>
+          <TouchableOpacity
+            style={styles.dateButton}
+            onPress={() => setDatePickerVisible(true)}
+          >
+            <Text style={styles.dateSelect}>
+              {selectedDate ? selectedDate.toLocaleDateString() : '日付を選択'}
+            </Text>
+          </TouchableOpacity>
+            <DateTimePickerModal
+              isVisible={isDatePickerVisible}
+              mode='date'
+              onConfirm={handleConfirmDate}
+              onCancel={() => setDatePickerVisible(false)}
+            />
+          <CommonButton
+            label="次へ"
+          />
+        </View>
+
+      </ImageBackground>
+    </View>
+  )
+}
+
+  const styles = StyleSheet.create({
+    container: {
+      flex: 1
+    },
+    bg: {
+      flex: 1
+    },
+    mainContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: 32
+    },
+    title: {
+      fontSize: 32,
+      lineHeight: 48,
+      fontWeight: 'bold',
+      color: '#FFFFFF'
+    },
+    dateButton: {
+      height: 48,
+      width: '100%',
+      borderWidth: 1,
+      borderColor: '#D9D9D9',
+      borderRadius: 10,
+      paddingHorizontal: 16,
+      justifyContent: 'center',
+      backgroundColor: '#fff',
+      marginTop: 40,
+      marginBottom: 40
+    },
+    dateSelect: {
+      fontSize: 16
+    }
+  })
+
+  export default BirthdayRegister

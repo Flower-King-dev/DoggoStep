@@ -101,7 +101,10 @@ const ProfileSetting = (): React.JSX.Element => {
           </View>
           <View style={styles.profileInfoEachBox}>
             <Text style={styles.profileInfoLabel}>誕生日</Text>
-            <TouchableOpacity style={styles.profileInfoDateSelectButton} onPress={() => setDatePickerVisible(true)}>
+            <TouchableOpacity
+              style={styles.profileInfoDateSelectButton}
+              onPress={() => setDatePickerVisible(true)}
+            >
               <Text style={styles.profileInfoDateSelect}>
                 {selectedDate ? selectedDate.toLocaleDateString() : '日付を選択'}
               </Text>

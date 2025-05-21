@@ -1,11 +1,11 @@
 import { View, Text, ImageBackground, StyleSheet } from 'react-native'
-import DropDownPicker from 'react-native-dropdown-picker'
 import { useState } from 'react'
+import DropDownPicker from 'react-native-dropdown-picker'
 
 import bgImage from '../../../assets/sex-register-bg.png'
 import CommonButton from '../../componets/CommonButton'
 
-const NameRegister = (): React.JSX.Element => {
+const SexRegister = (): React.JSX.Element => {
   const [open, setOpen] = useState<boolean>(false)
   const [value, setValue] = useState<string | null>(null)
   const [items, setItems] = useState([
@@ -75,4 +75,4 @@ const NameRegister = (): React.JSX.Element => {
     }
   })
 
-  export default NameRegister
+  export default SexRegister

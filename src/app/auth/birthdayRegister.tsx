@@ -39,6 +39,10 @@ const BirthdayRegister = (): React.JSX.Element => {
           <CommonButton
             label="次へ"
           />
+          <CommonButton
+            label="戻る"
+            style={{ backgroundColor: '#ACACAB', marginTop: 16 }}
+          />
         </View>
 
       </ImageBackground>

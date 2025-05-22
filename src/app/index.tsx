@@ -1,7 +1,19 @@
-import { Redirect } from "expo-router"
+import { Redirect, router } from "expo-router"
+import { onAuthStateChanged } from "firebase/auth"
+import { useEffect } from "react"
+
+import { auth } from "../config"
 
 const Index = (): React.JSX.Element => {
-  return <Redirect href="auth/signup" />
+  useEffect(() => {
+    onAuthStateChanged(auth, (user) => {
+      if (user !== null) {
+        router.replace("/(tabs)/home")
+      }
+    })
+  }, [])
+
+  return <Redirect href="auth/login" />
 }
 
 export default Index

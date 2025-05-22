@@ -3,6 +3,7 @@ import {
   ImageBackground, Image,
   StyleSheet
 } from 'react-native'
+import { Link } from 'expo-router'
 
 import bgImage from '../../../assets/login-signup-bg.png'
 import logo from '../../../assets/logo.png'
@@ -46,9 +47,11 @@ const Login = (): React.JSX.Element => {
           </View>
           <View style={styles.bottomContainer}>
             <Text style={styles.bottomText}>会員登録はまだですか？</Text>
-            <TouchableOpacity>
-              <Text style={styles.bottomLink}>サインアップはこちら</Text>
-            </TouchableOpacity>
+            <Link href='/auth/signup' asChild>
+              <TouchableOpacity>
+                <Text style={styles.bottomLink}>サインアップはこちら</Text>
+              </TouchableOpacity>
+            </Link>
           </View>
         </View>
       </ImageBackground>

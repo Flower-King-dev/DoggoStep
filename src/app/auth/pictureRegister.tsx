@@ -5,9 +5,19 @@ import {
 import { useState } from 'react'
 import * as ImagePicker from 'expo-image-picker'
 import { Feather } from '@expo/vector-icons'
+import { router } from 'expo-router'
 
 import bgImage from '../../../assets/picture-register-bg.png'
 import CommonButton from '../../componets/CommonButton'
+
+const handleRegisterPress = (): void => {
+  // 画像登録
+  router.push('/screen/home')
+}
+
+const handleBackPress = (): void => {
+  router.back()
+}
 
 const PictureRegister = (): React.JSX.Element => {
   const [image, setImage] = useState<string | null>(null)
@@ -62,10 +72,12 @@ const PictureRegister = (): React.JSX.Element => {
           </TouchableOpacity>
           <CommonButton
             label="登録する"
+            onPress={handleRegisterPress}
           />
           <CommonButton
             label="戻る"
             style={{ backgroundColor: '#ACACAB', marginTop: 16 }}
+            onPress={handleBackPress}
           />
         </View>
 

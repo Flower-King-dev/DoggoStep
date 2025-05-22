@@ -1,6 +1,7 @@
 import { View, Text, ImageBackground, StyleSheet } from 'react-native'
 import { useState } from 'react'
 import DropDownPicker from 'react-native-dropdown-picker'
+import { router } from 'expo-router'
 
 import bgImage from '../../../assets/sex-register-bg.png'
 import CommonButton from '../../componets/CommonButton'
@@ -12,6 +13,14 @@ const SexRegister = (): React.JSX.Element => {
     { label : '男の子', value: 'boy' },
     { label : '女の子', value: 'girl' }
   ])
+
+  const handleNextPress = (): void => {
+    // 性別の登録
+    router.push('/auth/birthdayRegister')
+  }
+  const handleBackPress = (): void => {
+    router.back()
+  }
 
   return (
     <View style={styles.container}>
@@ -34,10 +43,12 @@ const SexRegister = (): React.JSX.Element => {
             />
           <CommonButton
             label="次へ"
+            onPress={handleNextPress}
           />
           <CommonButton
             label="戻る"
             style={{ backgroundColor: '#ACACAB', marginTop: 16 }}
+            onPress={handleBackPress}
           />
         </View>
 

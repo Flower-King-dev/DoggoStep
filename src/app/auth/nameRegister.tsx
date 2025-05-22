@@ -1,7 +1,13 @@
 import { View, Text, TextInput, ImageBackground, StyleSheet } from 'react-native'
+import { router } from 'expo-router'
 
 import bgImage from '../../../assets/name-register-bg.png'
 import CommonButton from '../../componets/CommonButton'
+
+const handlePress = (): void => {
+  // 名前の登録
+  router.push('/auth/sexRegister')
+}
 
 const NameRegister = (): React.JSX.Element => {
   return (
@@ -22,6 +28,7 @@ const NameRegister = (): React.JSX.Element => {
           />
           <CommonButton
             label="次へ"
+            onPress={handlePress}
           />
         </View>
 

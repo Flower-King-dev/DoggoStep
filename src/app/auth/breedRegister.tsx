@@ -1,7 +1,17 @@
 import { View, Text, TextInput, ImageBackground, StyleSheet } from 'react-native'
+import { router } from 'expo-router'
 
 import bgImage from '../../../assets/breed-register-bg.png'
 import CommonButton from '../../componets/CommonButton'
+
+const handleNextPress = (): void => {
+  // 犬種の登録
+  router.push('/auth/pictureRegister')
+}
+
+const handleBackPress = (): void => {
+  router.back()
+}
 
 const BreedRegister = (): React.JSX.Element => {
   return (
@@ -22,10 +32,12 @@ const BreedRegister = (): React.JSX.Element => {
           />
           <CommonButton
             label="次へ"
+            onPress={handleNextPress}
           />
           <CommonButton
             label="戻る"
             style={{ backgroundColor: '#ACACAB', marginTop: 16 }}
+            onPress={handleBackPress}
           />
         </View>
 

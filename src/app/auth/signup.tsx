@@ -3,11 +3,16 @@ import {
   ImageBackground, Image,
   StyleSheet
 } from 'react-native'
-import { Link } from 'expo-router'
+import { Link, router } from 'expo-router'
 
 import bgImage from '../../../assets/login-signup-bg.png'
 import logo from '../../../assets/logo.png'
 import CommonButton from '../../componets/CommonButton'
+
+const handlePress = (): void => {
+  // 会員登録
+  router.push('/auth/nameRegister')
+}
 
 const Signup = (): React.JSX.Element => {
   return (
@@ -43,6 +48,7 @@ const Signup = (): React.JSX.Element => {
             <CommonButton
               label="登録"
               style={{ marginBottom: 32 }}
+              onPress={handlePress}
             />
           </View>
           <View style={styles.bottomContainer}>

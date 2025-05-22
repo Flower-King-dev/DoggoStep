@@ -1,9 +1,19 @@
 import { View, Text, TouchableOpacity, ImageBackground, StyleSheet } from 'react-native'
 import { useState } from 'react'
 import DateTimePickerModal from 'react-native-modal-datetime-picker'
+import { router } from 'expo-router'
 
 import bgImage from '../../../assets/birthday-register-bg.png'
 import CommonButton from '../../componets/CommonButton'
+
+const handleNextPress = (): void => {
+  // 誕生日の登録
+  router.push('/auth/breedRegister')
+}
+
+const handleBackPress = (): void => {
+  router.back()
+}
 
 const BirthdayRegister = (): React.JSX.Element => {
   const [isDatePickerVisible, setDatePickerVisible] = useState<boolean>(false)
@@ -38,10 +48,12 @@ const BirthdayRegister = (): React.JSX.Element => {
             />
           <CommonButton
             label="次へ"
+            onPress={handleNextPress}
           />
           <CommonButton
             label="戻る"
             style={{ backgroundColor: '#ACACAB', marginTop: 16 }}
+            onPress={handleBackPress}
           />
         </View>
 

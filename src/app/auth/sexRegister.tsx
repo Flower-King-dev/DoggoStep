@@ -1,4 +1,4 @@
-import { View, Text, ImageBackground, StyleSheet } from 'react-native'
+import { View, Text, ImageBackground, StyleSheet, Alert } from 'react-native'
 import { useState } from 'react'
 import DropDownPicker from 'react-native-dropdown-picker'
 import { router } from 'expo-router'
@@ -19,6 +19,7 @@ import CommonButton from '../../componets/CommonButton'
         router.push('/auth/birthdayRegister')
       })
       .catch((error) => {
+        Alert.alert('エラー', '性別の登録に失敗しました。')
         console.error(error)
       })
 

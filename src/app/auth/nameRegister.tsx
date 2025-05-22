@@ -1,4 +1,4 @@
-import { View, Text, TextInput, ImageBackground, StyleSheet } from 'react-native'
+import { View, Text, TextInput, ImageBackground, StyleSheet, Alert } from 'react-native'
 import { router } from 'expo-router'
 import { doc, updateDoc } from 'firebase/firestore'
 import { useState } from 'react'
@@ -18,6 +18,7 @@ const handlePress = (name: string): void => {
       router.push('/auth/sexRegister')
     })
     .catch((error) => {
+      Alert.alert('エラー', '名前の登録に失敗しました。')
       console.error(error)
     })
 }

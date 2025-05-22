@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, ImageBackground, StyleSheet } from 'react-native'
+import { View, Text, TouchableOpacity, ImageBackground, StyleSheet, Alert } from 'react-native'
 import { useState } from 'react'
 import DateTimePickerModal from 'react-native-modal-datetime-picker'
 import { router } from 'expo-router'
@@ -19,6 +19,7 @@ const handleNextPress = (birthday: Date): void => {
       router.push('/auth/breedRegister')
     })
     .catch((error) => {
+      Alert.alert('エラー', '誕生日の登録に失敗しました。')
       console.error(error)
     })
 }

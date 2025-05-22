@@ -1,4 +1,4 @@
-import { View, Text, TextInput, ImageBackground, StyleSheet } from 'react-native'
+import { View, Text, TextInput, ImageBackground, StyleSheet, Alert } from 'react-native'
 import { router } from 'expo-router'
 import { useState } from 'react'
 import { doc, updateDoc } from 'firebase/firestore'
@@ -18,6 +18,7 @@ const handleNextPress = (breed: string): void => {
       router.push('/auth/pictureRegister')
     })
     .catch((error) => {
+      Alert.alert('エラー', '犬種の登録に失敗しました。')
       console.error(error)
     })
 }

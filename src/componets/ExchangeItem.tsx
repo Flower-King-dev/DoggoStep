@@ -76,6 +76,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF'
   },
   exchangeItemDesc: {
+    width: '90%',
     fontSize: 12,
     lineHeight: 16,
     color: '#FFFFFF'

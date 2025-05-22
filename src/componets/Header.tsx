@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native'
 interface Props {
   title: string
   rightText?: string | React.JSX.Element
-  leftText?: string
+  leftText?: string | React.JSX.Element
   isRightText: boolean
   isLeftText: boolean
   onPress?: () => void

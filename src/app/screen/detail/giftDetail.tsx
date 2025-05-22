@@ -1,9 +1,20 @@
 import { View, ScrollView, Text, StyleSheet } from "react-native"
 import { router } from "expo-router"
+import { Ionicons } from "@expo/vector-icons"
 
 import Header from "../../../componets/Header"
 import PointBox from "../../../componets/PointBox"
 import CommonButton from "../../../componets/CommonButton"
+
+const backIcon = (): React.JSX.Element => {
+  return (
+    <Ionicons
+      name='chevron-back'
+      size={24}
+      color='#FFFFFF'
+    />
+  )
+}
 
 const handlePress = (): void => {
   // ギフト交換処理
@@ -19,7 +30,7 @@ const GiftDetail = (): React.JSX.Element => {
     <View style={styles.container}>
       <Header
         title='DoggoStep'
-        leftText='戻る'
+        leftText={backIcon()}
         isLeftText
         isRightText={false}
         onPress={handleBackPress}

@@ -1,19 +1,29 @@
 import {
   View, Text, TextInput, TouchableOpacity,
   ImageBackground, Image,
-  StyleSheet
+  StyleSheet, Alert
 } from 'react-native'
 import { Link, router } from 'expo-router'
 import { useState } from 'react'
+import { signInWithEmailAndPassword } from 'firebase/auth'
 
+import { auth } from '../../config'
 import bgImage from '../../../assets/login-signup-bg.png'
 import logo from '../../../assets/logo.png'
 import CommonButton from '../../componets/CommonButton'
 
-const handlePress = (): void => {
+const handlePress = (email: string, password: string): void => {
   // ログイン
-  router.replace('/(tabs)/home')
-}
+  signInWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      console.log('ユーザーID:', userCredential.user.uid)
+      router.replace('/(tabs)/home')
+    })
+    .catch((error) => {
+      console.log(error)
+      Alert.alert('エラー', 'ログインに失敗しました。')
+    })
+  }
 
 const Login = (): React.JSX.Element => {
   const [email, setEmail] = useState<string>('')
@@ -55,7 +65,7 @@ const Login = (): React.JSX.Element => {
             <CommonButton
               label="ログイン"
               style={{ marginBottom: 32 }}
-              onPress={handlePress}
+              onPress={() => handlePress(email, password)}
             />
           </View>
           <View style={styles.bottomContainer}>

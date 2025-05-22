@@ -6,8 +6,9 @@ import {
 import { Link, router } from 'expo-router'
 import { useState } from 'react'
 import { createUserWithEmailAndPassword } from 'firebase/auth'
+import { doc, setDoc } from 'firebase/firestore'
 
-import { auth } from '../../config'
+import { auth, db } from '../../config'
 import bgImage from '../../../assets/login-signup-bg.png'
 import logo from '../../../assets/logo.png'
 import CommonButton from '../../componets/CommonButton'
@@ -15,11 +16,29 @@ import CommonButton from '../../componets/CommonButton'
 const handlePress = (email: string, password: string): void => {
   // 会員登録
   console.log('Email:', email)
-  console.log('Password:', password)
   createUserWithEmailAndPassword(auth, email, password)
     .then((userCredential) => {
-      console.log('User registered:', userCredential.user.uid)
-      router.replace('/auth/nameRegister')
+      const userId = userCredential.user.uid
+      const ref = doc(db, 'users', userId)
+      setDoc(ref, {
+        email,
+        name: '',
+        sex: '',
+        birthday: null,
+        breed: '',
+        profilePicture: '',
+        stepCount: 0,
+        calorieCount: 0,
+        point: 0
+      })
+        .then(() => {
+          console.log('ユーザー登録完了')
+          router.replace('/auth/nameRegister')
+        })
+        .catch((error) => {
+          console.error(error)
+          Alert.alert('エラー', 'データベースの登録に失敗しました。')
+        })
     })
     .catch((error) => {
       console.log(error)

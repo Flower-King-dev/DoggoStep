@@ -1,15 +1,30 @@
 import { View, Text, TextInput, ImageBackground, StyleSheet } from 'react-native'
 import { router } from 'expo-router'
+import { collection, addDoc } from 'firebase/firestore'
+import { useState } from 'react'
 
+import { db, auth } from '../../config'
 import bgImage from '../../../assets/name-register-bg.png'
 import CommonButton from '../../componets/CommonButton'
 
-const handlePress = (): void => {
+const handlePress = (name: string): void => {
   // 名前の登録
-  router.push('/auth/sexRegister')
+  if (auth.currentUser === null) { return}
+  const ref = collection(db, `users/${auth.currentUser.uid}`)
+  addDoc(ref, {
+    name
+  })
+    .then(() => {
+      console.log('名前登録完了')
+      router.push('/auth/sexRegister')
+    })
+    .catch((error) => {
+      console.error(error)
+    })
 }
 
 const NameRegister = (): React.JSX.Element => {
+  const [name, setName] = useState<string>('')
   return (
     <View style={styles.container}>
       <ImageBackground
@@ -25,10 +40,12 @@ const NameRegister = (): React.JSX.Element => {
             autoCapitalize="none"
             autoCorrect={false}
             textContentType='name'
+            value={name}
+            onChangeText={(text) => setName(text)}
           />
           <CommonButton
             label="次へ"
-            onPress={handlePress}
+            onPress={() => handlePress(name)}
           />
         </View>
 

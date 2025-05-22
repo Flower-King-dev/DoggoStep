@@ -7,6 +7,10 @@ import Header from '../../componets/Header'
 import RecordItem from '../../componets/RecordItem'
 import CircleButton from '../../componets/CircleButton'
 
+const handlePress = (): void => {
+
+}
+
 const Home = (): React.JSX.Element => {
   return (
     <View style={styles.container}>
@@ -54,7 +58,7 @@ const Home = (): React.JSX.Element => {
           </View>
 
           <View style={styles.bottomContainer}>
-            <CircleButton>START</CircleButton>
+            <CircleButton onPress={handlePress}>START</CircleButton>
           </View>
         </View>
       </ImageBackground>

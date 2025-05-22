@@ -2,12 +2,13 @@ import { Text, TouchableOpacity, StyleSheet } from "react-native"
 
 interface Props {
   children: string
+  onPress?: () => void
 }
 
 const CircleButton = (props: Props): React.JSX.Element => {
-  const { children } = props
+  const { children, onPress } = props
   return (
-    <TouchableOpacity style={styles.circleButton}>
+    <TouchableOpacity onPress={onPress} style={styles.circleButton}>
       <Text style={styles.circleButtonLabel}>{children}</Text>
     </TouchableOpacity>
   )

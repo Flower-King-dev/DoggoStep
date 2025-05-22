@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet } from 'react-native'
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native'
 
 interface Props {
   title: string
@@ -13,8 +13,20 @@ const Header = (props: Props): React.JSX.Element => {
   return (
     <View style={styles.header}>
       <View style={styles.headerInner}>
-        {isLeftText ? <Text style={styles.headerLeft}>{leftText}</Text> : <></>}
-        {isRightText ? <Text style={styles.headerRight}>{rightText}</Text> : <></>}
+        {isLeftText ?
+          <TouchableOpacity style={styles.headerLeft}>
+            <Text style={styles.headerLeftText}>{leftText}</Text>
+          </TouchableOpacity>
+          :
+          <></>
+        }
+        {isRightText ?
+          <TouchableOpacity style={styles.headerRight}>
+            <Text style={styles.headerRightText}>{rightText}</Text>
+          </TouchableOpacity>
+          :
+          <></>
+        }
         <Text style={styles.headerTitle}>{title}</Text>
       </View>
     </View>
@@ -33,7 +45,9 @@ const styles = StyleSheet.create({
   headerLeft: {
     position: 'absolute',
     left: 16,
-    bottom: 8,
+    bottom: 8
+  },
+  headerLeftText: {
     lineHeight: 24,
     color: '#fff',
     fontWeight: 'bold'
@@ -48,7 +62,9 @@ const styles = StyleSheet.create({
   headerRight: {
     position: 'absolute',
     right: 16,
-    bottom: 8,
+    bottom: 8
+  },
+  headerRightText: {
     lineHeight: 24,
     color: '#fff',
     fontWeight: 'bold'

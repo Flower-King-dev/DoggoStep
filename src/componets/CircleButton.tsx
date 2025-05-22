@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet } from "react-native"
+import { Text, TouchableOpacity, StyleSheet } from "react-native"
 
 interface Props {
   children: string
@@ -7,9 +7,9 @@ interface Props {
 const CircleButton = (props: Props): React.JSX.Element => {
   const { children } = props
   return (
-    <View style={styles.circleButton}>
+    <TouchableOpacity style={styles.circleButton}>
       <Text style={styles.circleButtonLabel}>{children}</Text>
-    </View>
+    </TouchableOpacity>
   )
 }
 

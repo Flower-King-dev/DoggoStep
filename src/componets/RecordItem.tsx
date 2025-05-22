@@ -1,4 +1,7 @@
-import { View, Text, StyleSheet, type ViewStyle } from "react-native"
+import {
+  View, Text, TouchableOpacity,
+  StyleSheet, type ViewStyle
+} from "react-native"
 
 interface Props {
   text: string
@@ -16,9 +19,9 @@ const RecordItem = (props: Props): React.JSX.Element => {
           <Text style={styles.recordItemText}>{text}</Text>
         </View>
         {isButton ?
-          <View style={[styles.recordItemButton, style]}>
+          <TouchableOpacity style={[styles.recordItemButton, style]}>
             <Text style={styles.recordItemButtonLabel}>{buttonLabel}</Text>
-          </View>
+          </TouchableOpacity>
           :
           <></>
         }

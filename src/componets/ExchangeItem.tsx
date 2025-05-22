@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet } from 'react-native'
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native'
 
 interface Props {
   name: string
@@ -9,7 +9,7 @@ interface Props {
 const Exchange = (props: Props): React.JSX.Element => {
   const { name, desc, requirePoint } = props
   return (
-    <View style={styles.exchangeItem}>
+    <TouchableOpacity style={styles.exchangeItem}>
       <View style={styles.exchangeItemPictureBox}>
         <View></View>
       </View>
@@ -36,7 +36,7 @@ const Exchange = (props: Props): React.JSX.Element => {
           {requirePoint.toLocaleString()} P
         </Text>
       </View>
-    </View>
+    </TouchableOpacity>
   )
 }
 

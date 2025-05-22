@@ -1,4 +1,4 @@
-import { View, Text, Image, StyleSheet } from 'react-native'
+import { View, Text, TouchableOpacity, Image, StyleSheet } from 'react-native'
 import { Feather } from '@expo/vector-icons'
 
 import Header from '../../componets/Header'
@@ -26,7 +26,7 @@ const Setting = (): React.JSX.Element => {
       <View style={styles.mainContainer}>
 
         <View style={styles.profileContainer}>
-          <View style={styles.profileBox}>
+          <TouchableOpacity style={styles.profileBox}>
             <View style={styles.profileTopBox}>
               <View style={styles.profilePictureBox}>
                 <Image
@@ -49,7 +49,7 @@ const Setting = (): React.JSX.Element => {
                 <Text style={styles.profileBottomText}>柴犬</Text>
               </View>
             </View>
-          </View>
+          </TouchableOpacity>
         </View>
 
       </View>

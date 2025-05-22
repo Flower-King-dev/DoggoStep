@@ -1,4 +1,8 @@
-import { View, Text, TextInput, ImageBackground, StyleSheet, Image } from 'react-native'
+import {
+  View, Text, TextInput, TouchableOpacity,
+  ImageBackground, Image,
+  StyleSheet
+} from 'react-native'
 
 import bgImage from '../../../assets/login-signup-bg.png'
 import logo from '../../../assets/logo.png'
@@ -42,7 +46,9 @@ const Login = (): React.JSX.Element => {
           </View>
           <View style={styles.bottomContainer}>
             <Text style={styles.bottomText}>会員登録はまだですか？</Text>
-            <Text style={styles.bottomLink}>サインアップはこちら</Text>
+            <TouchableOpacity>
+              <Text style={styles.bottomLink}>サインアップはこちら</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </ImageBackground>

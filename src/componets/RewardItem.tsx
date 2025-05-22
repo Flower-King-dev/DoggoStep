@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet } from "react-native"
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native"
 
 interface Props {
   text: string
@@ -14,9 +14,9 @@ const RewardItem = (props: Props): React.JSX.Element => {
         <Text style={styles.rewardItemText}>{text}</Text>
         <Text style={styles.rewardItemDesc}>{desc}</Text>
       </View>
-      <View style={styles.rewardItemButton}>
+      <TouchableOpacity style={styles.rewardItemButton}>
         <Text style={styles.rewardItemButtonLabel}>{buttonLabel}</Text>
-      </View>
+      </TouchableOpacity>
     </View>
   )
 }

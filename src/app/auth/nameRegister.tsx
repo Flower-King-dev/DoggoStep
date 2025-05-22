@@ -1,6 +1,6 @@
 import { View, Text, TextInput, ImageBackground, StyleSheet } from 'react-native'
 import { router } from 'expo-router'
-import { collection, addDoc } from 'firebase/firestore'
+import { doc, updateDoc } from 'firebase/firestore'
 import { useState } from 'react'
 
 import { db, auth } from '../../config'
@@ -10,8 +10,8 @@ import CommonButton from '../../componets/CommonButton'
 const handlePress = (name: string): void => {
   // 名前の登録
   if (auth.currentUser === null) { return}
-  const ref = collection(db, `users/${auth.currentUser.uid}`)
-  addDoc(ref, {
+  const ref = doc(db, 'users', auth.currentUser.uid)
+  updateDoc(ref, {
     name
   })
     .then(() => {

@@ -29,7 +29,7 @@ const Setting = (): React.JSX.Element => {
         <View style={styles.profileContainer}>
           <TouchableOpacity
             style={styles.profileBox}
-            onPress={() => router.push('/screen/profileSetting')}
+            onPress={() => router.push('/screen/detail/profileSetting')}
           >
             <View style={styles.profileTopBox}>
               <View style={styles.profilePictureBox}>

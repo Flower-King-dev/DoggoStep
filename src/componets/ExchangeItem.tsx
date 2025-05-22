@@ -10,7 +10,7 @@ interface Props {
 const ExchangeItem = (props: Props): React.JSX.Element => {
   const { name, desc, requirePoint } = props
   return (
-    <Link href='/screen/giftDetail' asChild>
+    <Link href='/screen/detail/giftDetail' asChild>
       <TouchableOpacity style={styles.exchangeItem}>
         <View style={styles.exchangeItemPictureBox}>
           <View></View>

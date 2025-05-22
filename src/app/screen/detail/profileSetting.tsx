@@ -10,8 +10,8 @@ import * as ImagePicker from 'expo-image-picker'
 import { Feather } from '@expo/vector-icons'
 import { router } from 'expo-router'
 
-import Header from '../../componets/Header'
-import CommonButton from '../../componets/CommonButton'
+import Header from '../../../componets/Header'
+import CommonButton from '../../../componets/CommonButton'
 
 const handleSavePress = (): void => {
   // プロフィールの変更を保存

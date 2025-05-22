@@ -1,9 +1,9 @@
 import { View, ScrollView, Text, StyleSheet } from "react-native"
 import { router } from "expo-router"
 
-import Header from "../../componets/Header"
-import PointBox from "../../componets/PointBox"
-import CommonButton from "../../componets/CommonButton"
+import Header from "../../../componets/Header"
+import PointBox from "../../../componets/PointBox"
+import CommonButton from "../../../componets/CommonButton"
 
 const handlePress = (): void => {
   // ギフト交換処理

@@ -2,9 +2,9 @@ import { View, ScrollView, Text, StyleSheet } from "react-native"
 import { router } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
 
-import Header from "../../../componets/Header"
-import PointBox from "../../../componets/PointBox"
-import CommonButton from "../../../componets/CommonButton"
+import Header from "../../componets/Header"
+import PointBox from "../../componets/PointBox"
+import CommonButton from "../../componets/CommonButton"
 
 const backIcon = (): React.JSX.Element => {
   return (
@@ -36,7 +36,7 @@ const GiftDetail = (): React.JSX.Element => {
         onPress={handleBackPress}
       />
       <ScrollView>
-        <PointBox style={{ paddingTop: 32, paddingBottom: 32 }} />
+        <PointBox style={{ paddingTop: 24, paddingBottom: 16 }} />
 
         <View style={styles.giftContainer}>
           <View style={styles.giftNameBox}>

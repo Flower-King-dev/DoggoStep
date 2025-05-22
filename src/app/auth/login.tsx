@@ -12,7 +12,7 @@ import CommonButton from '../../componets/CommonButton'
 
 const handlePress = (): void => {
   // ログイン
-  router.replace('/screen/home')
+  router.replace('/(tabs)/home')
 }
 
 const Login = (): React.JSX.Element => {

@@ -1,16 +1,17 @@
-import { View, Text, StyleSheet, type ViewStyle } from 'react-native'
+import { Text, TouchableOpacity, StyleSheet, type ViewStyle } from 'react-native'
 
 interface Props {
-  label: string,
+  label: string
   style?: ViewStyle
+  onPress?: () => void
 }
 
 const CommonButton = (props: Props): React.JSX.Element => {
-  const { label, style } = props
+  const { label, style, onPress } = props
   return (
-    <View style={[styles.commonButton, style]}>
+    <TouchableOpacity onPress={onPress} style={[styles.commonButton, style]}>
       <Text style={styles.commonButtonLabel}>{label}</Text>
-    </View>
+    </TouchableOpacity>
   )
 }
 const styles = StyleSheet.create({

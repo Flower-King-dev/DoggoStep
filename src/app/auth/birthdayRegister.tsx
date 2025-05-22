@@ -2,13 +2,25 @@ import { View, Text, TouchableOpacity, ImageBackground, StyleSheet } from 'react
 import { useState } from 'react'
 import DateTimePickerModal from 'react-native-modal-datetime-picker'
 import { router } from 'expo-router'
+import { doc, updateDoc } from 'firebase/firestore'
 
+import { db, auth } from '../../config'
 import bgImage from '../../../assets/birthday-register-bg.png'
 import CommonButton from '../../componets/CommonButton'
 
-const handleNextPress = (): void => {
+const handleNextPress = (birthday: Date): void => {
   // 誕生日の登録
-  router.push('/auth/breedRegister')
+  if (auth.currentUser === null) { return }
+  const ref = doc(db, 'users', auth.currentUser.uid)
+  updateDoc(ref, {
+    birthday
+  })
+    .then(() => {
+      router.push('/auth/breedRegister')
+    })
+    .catch((error) => {
+      console.error(error)
+    })
 }
 
 const handleBackPress = (): void => {
@@ -48,7 +60,7 @@ const BirthdayRegister = (): React.JSX.Element => {
             />
           <CommonButton
             label="次へ"
-            onPress={handleNextPress}
+            onPress={() => handleNextPress(selectedDate as Date)}
           />
           <CommonButton
             label="戻る"

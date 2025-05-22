@@ -8,20 +8,12 @@ import { db, auth } from '../../config'
 import bgImage from '../../../assets/sex-register-bg.png'
 import CommonButton from '../../componets/CommonButton'
 
-const SexRegister = (): React.JSX.Element => {
-  const [open, setOpen] = useState<boolean>(false)
-  const [value, setValue] = useState<string | null>(null)
-  const [items, setItems] = useState([
-    { label : '男の子', value: '男の子' },
-    { label : '女の子', value: '女の子' }
-  ])
-
-  const handleNextPress = (): void => {
+  const handleNextPress = (sex: string): void => {
     // 性別の登録
     if (auth.currentUser === null) { return }
     const ref = doc(db, 'users', auth.currentUser.uid)
     updateDoc(ref, {
-      sex: value
+      sex
     })
       .then(() => {
         router.push('/auth/birthdayRegister')
@@ -34,6 +26,14 @@ const SexRegister = (): React.JSX.Element => {
   const handleBackPress = (): void => {
     router.back()
   }
+
+const SexRegister = (): React.JSX.Element => {
+  const [open, setOpen] = useState<boolean>(false)
+  const [value, setValue] = useState<string | null>(null)
+  const [items, setItems] = useState([
+    { label : '男の子', value: '男の子' },
+    { label : '女の子', value: '女の子' }
+  ])
 
   return (
     <View style={styles.container}>
@@ -56,7 +56,7 @@ const SexRegister = (): React.JSX.Element => {
             />
           <CommonButton
             label="次へ"
-            onPress={handleNextPress}
+            onPress={() => handleNextPress(value as string)}
           />
           <CommonButton
             label="戻る"

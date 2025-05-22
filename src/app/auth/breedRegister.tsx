@@ -1,12 +1,25 @@
 import { View, Text, TextInput, ImageBackground, StyleSheet } from 'react-native'
 import { router } from 'expo-router'
+import { useState } from 'react'
+import { doc, updateDoc } from 'firebase/firestore'
 
+import { db, auth } from '../../config'
 import bgImage from '../../../assets/breed-register-bg.png'
 import CommonButton from '../../componets/CommonButton'
 
-const handleNextPress = (): void => {
+const handleNextPress = (breed: string): void => {
   // 犬種の登録
-  router.push('/auth/pictureRegister')
+  if (auth.currentUser === null) { return }
+  const ref = doc(db, 'users', auth.currentUser.uid)
+  updateDoc(ref, {
+    breed
+  })
+    .then(() => {
+      router.push('/auth/pictureRegister')
+    })
+    .catch((error) => {
+      console.error(error)
+    })
 }
 
 const handleBackPress = (): void => {
@@ -14,6 +27,7 @@ const handleBackPress = (): void => {
 }
 
 const BreedRegister = (): React.JSX.Element => {
+  const [breed, setBreed] = useState<string>('')
   return (
     <View style={styles.container}>
       <ImageBackground
@@ -29,10 +43,12 @@ const BreedRegister = (): React.JSX.Element => {
             autoCapitalize="none"
             autoCorrect={false}
             textContentType='name'
+            value={breed}
+            onChangeText={(text) => setBreed(text)}
           />
           <CommonButton
             label="次へ"
-            onPress={handleNextPress}
+            onPress={() => handleNextPress(breed)}
           />
           <CommonButton
             label="戻る"

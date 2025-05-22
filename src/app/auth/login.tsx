@@ -60,7 +60,7 @@ const Login = (): React.JSX.Element => {
           </View>
           <View style={styles.bottomContainer}>
             <Text style={styles.bottomText}>会員登録はまだですか？</Text>
-            <Link href='/auth/signup' asChild>
+            <Link href='/auth/signup' asChild replace>
               <TouchableOpacity>
                 <Text style={styles.bottomLink}>サインアップはこちら</Text>
               </TouchableOpacity>

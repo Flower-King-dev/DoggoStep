@@ -4,6 +4,7 @@ import {
   StyleSheet
 } from 'react-native'
 import { Link, router } from 'expo-router'
+import { useState } from 'react'
 
 import bgImage from '../../../assets/login-signup-bg.png'
 import logo from '../../../assets/logo.png'
@@ -15,6 +16,8 @@ const handlePress = (): void => {
 }
 
 const Signup = (): React.JSX.Element => {
+  const [email, setEmail] = useState<string>('')
+  const [password, setPassword] = useState<string>('')
   return (
     <View style={styles.container}>
       <ImageBackground
@@ -35,6 +38,8 @@ const Signup = (): React.JSX.Element => {
               autoCorrect={false}
               keyboardType="email-address"
               textContentType='emailAddress'
+              value={email}
+              onChangeText={(text) => setEmail(text)}
             />
             <TextInput
               style={styles.input}
@@ -42,6 +47,8 @@ const Signup = (): React.JSX.Element => {
               autoCapitalize="none"
               secureTextEntry
               textContentType='password'
+              value={password}
+              onChangeText={(text) => setPassword(text)}
             />
           </View>
           <View style={styles.buttonContainer}>
@@ -53,7 +60,7 @@ const Signup = (): React.JSX.Element => {
           </View>
           <View style={styles.bottomContainer}>
             <Text style={styles.bottomText}>すでに会員ですか？</Text>
-            <Link href='/auth/login' asChild>
+            <Link href='/auth/login' asChild replace>
               <TouchableOpacity>
                 <Text style={styles.bottomLink}>ログインはこちら</Text>
               </TouchableOpacity>

@@ -4,7 +4,11 @@ import { FontAwesome, FontAwesome5, Feather, Fontisto } from "@expo/vector-icons
 const TabLayout = (): React.JSX.Element => {
   return (
     <Tabs screenOptions={{
-      tabBarActiveTintColor: "#F48C66"
+      tabBarActiveTintColor: "#F48C66",
+      tabBarStyle: {
+        height: 88,
+        paddingTop: 8
+      }
     }}>
       <Tabs.Screen
         name='home'

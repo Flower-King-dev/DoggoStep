@@ -1,4 +1,5 @@
 import { View, StyleSheet } from "react-native"
+import { router } from "expo-router"
 
 import Header from "../../componets/Header"
 import RewardItem from "../../componets/RewardItem"
@@ -12,6 +13,7 @@ const Reward = (): React.JSX.Element => {
         rightText='5,200 P'
         isRightText
         isLeftText={false}
+        onPress={() => router.push('/(tabs)/exchange')}
       />
       <View style={styles.listContainer}>
         <RewardItem

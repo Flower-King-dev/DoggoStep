@@ -16,6 +16,7 @@ const Home = (): React.JSX.Element => {
         rightText='5,200 P'
         isRightText
         isLeftText={false}
+        onPress={() => router.push('/(tabs)/exchange')}
       />
 
       <ImageBackground

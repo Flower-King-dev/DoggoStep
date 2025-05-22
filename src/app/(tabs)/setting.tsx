@@ -4,6 +4,7 @@ import { router } from 'expo-router'
 
 import Header from '../../componets/Header'
 import profilePic from '../../../assets/profile-pic.png'
+import CommonButton from '../../componets/CommonButton'
 
 const settingIcon = (): React.JSX.Element => {
   return (
@@ -54,6 +55,24 @@ const Setting = (): React.JSX.Element => {
               </View>
             </View>
           </TouchableOpacity>
+        </View>
+
+        <View style={styles.bottomContainer}>
+          <CommonButton
+            label='ログアウト'
+            style={{
+              backgroundColor: '#fff',
+              shadowColor: '#000',
+              shadowOpacity: 0.25,
+              shadowOffset: {
+                width: 4,
+                height: 4
+              },
+              shadowRadius: 8,
+              elevation: 4
+            }}
+            textStyle={{ color: 'red' }}
+          />
         </View>
 
       </View>
@@ -116,8 +135,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 24,
     fontWeight: 'bold'
+  },
+  bottomContainer: {
+    paddingVertical: 36,
+    alignItems: 'center'
   }
-
 })
 
 export default Setting

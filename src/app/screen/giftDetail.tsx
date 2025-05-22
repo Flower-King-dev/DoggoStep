@@ -5,12 +5,12 @@ import Header from "../../componets/Header"
 import PointBox from "../../componets/PointBox"
 import CommonButton from "../../componets/CommonButton"
 
-const handlePress = () => {
+const handlePress = (): void => {
   // ギフト交換処理
   router.back()
 }
 
-const handleBackPress = () => {
+const handleBackPress = (): void => {
   router.back()
 }
 

@@ -2,17 +2,17 @@ import {
   View, Text, TouchableOpacity,
   StyleSheet, type ViewStyle
 } from "react-native"
-import { router } from "expo-router"
 
 interface Props {
   text: string
   isButton: boolean
   buttonLabel?: string,
-  style?: ViewStyle
+  style?: ViewStyle,
+  onPress?: () => void
 }
 
 const RecordItem = (props: Props): React.JSX.Element => {
-  const { text, isButton, buttonLabel, style } = props
+  const { text, isButton, buttonLabel, style, onPress } = props
   return (
     <View style={styles.recordItem}>
       <View style={styles.recordItemInner}>
@@ -21,7 +21,7 @@ const RecordItem = (props: Props): React.JSX.Element => {
         </View>
         {isButton ?
           <TouchableOpacity
-            onPress={() => router.push('/screen/reward')}
+            onPress={onPress}
             style={[styles.recordItemButton, style]}
           >
             <Text style={styles.recordItemButtonLabel}>{buttonLabel}</Text>

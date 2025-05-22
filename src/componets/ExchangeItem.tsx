@@ -7,7 +7,7 @@ interface Props {
   requirePoint: number
 }
 
-const Exchange = (props: Props): React.JSX.Element => {
+const ExchangeItem = (props: Props): React.JSX.Element => {
   const { name, desc, requirePoint } = props
   return (
     <Link href='/screen/giftDetail' asChild>
@@ -93,4 +93,4 @@ const styles = StyleSheet.create({
   }
 })
 
-export default Exchange
+export default ExchangeItem

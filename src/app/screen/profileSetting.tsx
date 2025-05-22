@@ -36,7 +36,7 @@ const ProfileSetting = (): React.JSX.Element => {
   const [isDatePickerVisible, setDatePickerVisible] = useState<boolean>(false)
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
 
-  const handleConfirmDate = (date: Date) => {
+  const handleConfirmDate = (date: Date): void => {
     setSelectedDate(date)
     setDatePickerVisible(false)
   }

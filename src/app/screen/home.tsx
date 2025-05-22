@@ -1,4 +1,5 @@
 import { View, Text, Image, ImageBackground, StyleSheet } from 'react-native'
+import { router } from 'expo-router'
 
 import bgImage from '../../../assets/home-bg.png'
 import profilePic from '../../../assets/profile-pic.png'
@@ -42,6 +43,7 @@ const Home = (): React.JSX.Element => {
               isButton
               buttonLabel='獲得画面へ'
               style={{ width: 104 }}
+              onPress={() => router.push('/screen/reward')}
             />
             <RecordItem
               text='消費カロリー : 300kcal'

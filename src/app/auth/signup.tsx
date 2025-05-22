@@ -1,18 +1,30 @@
 import {
   View, Text, TextInput, TouchableOpacity,
   ImageBackground, Image,
-  StyleSheet
+  StyleSheet, Alert
 } from 'react-native'
 import { Link, router } from 'expo-router'
 import { useState } from 'react'
+import { createUserWithEmailAndPassword } from 'firebase/auth'
 
+import { auth } from '../../config'
 import bgImage from '../../../assets/login-signup-bg.png'
 import logo from '../../../assets/logo.png'
 import CommonButton from '../../componets/CommonButton'
 
-const handlePress = (): void => {
+const handlePress = (email: string, password: string): void => {
   // 会員登録
-  router.replace('/auth/nameRegister')
+  console.log('Email:', email)
+  console.log('Password:', password)
+  createUserWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      console.log('User registered:', userCredential.user.uid)
+      router.replace('/auth/nameRegister')
+    })
+    .catch((error) => {
+      console.log(error)
+      Alert.alert('エラー', '登録に失敗しました。')
+    })
 }
 
 const Signup = (): React.JSX.Element => {
@@ -55,7 +67,7 @@ const Signup = (): React.JSX.Element => {
             <CommonButton
               label="登録"
               style={{ marginBottom: 32 }}
-              onPress={handlePress}
+              onPress={() => handlePress(email, password)}
             />
           </View>
           <View style={styles.bottomContainer}>

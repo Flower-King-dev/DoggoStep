@@ -1,7 +1,12 @@
-import { View, Text, TouchableOpacity, Image, StyleSheet } from 'react-native'
+import {
+  View, Text, TouchableOpacity,
+  Image, StyleSheet, Alert
+} from 'react-native'
 import { Feather } from '@expo/vector-icons'
 import { router } from 'expo-router'
+import { signOut } from 'firebase/auth'
 
+import { auth } from '../../config'
 import Header from '../../componets/Header'
 import profilePic from '../../../assets/profile-pic.png'
 import CommonButton from '../../componets/CommonButton'
@@ -14,6 +19,17 @@ const settingIcon = (): React.JSX.Element => {
       color='#FFFFFF'
     />
   )
+}
+
+const handleLogoutPress = (): void => {
+  // ログアウト処理
+  signOut(auth)
+    .then(() => {
+      router.replace('/auth/login')
+    })
+    .catch(() => {
+      Alert.alert('エラー', 'ログアウトに失敗しました。')
+    })
 }
 
 const Setting = (): React.JSX.Element => {
@@ -72,6 +88,7 @@ const Setting = (): React.JSX.Element => {
               elevation: 4
             }}
             textStyle={{ color: 'red' }}
+            onPress={handleLogoutPress}
           />
         </View>
 

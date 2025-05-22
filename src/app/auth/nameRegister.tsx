@@ -15,7 +15,6 @@ const handlePress = (name: string): void => {
     name
   })
     .then(() => {
-      console.log('名前登録完了')
       router.push('/auth/sexRegister')
     })
     .catch((error) => {

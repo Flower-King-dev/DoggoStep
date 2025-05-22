@@ -2,7 +2,9 @@ import { View, Text, ImageBackground, StyleSheet } from 'react-native'
 import { useState } from 'react'
 import DropDownPicker from 'react-native-dropdown-picker'
 import { router } from 'expo-router'
+import { doc, updateDoc } from 'firebase/firestore'
 
+import { db, auth } from '../../config'
 import bgImage from '../../../assets/sex-register-bg.png'
 import CommonButton from '../../componets/CommonButton'
 
@@ -10,13 +12,24 @@ const SexRegister = (): React.JSX.Element => {
   const [open, setOpen] = useState<boolean>(false)
   const [value, setValue] = useState<string | null>(null)
   const [items, setItems] = useState([
-    { label : '男の子', value: 'boy' },
-    { label : '女の子', value: 'girl' }
+    { label : '男の子', value: '男の子' },
+    { label : '女の子', value: '女の子' }
   ])
 
   const handleNextPress = (): void => {
     // 性別の登録
-    router.push('/auth/birthdayRegister')
+    if (auth.currentUser === null) { return }
+    const ref = doc(db, 'users', auth.currentUser.uid)
+    updateDoc(ref, {
+      sex: value
+    })
+      .then(() => {
+        router.push('/auth/birthdayRegister')
+      })
+      .catch((error) => {
+        console.error(error)
+      })
+
   }
   const handleBackPress = (): void => {
     router.back()

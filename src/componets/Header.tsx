@@ -6,22 +6,25 @@ interface Props {
   leftText?: string
   isRightText: boolean
   isLeftText: boolean
+  onPress?: () => void
 }
 
 const Header = (props: Props): React.JSX.Element => {
-  const { title, rightText, leftText, isRightText, isLeftText } = props
+  const {
+    title, rightText, leftText, isRightText, isLeftText, onPress
+  } = props
   return (
     <View style={styles.header}>
       <View style={styles.headerInner}>
         {isLeftText ?
-          <TouchableOpacity style={styles.headerLeft}>
+          <TouchableOpacity style={styles.headerLeft} onPress={onPress}>
             <Text style={styles.headerLeftText}>{leftText}</Text>
           </TouchableOpacity>
           :
           <></>
         }
         {isRightText ?
-          <TouchableOpacity style={styles.headerRight}>
+          <TouchableOpacity style={styles.headerRight} onPress={onPress}>
             <Text style={styles.headerRightText}>{rightText}</Text>
           </TouchableOpacity>
           :

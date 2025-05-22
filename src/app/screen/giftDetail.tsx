@@ -1,8 +1,18 @@
 import { View, ScrollView, Text, StyleSheet } from "react-native"
+import { router } from "expo-router"
 
 import Header from "../../componets/Header"
 import PointBox from "../../componets/PointBox"
 import CommonButton from "../../componets/CommonButton"
+
+const handlePress = () => {
+  // ギフト交換処理
+  router.back()
+}
+
+const handleBackPress = () => {
+  router.back()
+}
 
 const GiftDetail = (): React.JSX.Element => {
   return (
@@ -12,6 +22,7 @@ const GiftDetail = (): React.JSX.Element => {
         leftText='戻る'
         isLeftText
         isRightText={false}
+        onPress={handleBackPress}
       />
       <ScrollView>
         <PointBox style={{ paddingTop: 32, paddingBottom: 32 }} />
@@ -76,6 +87,7 @@ const GiftDetail = (): React.JSX.Element => {
                 shadowRadius: 8,
                 elevation: 4
               }}
+              onPress={handlePress}
             />
           </View>
         </View>

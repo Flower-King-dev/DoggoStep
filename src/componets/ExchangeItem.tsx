@@ -1,4 +1,5 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native'
+import { Link } from 'expo-router'
 
 interface Props {
   name: string
@@ -9,34 +10,36 @@ interface Props {
 const Exchange = (props: Props): React.JSX.Element => {
   const { name, desc, requirePoint } = props
   return (
-    <TouchableOpacity style={styles.exchangeItem}>
-      <View style={styles.exchangeItemPictureBox}>
-        <View></View>
-      </View>
-      <View>
-        <View style={styles.exchangeItemTextBox}>
-          <Text
-            style={styles.exchangeItemName}
-            ellipsizeMode='tail'
-            numberOfLines={1}
-          >
-            {name}
-          </Text>
-          <Text
-            style={styles.exchangeItemDesc}
-            ellipsizeMode='tail'
-            numberOfLines={2}
-          >
-            {desc}
+    <Link href='/screen/giftDetail' asChild>
+      <TouchableOpacity style={styles.exchangeItem}>
+        <View style={styles.exchangeItemPictureBox}>
+          <View></View>
+        </View>
+        <View>
+          <View style={styles.exchangeItemTextBox}>
+            <Text
+              style={styles.exchangeItemName}
+              ellipsizeMode='tail'
+              numberOfLines={1}
+            >
+              {name}
+            </Text>
+            <Text
+              style={styles.exchangeItemDesc}
+              ellipsizeMode='tail'
+              numberOfLines={2}
+            >
+              {desc}
+            </Text>
+          </View>
+        </View>
+        <View style={styles.exchangeItemRequirePointBox}>
+          <Text style={styles.exchangeItemRequirePoint}>
+            {requirePoint.toLocaleString()} P
           </Text>
         </View>
-      </View>
-      <View style={styles.exchangeItemRequirePointBox}>
-        <Text style={styles.exchangeItemRequirePoint}>
-          {requirePoint.toLocaleString()} P
-        </Text>
-      </View>
-    </TouchableOpacity>
+      </TouchableOpacity>
+    </Link>
   )
 }
 

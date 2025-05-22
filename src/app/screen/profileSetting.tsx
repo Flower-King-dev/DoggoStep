@@ -8,9 +8,19 @@ import DropDownPicker from 'react-native-dropdown-picker'
 import DateTimePickerModal from 'react-native-modal-datetime-picker'
 import * as ImagePicker from 'expo-image-picker'
 import { Feather } from '@expo/vector-icons'
+import { router } from 'expo-router'
 
 import Header from '../../componets/Header'
 import CommonButton from '../../componets/CommonButton'
+
+const handleSavePress = (): void => {
+  // プロフィールの変更を保存
+  router.back()
+}
+
+const handleCancelPress = (): void => {
+  router.back()
+}
 
 const ProfileSetting = (): React.JSX.Element => {
   // 画像選択関連
@@ -66,6 +76,7 @@ const ProfileSetting = (): React.JSX.Element => {
         leftText='キャンセル'
         isRightText={false}
         isLeftText
+        onPress={handleCancelPress}
       />
 
       <View>
@@ -129,11 +140,12 @@ const ProfileSetting = (): React.JSX.Element => {
           <CommonButton
             label='保存'
             style={{ marginBottom: 24}}
+            onPress={handleSavePress}
           />
           <CommonButton
             label='キャンセル'
-            style={{ backgroundColor: '#ACACAB' }
-            }
+            style={{ backgroundColor: '#ACACAB' }}
+            onPress={handleCancelPress}
           />
         </View>
 

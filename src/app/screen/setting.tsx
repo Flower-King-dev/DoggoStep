@@ -1,5 +1,6 @@
 import { View, Text, TouchableOpacity, Image, StyleSheet } from 'react-native'
 import { Feather } from '@expo/vector-icons'
+import { router } from 'expo-router'
 
 import Header from '../../componets/Header'
 import profilePic from '../../../assets/profile-pic.png'
@@ -26,7 +27,10 @@ const Setting = (): React.JSX.Element => {
       <View style={styles.mainContainer}>
 
         <View style={styles.profileContainer}>
-          <TouchableOpacity style={styles.profileBox}>
+          <TouchableOpacity
+            style={styles.profileBox}
+            onPress={() => router.push('/screen/profileSetting')}
+          >
             <View style={styles.profileTopBox}>
               <View style={styles.profilePictureBox}>
                 <Image

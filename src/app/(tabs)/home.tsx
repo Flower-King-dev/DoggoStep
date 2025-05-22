@@ -43,7 +43,7 @@ const Home = (): React.JSX.Element => {
               isButton
               buttonLabel='獲得画面へ'
               style={{ width: 104 }}
-              onPress={() => router.push('/screen/reward')}
+              onPress={() => router.push('/(tabs)/reward')}
             />
             <RecordItem
               text='消費カロリー : 300kcal'

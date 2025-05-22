@@ -12,7 +12,7 @@ import CommonButton from '../../componets/CommonButton'
 
 const handleRegisterPress = (): void => {
   // 画像登録
-  router.replace('/screen/home')
+  router.replace('/(tabs)/home')
 }
 
 const handleBackPress = (): void => {

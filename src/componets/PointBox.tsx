@@ -25,7 +25,7 @@ const PointBox = (props: Props): React.JSX.Element => {
 const styles = StyleSheet.create({
   container: {
     paddingTop: 96,
-    paddingBottom: 72,
+    paddingBottom: 64,
     paddingHorizontal: 32
   },
   pointBox: {

@@ -4,6 +4,7 @@ import {
   StyleSheet
 } from 'react-native'
 import { Link, router } from 'expo-router'
+import { useState } from 'react'
 
 import bgImage from '../../../assets/login-signup-bg.png'
 import logo from '../../../assets/logo.png'
@@ -11,10 +12,12 @@ import CommonButton from '../../componets/CommonButton'
 
 const handlePress = (): void => {
   // ログイン
-  router.push('/screen/home')
+  router.replace('/screen/home')
 }
 
 const Login = (): React.JSX.Element => {
+  const [email, setEmail] = useState<string>('')
+  const [password, setPassword] = useState<string>('')
   return (
     <View style={styles.container}>
       <ImageBackground
@@ -35,6 +38,8 @@ const Login = (): React.JSX.Element => {
               autoCorrect={false}
               keyboardType="email-address"
               textContentType='emailAddress'
+              value={email}
+              onChangeText={(text) => setEmail(text)}
             />
             <TextInput
               style={styles.input}
@@ -42,6 +47,8 @@ const Login = (): React.JSX.Element => {
               autoCapitalize="none"
               secureTextEntry
               textContentType='password'
+              value={password}
+              onChangeText={(text) => setPassword(text)}
             />
           </View>
           <View style={styles.buttonContainer}>

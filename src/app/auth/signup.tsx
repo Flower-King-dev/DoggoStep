@@ -11,7 +11,7 @@ import CommonButton from '../../componets/CommonButton'
 
 const handlePress = (): void => {
   // 会員登録
-  router.push('/auth/nameRegister')
+  router.replace('/auth/nameRegister')
 }
 
 const Signup = (): React.JSX.Element => {

@@ -49,12 +49,13 @@ const checkInvitedByExists = async (invitedBy: string): Promise<string | null> =
   const usersRef = collection(db, 'users')
   const q = query(usersRef, where('inviteCode', '==', invitedBy))
   const snapshot = await getDocs(q)
+  const inviteReward = 1000
   if (!snapshot.empty) {
     // 1件だけのはず
     // 1000ポイント付与
     const userId = snapshot.docs[0].id
     const ref = doc(db, 'users', userId)
-    await setDoc(ref, { point: (snapshot.docs[0].data().point || 0) + 1000 }, { merge: true })
+    await setDoc(ref, { point: (snapshot.docs[0].data().point || 0) + inviteReward }, { merge: true })
     return userId
   }
   return null
@@ -69,6 +70,7 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
     const ref = doc(db, 'users', userId)
     const inviteCode = await generateUniqueInviteCode()
     const invitedByUserId = await checkInvitedByExists(invitedBy)
+    const invitedReward = 1000
     if (invitedByUserId !== null) {
       await setDoc(ref, {
         email,
@@ -79,7 +81,7 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
         profilePicture: '',
         stepCount: 0,
         calorieCount: 0,
-        point: 1000,
+        point: invitedReward,
         inviteCode,
         invitedBy,
         totalLoginCount: 1,

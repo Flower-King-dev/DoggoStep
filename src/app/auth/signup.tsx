@@ -6,44 +6,74 @@ import {
 import { Link, router } from 'expo-router'
 import { useState } from 'react'
 import { createUserWithEmailAndPassword } from 'firebase/auth'
-import { doc, setDoc } from 'firebase/firestore'
+import {
+  doc, setDoc, collection, query,
+  where, getDocs, Timestamp
+} from 'firebase/firestore'
 
 import { auth, db } from '../../config'
 import bgImage from '../../../assets/login-signup-bg.png'
 import logo from '../../../assets/logo.png'
 import CommonButton from '../../componets/CommonButton'
 
-const handlePress = (email: string, password: string): void => {
+const generateRandomCode = (length = 6): string => {
+  const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+  let code = ''
+  for (let i = 0; i < length; i++) {
+    code += characters.charAt(Math.floor(Math.random() * characters.length))
+  }
+  return code
+}
+
+const generateUniqueInviteCode = async(): Promise<string> => {
+  let unique = false
+  let code = ''
+
+  while (!unique) {
+    code = generateRandomCode()
+
+    const usersRef = collection(db, 'users')
+    const q = query(usersRef, where('inviteCode', '==', code))
+    const existing = await getDocs(q)
+
+    if (existing.empty) {
+      unique = true
+    }
+  }
+
+  return code
+}
+
+const handlePress = async(email: string, password: string): Promise<void> => {
   // 会員登録
   console.log('Email:', email)
-  createUserWithEmailAndPassword(auth, email, password)
-    .then((userCredential) => {
-      const userId = userCredential.user.uid
-      const ref = doc(db, 'users', userId)
-      setDoc(ref, {
-        email,
-        name: '',
-        sex: '',
-        birthday: null,
-        breed: '',
-        profilePicture: '',
-        stepCount: 0,
-        calorieCount: 0,
-        point: 0
-      })
-        .then(() => {
-          console.log('ユーザー登録完了')
-          router.replace('/auth/nameRegister')
-        })
-        .catch((error) => {
-          console.error(error)
-          Alert.alert('エラー', 'データベースの登録に失敗しました。')
-        })
+  try {
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password)
+    const userId = userCredential.user.uid
+    const ref = doc(db, 'users', userId)
+    const inviteCode = await generateUniqueInviteCode()
+    await setDoc(ref, {
+      email,
+      name: '',
+      sex: '',
+      birthday: null,
+      breed: '',
+      profilePicture: '',
+      stepCount: 0,
+      calorieCount: 0,
+      point: 0,
+      inviteCode,
+      invitedBy: '',
+      totalLoginCount: 1,
+      dailyCount: 5,
+      lastLogin: Timestamp.fromDate(new Date())
     })
-    .catch((error) => {
-      console.log(error)
-      Alert.alert('エラー', '登録に失敗しました。')
-    })
+    console.log('ユーザー登録完了')
+    router.replace('/auth/nameRegister')
+  } catch (error) {
+    console.error(error)
+    Alert.alert('エラー', '登録に失敗しました。')
+  }
 }
 
 const Signup = (): React.JSX.Element => {

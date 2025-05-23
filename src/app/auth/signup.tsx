@@ -44,7 +44,23 @@ const generateUniqueInviteCode = async(): Promise<string> => {
   return code
 }
 
-const handlePress = async(email: string, password: string): Promise<void> => {
+const checkInvitedByExists = async (invitedBy: string): Promise<string | null> => {
+  if (!invitedBy) return null
+  const usersRef = collection(db, 'users')
+  const q = query(usersRef, where('inviteCode', '==', invitedBy))
+  const snapshot = await getDocs(q)
+  if (!snapshot.empty) {
+    // 1件だけのはず
+    // 1000ポイント付与
+    const userId = snapshot.docs[0].id
+    const ref = doc(db, 'users', userId)
+    await setDoc(ref, { point: (snapshot.docs[0].data().point || 0) + 1000 }, { merge: true })
+    return userId
+  }
+  return null
+}
+
+const handlePress = async(email: string, password: string, invitedBy: string): Promise<void> => {
   // 会員登録
   console.log('Email:', email)
   try {
@@ -52,22 +68,42 @@ const handlePress = async(email: string, password: string): Promise<void> => {
     const userId = userCredential.user.uid
     const ref = doc(db, 'users', userId)
     const inviteCode = await generateUniqueInviteCode()
-    await setDoc(ref, {
-      email,
-      name: '',
-      sex: '',
-      birthday: null,
-      breed: '',
-      profilePicture: '',
-      stepCount: 0,
-      calorieCount: 0,
-      point: 0,
-      inviteCode,
-      invitedBy: '',
-      totalLoginCount: 1,
-      dailyCount: 5,
-      lastLogin: Timestamp.fromDate(new Date())
-    })
+    const invitedByUserId = await checkInvitedByExists(invitedBy)
+    if (invitedByUserId !== null) {
+      await setDoc(ref, {
+        email,
+        name: '',
+        sex: '',
+        birthday: null,
+        breed: '',
+        profilePicture: '',
+        stepCount: 0,
+        calorieCount: 0,
+        point: 1000,
+        inviteCode,
+        invitedBy,
+        totalLoginCount: 1,
+        dailyCount: 5,
+        lastLogin: Timestamp.fromDate(new Date())
+      })
+    } else {
+      await setDoc(ref, {
+        email,
+        name: '',
+        sex: '',
+        birthday: null,
+        breed: '',
+        profilePicture: '',
+        stepCount: 0,
+        calorieCount: 0,
+        point: 0,
+        inviteCode,
+        invitedBy,
+        totalLoginCount: 1,
+        dailyCount: 5,
+        lastLogin: Timestamp.fromDate(new Date())
+      })
+    }
     console.log('ユーザー登録完了')
     router.replace('/auth/nameRegister')
   } catch (error) {
@@ -79,6 +115,7 @@ const handlePress = async(email: string, password: string): Promise<void> => {
 const Signup = (): React.JSX.Element => {
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
+  const [invitedBy, setInvitedBy] = useState<string>('')
   return (
     <View style={styles.container}>
       <ImageBackground
@@ -111,12 +148,19 @@ const Signup = (): React.JSX.Element => {
               value={password}
               onChangeText={(text) => setPassword(text)}
             />
+            <TextInput
+              style={styles.input}
+              placeholder="招待コード"
+              autoCapitalize="none"
+              value={invitedBy}
+              onChangeText={(text) => setInvitedBy(text)}
+            />
           </View>
           <View style={styles.buttonContainer}>
             <CommonButton
               label="登録"
               style={{ marginBottom: 32 }}
-              onPress={() => handlePress(email, password)}
+              onPress={() => handlePress(email, password, invitedBy)}
             />
           </View>
           <View style={styles.bottomContainer}>

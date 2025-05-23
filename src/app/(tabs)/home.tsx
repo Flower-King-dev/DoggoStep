@@ -1,6 +1,9 @@
 import { View, Text, Image, ImageBackground, StyleSheet } from 'react-native'
 import { router } from 'expo-router'
+import { doc, onSnapshot } from 'firebase/firestore'
+import { useEffect } from 'react'
 
+import { db, auth } from '../../config'
 import bgImage from '../../../assets/home-bg.png'
 import profilePic from '../../../assets/profile-pic.png'
 import Header from '../../componets/Header'
@@ -12,6 +15,18 @@ const handlePress = (): void => {
 }
 
 const Home = (): React.JSX.Element => {
+  useEffect(() => {
+    if (auth.currentUser === null) return
+    const ref = doc(db, 'users', auth.currentUser.uid)
+    const unsubscribe = onSnapshot(ref, (docSnap) => {
+      if (docSnap.exists()) {
+      const userData = docSnap.data()
+      console.log('User name:', userData.name)
+      // 必要に応じてsetStateなどでnameを保存
+      }
+    })
+    return unsubscribe
+  }, [])
   return (
     <View style={styles.container}>
 

@@ -4,7 +4,8 @@ interface UserData {
   birthday: Timestamp | null
   breed: string
   calorieCount: number
-  dailyCount: number
+  dailyCount: number,
+  dailyStepRewardCount: number
   email: string
   inviteCode: string
   invitedBy: string

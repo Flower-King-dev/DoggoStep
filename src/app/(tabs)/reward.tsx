@@ -17,8 +17,8 @@ const Reward = (): React.JSX.Element => {
       />
       <View style={styles.listContainer}>
         <RewardItem
-          text='ログイン : 3日目'
-          desc='連続3日ログイン中'
+          text='累計ログイン : 3日目'
+          desc='累計3日ログイン中'
           buttonLabel='GET'
         />
         <RewardItem

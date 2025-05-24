@@ -1,6 +1,11 @@
 import { View, Text, StyleSheet } from "react-native"
 
-const InviteItem = (): React.JSX.Element => {
+interface Props {
+  inviteCode: string
+}
+
+const InviteItem = (props: Props): React.JSX.Element => {
+  const { inviteCode } = props
   return (
     <View style={styles.inviteItem}>
       <View style={styles.inviteItemInner}>
@@ -9,7 +14,7 @@ const InviteItem = (): React.JSX.Element => {
           <Text style={styles.inviteItemDesc}>1人につき500ポイント</Text>
         </View>
         <View>
-          <Text style={styles.inviteItemrightText}>code : cdcdfdd</Text>
+          <Text style={styles.inviteItemrightText}>{`code : ${inviteCode}`}</Text>
         </View>
       </View>
       <View style={styles.inviteItemIconInner}>

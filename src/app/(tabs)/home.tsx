@@ -22,6 +22,7 @@ const Home = (): React.JSX.Element => {
     calorieCount: 0,
     dailyCount: 5,
     dailyStepRewardCount: 0,
+    dailyStepRewardDoneCount: 0,
     email: '',
     inviteCode: '',
     invitedBy: '',

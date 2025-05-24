@@ -5,7 +5,8 @@ interface UserData {
   breed: string
   calorieCount: number
   dailyCount: number,
-  dailyStepRewardCount: number
+  dailyStepRewardCount: number,
+  dailyStepRewardDoneCount: number
   email: string
   inviteCode: string
   invitedBy: string

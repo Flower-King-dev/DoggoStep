@@ -87,6 +87,7 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
         totalLoginCount: 1,
         dailyCount: 5,
         dailyStepRewardCount: 0,
+        dailyStepRewardDoneCount: 0,
         lastLogin: Timestamp.fromDate(new Date())
       })
     } else {
@@ -104,6 +105,8 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
         invitedBy,
         totalLoginCount: 1,
         dailyCount: 5,
+        dailyStepRewardCount: 0,
+        dailyStepRewardDoneCount: 0,
         lastLogin: Timestamp.fromDate(new Date())
       })
     }

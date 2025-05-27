@@ -4,11 +4,14 @@ import {
 } from 'react-native'
 import { router } from 'expo-router'
 import { signOut } from 'firebase/auth'
+import { doc, onSnapshot } from 'firebase/firestore'
+import { useEffect, useState } from 'react'
 
-import { auth } from '../../config'
+import { auth, db } from '../../config'
 import Header from '../../componets/Header'
 import profilePic from '../../../assets/profile-pic.png'
 import CommonButton from '../../componets/CommonButton'
+import { type UserData } from '../../types/userData'
 
 const handleLogoutPress = (): void => {
   // ログアウト処理
@@ -54,6 +57,35 @@ const handleAdminPress = (): void => {
 }
 
 const Setting = (): React.JSX.Element => {
+  const [userData, setUserData] = useState<UserData>({
+    birthday: null,
+    breed: '',
+    calorieCount: 0,
+    dailyCount: 5,
+    dailyStepRewardCount: 0,
+    dailyStepRewardDoneCount: 0,
+    email: '',
+    inviteCode: '',
+    invitedBy: '',
+    lastLogin: null,
+    name: '',
+    point: 0,
+    profilePicture: '',
+    sex: '',
+    stepCount: 0,
+    totalLoginCount: 0
+  })
+  useEffect(() => {
+    if (auth.currentUser === null) return
+    const ref = doc(db, 'users', auth.currentUser.uid)
+    const unsubscribe = onSnapshot(ref, (docSnap) => {
+      if (docSnap.exists()) {
+      const userData = docSnap.data() as UserData
+      setUserData(userData)
+      }
+    })
+    return unsubscribe
+  }, [])
   return (
     <View style={styles.container}>
       <Header
@@ -71,23 +103,30 @@ const Setting = (): React.JSX.Element => {
             <View style={styles.profileTopBox}>
               <View style={styles.profilePictureBox}>
                 <Image
-                  source={profilePic}
+                  source={userData.profilePicture ? { uri: userData.profilePicture } : profilePic}
+                // 後ほど、画像を追加していない人向けにデフォルト画像を用意する
                   style={styles.profilePicture}
                 />
               </View>
               <View style={styles.profileTopRightBox}>
-                <Text style={styles.profileTopRightText}>ユキ</Text>
-                <Text style={styles.profileTopRightText}>1歳・女の子</Text>
+                <Text style={styles.profileTopRightText}>{userData.name}</Text>
+                <Text style={styles.profileTopRightText}>{userData.sex}</Text>
               </View>
             </View>
             <View>
               <View style={styles.profileBottomBox}>
                 <Text style={styles.profileBottomText}>誕生日</Text>
-                <Text style={styles.profileBottomText}>2023/08/07</Text>
+                <Text style={styles.profileBottomText}>
+                  {userData.birthday
+                    ? userData.birthday.toDate
+                      ? userData.birthday.toDate().toLocaleDateString()
+                      : userData.birthday.toString()
+                    : '未設定'}
+                </Text>
               </View>
               <View style={styles.profileBottomBox}>
                 <Text style={styles.profileBottomText}>犬種</Text>
-                <Text style={styles.profileBottomText}>柴犬</Text>
+                <Text style={styles.profileBottomText}>{userData.breed}</Text>
               </View>
             </View>
           </TouchableOpacity>

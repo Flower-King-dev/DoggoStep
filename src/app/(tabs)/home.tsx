@@ -45,7 +45,6 @@ const Home = (): React.JSX.Element => {
     })
     return unsubscribe
   }, [])
-  console.log('userData', userData)
   return (
     <View style={styles.container}>
 

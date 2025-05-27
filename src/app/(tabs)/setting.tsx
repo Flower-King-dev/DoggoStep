@@ -21,6 +21,34 @@ const handleLogoutPress = (): void => {
     })
 }
 
+const handleDeletePress = (): void => {
+  // アカウント削除処理
+  Alert.alert(
+    'アカウント削除',
+    '本当にアカウントを削除しますか？',
+    [
+      {
+        text: 'キャンセル',
+        style: 'cancel'
+      },
+      {
+        text: '削除',
+        style: 'destructive',
+        onPress: () => {
+          // アカウント削除のロジックをここに追加
+          Alert.alert('アカウントが削除されました。')
+          router.replace('/auth/login')
+        }
+      }
+    ]
+  )
+}
+
+const handleAdminPress = (): void => {
+  // アドミン設定画面へ遷移
+  router.push('/admin/setting')
+}
+
 const Setting = (): React.JSX.Element => {
   return (
     <View style={styles.container}>
@@ -66,6 +94,7 @@ const Setting = (): React.JSX.Element => {
             label='ログアウト'
             style={{
               backgroundColor: '#fff',
+              marginBottom: 32,
               shadowColor: '#000',
               shadowOpacity: 0.25,
               shadowOffset: {
@@ -78,6 +107,44 @@ const Setting = (): React.JSX.Element => {
             textStyle={{ color: 'red' }}
             onPress={handleLogoutPress}
           />
+          <CommonButton
+            label='アカウント削除'
+            style={{
+              backgroundColor: '#fff',
+              shadowColor: '#000',
+              shadowOpacity: 0.25,
+              shadowOffset: {
+                width: 4,
+                height: 4
+              },
+              shadowRadius: 8,
+              elevation: 4
+            }}
+            textStyle={{ color: 'red' }}
+            onPress={handleDeletePress}
+          />
+          {
+            auth.currentUser?.uid === 'CmGkyfNN9CUFKNpZE2OSDMUmsCy2' ?
+              <CommonButton
+                label='アドミン設定'
+                style={{
+                  backgroundColor: '#fff',
+                  marginTop: 32,
+                  shadowColor: '#000',
+                  shadowOpacity: 0.25,
+                  shadowOffset: {
+                    width: 4,
+                    height: 4
+                  },
+                  shadowRadius: 8,
+                  elevation: 4
+                }}
+                textStyle={{ color: 'red' }}
+                onPress={handleAdminPress}
+              />
+            :
+            <></>
+          }
         </View>
 
       </View>

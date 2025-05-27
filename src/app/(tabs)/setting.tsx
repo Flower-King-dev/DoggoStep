@@ -46,7 +46,11 @@ const handleDeletePress = (): void => {
 
 const handleAdminPress = (): void => {
   // アドミン設定画面へ遷移
-  router.push('/admin/setting')
+  if (auth.currentUser?.uid === 'CmGkyfNN9CUFKNpZE2OSDMUmsCy2') {
+    router.replace('/admin/addRewardItem')
+  } else {
+    Alert.alert('アクセス拒否', 'この機能は管理者のみが利用できます。')
+  }
 }
 
 const Setting = (): React.JSX.Element => {

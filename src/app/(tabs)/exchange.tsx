@@ -33,21 +33,9 @@ const Exchange = (): React.JSX.Element => {
       <PointBox />
 
       <View style={styles.itemContainer}>
-        <ExchangeItem
-          name='鹿ジャーキー'
-          desc='ワンちゃんの健康にもいい鹿肉で作ったジャーキーです。'
-          requirePoint={12000}
-        />
-        <ExchangeItem
-          name='ドギーズアイランド2名様宿泊券'
-          desc='ワンちゃんにとってのディズニーランドとも言えるドギーズアイランドの宿泊券です。この機会にご宿泊してみてください。'
-          requirePoint={115000}
-        />
-        <ExchangeItem
-          name='ワンちゃん用おやつセット'
-          desc='人気のおやつを詰合せたセットです。日々のご褒美にどうぞ。'
-          requirePoint={30000}
-        />
+        {rewardItems.map((rewardItem) => (
+          <ExchangeItem key={rewardItem.id} rewardItem={rewardItem} />
+        ))}
       </View>
     </View>
   )

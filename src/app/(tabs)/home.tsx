@@ -133,10 +133,6 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     marginBottom: 8
   },
-  // profileinfo: {
-  //   fontSize: 20,
-  //   lineHeight: 24
-  // },
   bottomContainer: {
     paddingVertical: 36,
     alignItems: 'center'

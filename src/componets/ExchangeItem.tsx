@@ -1,19 +1,20 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native'
+import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native'
 import { Link } from 'expo-router'
 
+import { type RewardItem } from '../types/rewardItem'
+
 interface Props {
-  name: string
-  desc: string
-  requirePoint: number
+  rewardItem: RewardItem
 }
 
 const ExchangeItem = (props: Props): React.JSX.Element => {
-  const { name, desc, requirePoint } = props
+  const { rewardItem } = props
+  const { name, description, requirePoint, image } = rewardItem
   return (
     <Link href='/detail/giftDetail' asChild>
       <TouchableOpacity style={styles.exchangeItem}>
         <View style={styles.exchangeItemPictureBox}>
-          <View></View>
+          <Image source={{ uri: image }} style={styles.exchangeItemPicture} />
         </View>
         <View>
           <View style={styles.exchangeItemTextBox}>
@@ -29,7 +30,7 @@ const ExchangeItem = (props: Props): React.JSX.Element => {
               ellipsizeMode='tail'
               numberOfLines={2}
             >
-              {desc}
+              {description}
             </Text>
           </View>
         </View>
@@ -65,6 +66,10 @@ const styles = StyleSheet.create({
     height: 80,
     backgroundColor: '#D9D9D9',
     marginRight: 24
+  },
+  exchangeItemPicture: {
+    width: 80,
+    height: 80
   },
   exchangeItemTextBox: {
     width: 216

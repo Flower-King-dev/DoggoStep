@@ -6,7 +6,10 @@ import {
 import { useState } from 'react'
 import * as ImagePicker from 'expo-image-picker'
 import { Feather } from '@expo/vector-icons'
+import { addDoc, collection } from "firebase/firestore"
+import { router } from 'expo-router'
 
+import { db } from '../../config'
 import CommonButton from '../../componets/CommonButton'
 
 const AddRewardItem = (): React.JSX.Element => {
@@ -43,6 +46,21 @@ const AddRewardItem = (): React.JSX.Element => {
   }
 
   const handlePress = (): void => {
+    addDoc(collection(db, 'rewardItems'), {
+      name,
+      description,
+      requirePoint,
+      image
+    })
+      .then(() => {
+        Alert.alert('登録完了', '報酬アイテムが登録されました。')
+        // 登録後の処理（例: 画面遷移など）
+      })
+      .catch((error) => {
+        Alert.alert('エラー', '報酬アイテムの登録に失敗しました。')
+        console.error(error)
+      })
+    router.replace('/(tabs)/setting')
   }
 
   return (
@@ -63,15 +81,40 @@ const AddRewardItem = (): React.JSX.Element => {
       <View style={styles.infoContainer}>
         <View style={styles.infoEachBox}>
           <Text style={styles.infoLabel}>名前</Text>
-          <TextInput style={styles.infoTextInput} placeholder='名前' />
+          <TextInput
+            style={styles.infoTextInput}
+            placeholder='名前'
+            autoCapitalize="none"
+            value={name}
+            onChangeText={(text) => setName(text)}
+          />
         </View>
         <View style={styles.infoEachBox}>
           <Text style={styles.infoLabel}>説明文</Text>
-          <TextInput style={[styles.infoTextInput, { height: 300 }]} placeholder='説明文' />
+          <TextInput
+            style={[styles.infoTextInput, { height: 300, paddingVertical: 16 }]}
+            placeholder='説明文'
+            autoCapitalize="none"
+            multiline
+            textAlignVertical='top'
+            value={description}
+            onChangeText={(text) => setDescription(text)}
+          />
         </View>
         <View style={styles.infoEachBox}>
-          <Text style={styles.infoLabel}>名前</Text>
-          <TextInput style={styles.infoTextInput} placeholder='必要ポイント数' />
+          <Text style={styles.infoLabel}>必要ポイント数</Text>
+          <TextInput
+            style={styles.infoTextInput}
+            placeholder='必要ポイント数'
+            keyboardType='numeric'
+            value={requirePoint.toString()}
+            onChangeText={(text) => {
+              const num = parseInt(text, 10)
+              if (!isNaN(num)) {
+                setRequirePoint(num)
+              }
+            }}
+          />
         </View>
       </View>
 

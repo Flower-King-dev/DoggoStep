@@ -1,19 +1,140 @@
-import { Text, View, StyleSheet } from "react-native"
+import {
+  Text, View, StyleSheet,
+  Alert, Platform, TouchableOpacity,
+  Image, TextInput, ScrollView
+} from "react-native"
+import { useState } from 'react'
+import * as ImagePicker from 'expo-image-picker'
+import { Feather } from '@expo/vector-icons'
+
+import CommonButton from '../../componets/CommonButton'
 
 const AddRewardItem = (): React.JSX.Element => {
+  const [image, setImage] = useState<string | null>(null)
+  const [name, setName] = useState<string>('')
+  const [description, setDescription] = useState<string>('')
+  const [requirePoint, setRequirePoint] = useState<number>(0)
+
+  const pickImage = async () => {
+    // 画像選択の権限を取得
+    if (Platform.OS !== 'web') {
+      const { status } = await ImagePicker.getMediaLibraryPermissionsAsync()
+      // 未許可ならリクエスト
+      if (status !== 'granted') {
+        const { status: newStatus } =
+          await ImagePicker.requestMediaLibraryPermissionsAsync()
+        if (newStatus !== 'granted') {
+          Alert.alert('画像ライブラリへのアクセスが拒否されました。')
+          return
+        }
+      }
+    }
+    // 許可されていれば、ピッカーを表示
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: 'images',
+      allowsEditing: true,
+      aspect: [4, 4],
+      quality: 1
+    })
+    if (!result.canceled) {
+      // 画像が選択された場合、stateに保存
+      setImage(result.assets[0].uri)
+    }
+  }
+
+  const handlePress = (): void => {
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>ここに報酬アイテム追加のUIを実装</Text>
-    </View>
+    <ScrollView style={styles.container}>
+      <View style={styles.imageContainer}>
+        <TouchableOpacity style={styles.imageButton} onPress={pickImage}>
+          {image ?
+            <Image source={{ uri: image }} style={styles.image} />
+            :
+            <Feather
+              name='camera'
+              size={64}
+              color='#FFFFFF'
+            />
+          }
+        </TouchableOpacity>
+      </View>
+      <View style={styles.infoContainer}>
+        <View style={styles.infoEachBox}>
+          <Text style={styles.infoLabel}>名前</Text>
+          <TextInput style={styles.infoTextInput} placeholder='名前' />
+        </View>
+        <View style={styles.infoEachBox}>
+          <Text style={styles.infoLabel}>説明文</Text>
+          <TextInput style={[styles.infoTextInput, { height: 300 }]} placeholder='説明文' />
+        </View>
+        <View style={styles.infoEachBox}>
+          <Text style={styles.infoLabel}>名前</Text>
+          <TextInput style={styles.infoTextInput} placeholder='必要ポイント数' />
+        </View>
+      </View>
+
+      <View style={styles.buttonContainer}>
+        <CommonButton
+          label='登録'
+          onPress={handlePress}
+          style={{ marginTop: 20 }}
+        />
+      </View>
+    </ScrollView>
   )
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    marginBottom: 64
+  },
+  imageContainer: {
+    width: '100%',
+    height: 200,
+    marginTop: 160,
+    alignItems: 'center',
+    backgroundColor: '#f0f0f0'
+  },
+  imageButton: {
+    width: 200,
+    height: 200,
+    backgroundColor: '#D9D9D9',
     justifyContent: 'center',
     alignItems: 'center'
+  },
+  image : {
+    width: 200,
+    height: 200
+  },
+  infoContainer: {
+    paddingHorizontal: 32
+  },
+  infoEachBox: {
+    marginBottom: 16,
+    justifyContent: 'center'
+  },
+  infoLabel: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: 'bold',
+    marginBottom: 8
+  },
+  infoTextInput: {
+    height: 48,
+    borderWidth: 1,
+    borderColor: '#D9D9D9',
+    borderRadius: 8,
+    paddingHorizontal: 16
+  },
+  buttonContainer: {
+    paddingHorizontal: 32,
+    marginTop: 24,
+    alignItems: 'center'
   }
+
 })
 
 export default AddRewardItem

@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react'
 
 import { auth, db } from '../../config'
 import Header from '../../componets/Header'
-import profilePic from '../../../assets/profile-pic.png'
+import profileDefault from '../../../assets/profile-default.png'
 import CommonButton from '../../componets/CommonButton'
 import { type UserData } from '../../types/userData'
 
@@ -103,14 +103,17 @@ const Setting = (): React.JSX.Element => {
             <View style={styles.profileTopBox}>
               <View style={styles.profilePictureBox}>
                 <Image
-                  source={userData.profilePicture ? { uri: userData.profilePicture } : profilePic}
-                // 後ほど、画像を追加していない人向けにデフォルト画像を用意する
+                  source={userData.profilePicture ? { uri: userData.profilePicture } : profileDefault}
                   style={styles.profilePicture}
                 />
               </View>
               <View style={styles.profileTopRightBox}>
-                <Text style={styles.profileTopRightText}>{userData.name}</Text>
-                <Text style={styles.profileTopRightText}>{userData.sex}</Text>
+                <Text style={styles.profileTopRightText}>
+                  {userData.name ? `名前 : ${userData.name}` : '名前 : 未設定'}
+                </Text>
+                <Text style={styles.profileTopRightText}>
+                  {userData.sex ? `性別 : ${userData.sex}` : '性別 : 未設定'}
+                </Text>
               </View>
             </View>
             <View>
@@ -126,7 +129,9 @@ const Setting = (): React.JSX.Element => {
               </View>
               <View style={styles.profileBottomBox}>
                 <Text style={styles.profileBottomText}>犬種</Text>
-                <Text style={styles.profileBottomText}>{userData.breed}</Text>
+                <Text style={styles.profileBottomText}>
+                  {userData.breed ? userData.breed : '未設定'}
+                </Text>
               </View>
             </View>
           </TouchableOpacity>

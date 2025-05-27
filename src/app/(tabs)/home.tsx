@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 
 import { db, auth } from '../../config'
 import bgImage from '../../../assets/home-bg.png'
-import profilePic from '../../../assets/profile-pic.png'
+import profileDefault from '../../../assets/profile-default.png'
 import Header from '../../componets/Header'
 import RecordItem from '../../componets/RecordItem'
 import CircleButton from '../../componets/CircleButton'
@@ -65,13 +65,14 @@ const Home = (): React.JSX.Element => {
           <View style={styles.profile}>
             <View style={styles.profilePictureBox}>
               <Image
-                source={userData.profilePicture ? { uri: userData.profilePicture } : profilePic}
-                // 後ほど、画像を追加していない人向けにデフォルト画像を用意する
+                source={userData.profilePicture ? { uri: userData.profilePicture } : profileDefault}
                 style={styles.profilePicture}
               />
             </View>
             <View style={styles.profileTextBox}>
-              <Text style={styles.profileText}>{userData.name}</Text>
+              <Text style={styles.profileText}>
+                {userData.name ? userData.name : '名前 : 未設定'}
+              </Text>
               {userData.breed.length < 5 ?
                 <Text style={styles.profileText}>{userData.breed}・{userData.sex}</Text>
                 :

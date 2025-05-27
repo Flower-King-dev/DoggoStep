@@ -5,15 +5,26 @@ import { useState, useEffect } from 'react'
 import { db } from '../../config'
 import ExchangeItem from '../../componets/ExchangeItem'
 import PointBox from '../../componets/PointBox'
+import { type RewardItem } from '../../types/rewardItem'
 
 const Exchange = (): React.JSX.Element => {
+  const [rewardItems, setRewardItems] = useState<RewardItem[]>([])
   useEffect(() => {
     const ref = collection(db, 'rewardItems')
     const q = query(ref)
     const unsubscribe = onSnapshot(q, (snapshot) => {
+      const remoteRewardItems: RewardItem[] = []
       snapshot.forEach((doc) => {
-        console.log('reward', doc.data())
+        const { name, description, requirePoint, image } = doc.data()
+        remoteRewardItems.push({
+          id: doc.id,
+          name,
+          description,
+          requirePoint,
+          image
+        })
       })
+      setRewardItems(remoteRewardItems)
     })
     return unsubscribe
   }, [])

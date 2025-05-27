@@ -2,7 +2,6 @@ import {
   View, Text, TouchableOpacity,
   Image, StyleSheet, Alert
 } from 'react-native'
-import { Feather } from '@expo/vector-icons'
 import { router } from 'expo-router'
 import { signOut } from 'firebase/auth'
 
@@ -10,16 +9,6 @@ import { auth } from '../../config'
 import Header from '../../componets/Header'
 import profilePic from '../../../assets/profile-pic.png'
 import CommonButton from '../../componets/CommonButton'
-
-const settingIcon = (): React.JSX.Element => {
-  return (
-    <Feather
-      name='settings'
-      size={24}
-      color='#FFFFFF'
-    />
-  )
-}
 
 const handleLogoutPress = (): void => {
   // ログアウト処理
@@ -37,8 +26,7 @@ const Setting = (): React.JSX.Element => {
     <View style={styles.container}>
       <Header
         title='設定'
-        rightText={settingIcon()}
-        isRightText
+        isRightText={false}
         isLeftText={false}
       />
       <View style={styles.mainContainer}>

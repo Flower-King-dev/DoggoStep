@@ -1,4 +1,4 @@
-import { View, StyleSheet } from 'react-native'
+import { View, StyleSheet, FlatList } from 'react-native'
 import { collection, onSnapshot, query } from 'firebase/firestore'
 import { useState, useEffect } from 'react'
 
@@ -31,12 +31,11 @@ const Exchange = (): React.JSX.Element => {
   return (
     <View style={styles.container}>
       <PointBox />
-
-      <View style={styles.itemContainer}>
-        {rewardItems.map((rewardItem) => (
-          <ExchangeItem key={rewardItem.id} rewardItem={rewardItem} />
-        ))}
-      </View>
+      <FlatList
+        data={rewardItems}
+        renderItem={({ item }) => <ExchangeItem rewardItem={item} />}
+        style={styles.itemContainer}
+      />
     </View>
   )
 }

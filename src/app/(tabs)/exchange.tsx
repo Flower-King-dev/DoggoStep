@@ -1,9 +1,22 @@
 import { View, StyleSheet } from 'react-native'
+import { collection, onSnapshot, query } from 'firebase/firestore'
+import { useState, useEffect } from 'react'
 
+import { db } from '../../config'
 import ExchangeItem from '../../componets/ExchangeItem'
 import PointBox from '../../componets/PointBox'
 
 const Exchange = (): React.JSX.Element => {
+  useEffect(() => {
+    const ref = collection(db, 'rewardItems')
+    const q = query(ref)
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      snapshot.forEach((doc) => {
+        console.log('reward', doc.data())
+      })
+    })
+    return unsubscribe
+  }, [])
   return (
     <View style={styles.container}>
       <PointBox />

@@ -44,26 +44,6 @@ const Reward = (): React.JSX.Element => {
     isStepShare: false
   })
   useEffect(() => {
-    let lastDate = new Date().toDateString()
-    const interval = setInterval(() => {
-      const currentDate = new Date().toDateString()
-      if (currentDate !== lastDate) {
-        lastDate = currentDate
-        if (auth.currentUser) {
-          const userRef = doc(db, "users", auth.currentUser.uid)
-          updateDoc(userRef, {
-            isStepShare: false,
-            dailyCount: 5,
-            stepCount: 0,
-            dailyStepRewardDoneCount: 0,
-            dailyStepRewardCount: 0
-          })
-        }
-      }
-    }, 60 * 1000)
-    return () => clearInterval(interval)
-  }, [])
-  useEffect(() => {
     if (auth.currentUser === null) return
     const ref = doc(db, 'users', auth.currentUser.uid)
     const unsubscribe = onSnapshot(ref, (docSnap) => {

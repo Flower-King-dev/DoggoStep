@@ -117,7 +117,11 @@ const Home = (): React.JSX.Element => {
             totalLoginCount: (userData.totalLoginCount || 0) + 1,
             lastLogin: new Date(),
             stepCount: 0,
-            calorieCount: 0
+            calorieCount: 0,
+            isStepShare: false,
+            dailyCount: 5,
+            dailyStepRewardDoneCount: 0,
+            dailyStepRewardCount: 0
           })
         }
         setUserData(userData)

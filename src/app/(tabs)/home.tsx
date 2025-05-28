@@ -116,7 +116,8 @@ const Home = (): React.JSX.Element => {
           updateDoc(ref, {
             totalLoginCount: (userData.totalLoginCount || 0) + 1,
             lastLogin: new Date(),
-            stepCount: 0
+            stepCount: 0,
+            calorieCount: 0
           })
         }
         setUserData(userData)

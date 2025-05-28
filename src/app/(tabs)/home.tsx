@@ -95,6 +95,7 @@ const Home = (): React.JSX.Element => {
         const lastLogin = userData.lastLogin ? new Date(userData.lastLogin.seconds * 1000) : null
 
         // 日付が変わっていればログインカウントを増やす
+        // 日付が変わっていれば歩数をリセットする
         if (
           !lastLogin ||
           lastLogin.getFullYear() !== today.getFullYear() ||
@@ -103,7 +104,8 @@ const Home = (): React.JSX.Element => {
         ) {
           updateDoc(ref, {
             totalLoginCount: (userData.totalLoginCount || 0) + 1,
-            lastLogin: new Date()
+            lastLogin: new Date(),
+            stepCount: 0
           })
         }
         setUserData(userData)

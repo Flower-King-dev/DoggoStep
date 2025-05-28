@@ -114,8 +114,17 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
     console.log('ユーザー登録完了')
     router.replace('/auth/nameRegister')
   } catch (error) {
+    const err = error as { code?: string }
+    if (err.code === 'auth/email-already-in-use') {
+      Alert.alert('エラー', 'このメールアドレスはすでに使用されています。')
+    } else if (err.code === 'auth/invalid-email') {
+      Alert.alert('エラー', 'メールアドレスの形式が正しくありません。')
+    } else if (err.code === 'auth/weak-password') {
+      Alert.alert('エラー', 'パスワードは6文字以上である必要があります。')
+    } else {
+      Alert.alert('エラー', '会員登録に失敗しました。')
+    }
     console.error(error)
-    Alert.alert('エラー', '登録に失敗しました。')
   }
 }
 

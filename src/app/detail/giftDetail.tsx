@@ -1,10 +1,14 @@
-import { View, ScrollView, Text, StyleSheet } from "react-native"
+import { View, ScrollView, Text, StyleSheet, Image } from "react-native"
 import { router, useLocalSearchParams } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
+import { onSnapshot, doc } from "firebase/firestore"
+import { useEffect, useState } from "react"
 
+import { auth, db } from "../../config"
 import Header from "../../componets/Header"
 import PointBox from "../../componets/PointBox"
 import CommonButton from "../../componets/CommonButton"
+import { type RewardItem } from "../../types/rewardItem"
 
 const backIcon = (): React.JSX.Element => {
   return (
@@ -27,7 +31,22 @@ const handleBackPress = (): void => {
 
 const GiftDetail = (): React.JSX.Element => {
   const { id } = useLocalSearchParams()
-  console.log(`GiftDetail ID: ${id}`)
+  const [rewardItem, setRewardItem] = useState<RewardItem | null>(null)
+  useEffect(() => {
+    if (auth.currentUser === null) return
+    const ref = doc(db, 'rewardItems', String(id))
+    const unsubscribe = onSnapshot(ref, (rewardDoc) => {
+      const { name, description, requirePoint, image } = rewardDoc.data() as RewardItem
+      setRewardItem({
+        id: rewardDoc.id,
+        name,
+        description,
+        requirePoint,
+        image
+      })
+    })
+    return unsubscribe
+  }, [])
   return (
     <View style={styles.container}>
       <Header
@@ -42,50 +61,27 @@ const GiftDetail = (): React.JSX.Element => {
 
         <View style={styles.giftContainer}>
           <View style={styles.giftNameBox}>
-            <Text style={styles.giftName}>●鹿ジャーキー</Text>
+            <Text style={styles.giftName}>{`●${rewardItem?.name}`}</Text>
           </View>
           <View style={styles.giftPictureBox}>
-            <Text style={styles.giftPicture}>写真</Text>
+            <Image
+              source={{ uri: rewardItem?.image }}
+              style={styles.giftPicture}
+              resizeMode='cover'
+            />
           </View>
           <ScrollView
             style={styles.giftDescBox}
             contentContainerStyle={{ paddingBottom: 16 }}
           >
             <Text style={styles.giftDesc}>
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
-              商品の説明を詳しく書くエリア。
-              テストのために長めに書いています。
+              {rewardItem?.description || 'このギフトの説明はありません。'}
             </Text>
           </ScrollView>
           <View style={styles.giftRequirePointBox}>
-            <Text style={styles.giftRequirePoint}>必要ポイント : 12,000 P</Text>
+            <Text style={styles.giftRequirePoint}>
+              {`必要ポイント : ${rewardItem?.requirePoint}`}
+            </Text>
           </View>
           <View style={styles.bottomContainer}>
             <CommonButton
@@ -128,17 +124,14 @@ const styles = StyleSheet.create({
     color: '#F48C66'
   },
   giftPictureBox: {
-    height: 160,
-    backgroundColor: '#F48C66',
+    height: 200,
     marginBottom: 24,
     justifyContent: 'center',
     alignItems: 'center'
   },
   giftPicture: {
-    fontSize: 24,
-    lineHeight: 32,
-    fontWeight: 'bold',
-    color: '#fff'
+    width: '100%',
+    height: 200
   },
   giftDescBox: {
     height: 176,

@@ -1,5 +1,5 @@
 import { View, ScrollView, Text, StyleSheet } from "react-native"
-import { router } from "expo-router"
+import { router, useLocalSearchParams } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
 
 import Header from "../../componets/Header"
@@ -26,6 +26,8 @@ const handleBackPress = (): void => {
 }
 
 const GiftDetail = (): React.JSX.Element => {
+  const { id } = useLocalSearchParams()
+  console.log(`GiftDetail ID: ${id}`)
   return (
     <View style={styles.container}>
       <Header

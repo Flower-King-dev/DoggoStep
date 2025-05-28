@@ -11,7 +11,10 @@ const ExchangeItem = (props: Props): React.JSX.Element => {
   const { rewardItem } = props
   const { name, description, requirePoint, image } = rewardItem
   return (
-    <Link href='/detail/giftDetail' asChild>
+    <Link
+      href={{ pathname: '/detail/giftDetail', params: { id: rewardItem.id } }}
+      asChild
+    >
       <TouchableOpacity style={styles.exchangeItem}>
         <View style={styles.exchangeItemPictureBox}>
           <Image source={{ uri: image }} style={styles.exchangeItemPicture} />

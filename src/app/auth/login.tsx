@@ -20,8 +20,18 @@ const handlePress = (email: string, password: string): void => {
       router.replace('/(tabs)/home')
     })
     .catch((error) => {
-      console.log(error)
-      Alert.alert('エラー', 'ログインに失敗しました。')
+      if (error.code === 'auth/invalid-email') {
+        Alert.alert('エラー', 'メールアドレスの形式が正しくありません。')
+      } else if (error.code === 'auth/invalid-login-credentials') {
+        Alert.alert('エラー', 'メールアドレスまたはパスワードが正しくありません。')
+      } else if (error.code === 'auth/user-not-found') {
+        Alert.alert('エラー', 'そのメールアドレスは登録されていません。')
+      } else if (error.code === 'auth/wrong-password') {
+        Alert.alert('エラー', 'パスワードが正しくありません。')
+      } else {
+        Alert.alert('エラー', 'ログインに失敗しました。')
+      }
+      console.log('ログインエラー:', error)
     })
   }
 

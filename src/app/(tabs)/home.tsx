@@ -1,7 +1,8 @@
 import { View, Text, Image, ImageBackground, StyleSheet } from 'react-native'
 import { router } from 'expo-router'
-import { doc, onSnapshot, updateDoc } from 'firebase/firestore'
+import { doc, onSnapshot, updateDoc, getDoc } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
+import { Pedometer } from 'expo-sensors'
 
 import { db, auth } from '../../config'
 import bgImage from '../../../assets/home-bg.png'
@@ -10,12 +11,59 @@ import Header from '../../componets/Header'
 import RecordItem from '../../componets/RecordItem'
 import CircleButton from '../../componets/CircleButton'
 import { type UserData } from '../../types/userData'
+import { AppState } from 'react-native'
 
-const handlePress = (): void => {
+/**
+ * handleStartPress is now a factory that takes userData as an argument.
+ */
+let appStateListener: { remove: () => void } | null = null
 
+const handleStartPress = (): void => {
+  let lastCheckedDate = new Date()
+
+  // 計測開始時の歩数を取得
+  Pedometer.getStepCountAsync(new Date(Date.now() - 1000 * 60 * 60 * 24), new Date())
+    .then(() => {
+      lastCheckedDate = new Date()
+    })
+
+  // フォアグラウンド復帰時の処理
+  const handleAppStateChange = (nextAppState: string) => {
+    if (nextAppState === 'active') {
+      const now = new Date()
+      Pedometer.getStepCountAsync(lastCheckedDate, now)
+        .then(result => {
+          const diff = result.steps
+          // 歩数の差分をDBに加算
+            if (auth.currentUser) {
+            const ref = doc(db, 'users', auth.currentUser.uid)
+            // Firestoreの現在の歩数を取得してから加算する
+            getDoc(ref).then((docSnap) => {
+              if (docSnap.exists()) {
+                const currentStepCount = (docSnap.data().stepCount || 0)
+                updateDoc(ref, {
+                  stepCount: currentStepCount + diff
+                })
+              }
+            })
+            }
+          lastCheckedDate = now
+        })
+    }
+  }
+
+  appStateListener = AppState.addEventListener('change', handleAppStateChange)
+}
+
+const handleFinishPress = (): void => {
+  if (appStateListener) {
+    appStateListener.remove()
+    appStateListener = null
+  }
 }
 
 const Home = (): React.JSX.Element => {
+  const [isWalking, setIsWalking] = useState(false)
   const [userData, setUserData] = useState<UserData>({
     birthday: null,
     breed: '',
@@ -124,9 +172,26 @@ const Home = (): React.JSX.Element => {
             />
 
           </View>
-
           <View style={styles.bottomContainer}>
-            <CircleButton onPress={handlePress}>START</CircleButton>
+            {isWalking ? (
+              <CircleButton
+                onPress={() => {
+                  setIsWalking(false)
+                  handleFinishPress()
+                }}
+              >
+                FINISH
+              </CircleButton>
+            ) : (
+              <CircleButton
+                onPress={() => {
+                  setIsWalking(true)
+                  handleStartPress()
+                }}
+              >
+                START
+              </CircleButton>
+            )}
           </View>
         </View>
       </ImageBackground>

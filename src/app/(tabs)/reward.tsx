@@ -51,7 +51,13 @@ const Reward = (): React.JSX.Element => {
         lastDate = currentDate
         if (auth.currentUser) {
           const userRef = doc(db, "users", auth.currentUser.uid)
-          updateDoc(userRef, { isStepShare: false })
+          updateDoc(userRef, {
+            isStepShare: false,
+            dailyCount: 5,
+            stepCount: 0,
+            dailyStepRewardDoneCount: 0,
+            dailyStepRewardCount: 0
+          })
         }
       }
     }, 60 * 1000)

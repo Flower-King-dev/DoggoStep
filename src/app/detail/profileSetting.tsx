@@ -3,19 +3,43 @@ import {
   TextInput, Platform, TouchableOpacity,
   Alert, Image
 } from 'react-native'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import DropDownPicker from 'react-native-dropdown-picker'
 import DateTimePickerModal from 'react-native-modal-datetime-picker'
 import * as ImagePicker from 'expo-image-picker'
 import { Feather } from '@expo/vector-icons'
 import { router } from 'expo-router'
+import { doc, getDoc, updateDoc } from 'firebase/firestore'
 
+import { db, auth } from "../../config"
 import Header from '../../componets/Header'
 import CommonButton from '../../componets/CommonButton'
+import { type UserData } from '../../types/userData'
 
-const handleSavePress = (): void => {
-  // プロフィールの変更を保存
-  router.back()
+const handleSavePress = (
+  image: string,
+  name: string,
+  breed: string,
+  sex: string,
+  birthday: Date
+): void => {
+  if (auth.currentUser === null) return
+  const ref = doc(db, 'users', auth.currentUser.uid)
+  updateDoc(ref, {
+    profilePicture: image,
+    name,
+    breed,
+    sex,
+    birthday
+  })
+    .then(() => {
+      router.back()
+    })
+    .catch((error) => {
+      console.error('Error updating user data:', error)
+      Alert.alert('エラー', 'プロフィールの更新に失敗しました。')
+    }
+  )
 }
 
 const handleCancelPress = (): void => {
@@ -23,14 +47,16 @@ const handleCancelPress = (): void => {
 }
 
 const ProfileSetting = (): React.JSX.Element => {
+  const [name, setName] = useState<string>('')
+  const [breed, setBreed] = useState<string>('')
   // 画像選択関連
   const [image, setImage] = useState<string | null>(null)
   // 性別の選択関連
   const [open, setOpen] = useState<boolean>(false)
-  const [value, setValue] = useState<string | null>(null)
+  const [sex, setSex] = useState<string | null>(null)
   const [items, setItems] = useState([
-    { label : '男の子', value: 'boy' },
-    { label : '女の子', value: 'girl' }
+    { label : '男の子', value: '男の子' },
+    { label : '女の子', value: '女の子' }
   ])
   // 誕生日の選択関連
   const [isDatePickerVisible, setDatePickerVisible] = useState<boolean>(false)
@@ -69,6 +95,27 @@ const ProfileSetting = (): React.JSX.Element => {
     }
   }
 
+  useEffect(() => {
+    if (auth.currentUser === null) return
+    const ref = doc(db, 'users', auth.currentUser.uid)
+    getDoc(ref)
+      .then((docRef) => {
+        const remoteUserData = docRef.data() as UserData
+        setImage(remoteUserData.profilePicture || null)
+        setName(remoteUserData.name || '')
+        setBreed(remoteUserData.breed || '')
+        setSex(remoteUserData.sex || null)
+        setSelectedDate(remoteUserData.birthday ?
+          new Date(remoteUserData.birthday.seconds * 1000)
+          :
+          null
+        )
+      })
+      .catch((error) => {
+        console.error('Error fetching user data:', error)
+      })
+  }, [])
+
   return (
     <View style={styles.container}>
       <Header
@@ -98,22 +145,32 @@ const ProfileSetting = (): React.JSX.Element => {
         <View style={styles.profileInfoContainer}>
           <View style={styles.profileInfoEachBox}>
             <Text style={styles.profileInfoLabel}>名前</Text>
-            <TextInput style={styles.profileInfoTextInput} placeholder='ユキ' />
+            <TextInput
+              style={styles.profileInfoTextInput}
+              autoCapitalize='none'
+              value={name}
+              onChangeText={(text) => setName(text)}
+            />
           </View>
           <View style={styles.profileInfoEachBox}>
             <Text style={styles.profileInfoLabel}>犬種</Text>
-            <TextInput style={styles.profileInfoTextInput} placeholder='柴犬' />
+            <TextInput
+              style={styles.profileInfoTextInput}
+              autoCapitalize='none'
+              value={breed}
+              onChangeText={(text) => setBreed(text)}
+            />
           </View>
           <View style={styles.profileInfoEachBox}>
             <Text style={styles.profileInfoLabel}>性別</Text>
             <DropDownPicker
               open={open}
-              value={value}
+              value={sex}
               items={items}
               setOpen={setOpen}
-              setValue={setValue}
+              setValue={setSex}
               setItems={setItems}
-              placeholder='性別を選択'
+              placeholder={sex || '性別を選択'}
               style={styles.profileInfoSexSelect}
             />
           </View>
@@ -140,7 +197,13 @@ const ProfileSetting = (): React.JSX.Element => {
           <CommonButton
             label='保存'
             style={{ marginBottom: 24}}
-            onPress={handleSavePress}
+            onPress={() => handleSavePress(
+              image || '',
+              name,
+              breed,
+              sex || '',
+              selectedDate || new Date()
+            )}
           />
           <CommonButton
             label='キャンセル'

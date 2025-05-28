@@ -115,23 +115,28 @@ const GiftDetail = (): React.JSX.Element => {
             <Text style={styles.giftRequirePoint}>
               {`必要ポイント : ${rewardItem?.requirePoint}`}
             </Text>
+            {userData.point < (rewardItem?.requirePoint ?? 0) && (
+              <Text style={styles.giftRequirePointSub}>ポイントが足りません</Text>
+            )}
           </View>
-          <View style={styles.bottomContainer}>
-            <CommonButton
+            <View style={styles.bottomContainer}>
+              <CommonButton
               label='交換する'
               style={{
                 shadowColor: '#000',
                 shadowOpacity: 0.25,
                 shadowOffset: {
-                  width: 4,
-                  height: 4
+                width: 4,
+                height: 4
                 },
                 shadowRadius: 8,
-                elevation: 4
+                elevation: 4,
+                opacity: userData.point < (rewardItem?.requirePoint ?? 0) ? 0.5 : 1
               }}
               onPress={handlePress}
-            />
-          </View>
+              disabled={userData.point < (rewardItem?.requirePoint ?? 0)}
+              />
+            </View>
         </View>
       </ScrollView>
 
@@ -186,6 +191,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     fontWeight: 'bold',
+    color: 'red'
+  },
+  giftRequirePointSub: {
+    marginTop: 8,
+    fontSize: 12,
+    lineHeight: 16,
     color: 'red'
   },
   bottomContainer: {

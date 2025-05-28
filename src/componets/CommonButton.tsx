@@ -8,12 +8,17 @@ interface Props {
   style?: ViewStyle
   textStyle?: TextStyle
   onPress?: () => void
+  disabled?: boolean
 }
 
 const CommonButton = (props: Props): React.JSX.Element => {
   const { label, style, textStyle, onPress } = props
   return (
-    <TouchableOpacity onPress={onPress} style={[styles.commonButton, style]}>
+    <TouchableOpacity
+      onPress={onPress}
+      style={[styles.commonButton, style]}
+      disabled={props.disabled}
+    >
       <Text style={[styles.commonButtonLabel, textStyle]}>{label}</Text>
     </TouchableOpacity>
   )

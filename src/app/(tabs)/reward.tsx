@@ -64,6 +64,11 @@ const Reward = (): React.JSX.Element => {
           desc={`あと${userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount}回`}
           buttonLabel='GET'
         />
+        <RewardItem
+          text='今日の歩数をシェアする'
+          desc='X（旧Twitter）でシェアするとポイントGET'
+          buttonLabel='GET'
+        />
         <InviteItem inviteCode={userData.inviteCode} />
       </View>
     </View>

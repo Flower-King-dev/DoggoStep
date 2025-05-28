@@ -1,7 +1,29 @@
-import { View, Text, StyleSheet } from "react-native"
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native"
+import { FontAwesome6, Fontisto } from "@expo/vector-icons"
+import * as Linking from "expo-linking"
 
 interface Props {
   inviteCode: string
+}
+
+const handleXPress = (inviteCode: string): void => {
+  const tweetText = encodeURIComponent(`📢紹介キャンペーン中！${'\n'}${'\n'}毎日のわんこの散歩でポイントGET🐾${'\n'}${'\n'}今なら招待コードを使うと【ボーナスポイント】がもらえるよ🎉${'\n'}${'\n'}👇アプリDLして招待コードを入力${'\n'}【${inviteCode}】${'\n'}${'\n'}ポイントでおやつやグッズと交換できる！🍖🧸${'\n'}${'\n'}#犬の散歩`)
+  const tweetUrl = `https://twitter.com/intent/tweet?text=${tweetText}`
+  Linking.openURL(tweetUrl)
+}
+const handleInstaPress = (): void => {
+  const instaUrl = `https://www.instagram.com/create/story/`
+  Linking.openURL(instaUrl)
+}
+const handleLinePress = (inviteCode: string): void => {
+  const lineText = encodeURIComponent(`📢紹介キャンペーン中！\n\n毎日のわんこの散歩でポイントGET🐾\n\n今なら招待コードを使うと【ボーナスポイント】がもらえるよ🎉\n\n👇アプリDLして招待コードを入力\n【${inviteCode}】\n\nポイントでおやつやグッズと交換できる！🍖🧸\n\n#犬の散歩`)
+  const lineUrl = `https://line.me/R/msg/text/?${lineText}`
+  Linking.openURL(lineUrl)
+}
+const handleFacebookPress = (inviteCode: string): void => {
+  const facebookText = encodeURIComponent(`📢紹介キャンペーン中！\n\n毎日のわんこの散歩でポイントGET🐾\n\n今なら招待コードを使うと【ボーナスポイント】がもらえるよ🎉\n\n👇アプリDLして招待コードを入力\n【${inviteCode}】\n\nポイントでおやつやグッズと交換できる！🍖🧸\n\n#犬の散歩`)
+  const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=&quote=${facebookText}`
+  Linking.openURL(facebookUrl)
 }
 
 const InviteItem = (props: Props): React.JSX.Element => {
@@ -18,18 +40,30 @@ const InviteItem = (props: Props): React.JSX.Element => {
         </View>
       </View>
       <View style={styles.inviteItemIconInner}>
-        <View style={styles.inviteItemIconBox}>
-          <Text style={styles.inviteItemIcon}>X</Text>
-        </View>
-        <View style={styles.inviteItemIconBox}>
-          <Text style={styles.inviteItemIcon}>I</Text>
-        </View>
-        <View style={styles.inviteItemIconBox}>
-          <Text style={styles.inviteItemIcon}>L</Text>
-        </View>
-        <View style={styles.inviteItemIconBox}>
-          <Text style={styles.inviteItemIcon}>M</Text>
-        </View>
+        <TouchableOpacity
+          style={[styles.inviteItemIconBox, styles.x]}
+          onPress={() => handleXPress(inviteCode)}
+        >
+          <FontAwesome6 name="x-twitter" size={24} color="#fff" />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.inviteItemIconBox, styles.instagram]}
+          onPress={handleInstaPress}
+        >
+          <Fontisto name="instagram" size={24} color="#fff" />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.inviteItemIconBox, styles.line]}
+          onPress={() => handleLinePress(inviteCode)}
+        >
+          <Fontisto name="line" size={24} color="#fff" />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.inviteItemIconBox, styles.facebook]}
+          onPress={() => handleFacebookPress(inviteCode)}
+        >
+          <Fontisto name="facebook" size={24} color="#fff" />
+        </TouchableOpacity>
       </View>
     </View>
   )
@@ -69,14 +103,19 @@ const styles = StyleSheet.create({
     height: 32,
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: 16,
-    backgroundColor: 'gray'
+    marginLeft: 16
   },
-  inviteItemIcon: {
-    fontSize: 16,
-    lineHeight: 32,
-    fontWeight: 'bold',
-    color: '#fff'
+  x: {
+    backgroundColor: '#222'
+  },
+  instagram: {
+    backgroundColor: '#E1306C'
+  },
+  line: {
+    backgroundColor: '#00C300'
+  },
+  facebook: {
+    backgroundColor: '#1877F2'
   }
 })
 

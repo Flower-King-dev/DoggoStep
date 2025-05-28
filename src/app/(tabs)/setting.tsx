@@ -4,7 +4,7 @@ import {
 } from 'react-native'
 import { router } from 'expo-router'
 import { signOut } from 'firebase/auth'
-import { doc, onSnapshot } from 'firebase/firestore'
+import { doc, onSnapshot, deleteDoc } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 
 import { auth, db } from '../../config'
@@ -38,7 +38,21 @@ const handleDeletePress = (): void => {
         text: '削除',
         style: 'destructive',
         onPress: () => {
-          // アカウント削除のロジックをここに追加
+          if (auth.currentUser) {
+            const ref = doc(db, 'users', auth.currentUser.uid)
+            deleteDoc(ref)
+            auth.currentUser.delete()
+              .catch(async (error) => {
+              // 再認証が必要な場合
+              if (error.code === 'auth/requires-recent-login') {
+                Alert.alert('エラー', '再ログイン後に再度お試しください。')
+                await signOut(auth)
+                router.replace('/auth/login')
+              } else {
+                Alert.alert('エラー', 'アカウント削除に失敗しました。')
+              }
+            })
+          }
           Alert.alert('アカウントが削除されました。')
           router.replace('/auth/login')
         }

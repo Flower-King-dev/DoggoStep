@@ -83,7 +83,18 @@ const Home = (): React.JSX.Element => {
     totalLoginCount: 0,
     isStepShare: false
   })
-
+  // 歩数から消費カロリーを計算
+  useEffect(() => {
+    const calorieCount = Math.round((userData.stepCount || 0) * 0.00948)
+    setUserData(prev => ({
+      ...prev,
+      calorieCount
+    }))
+    if (auth.currentUser) {
+      const ref = doc(db, 'users', auth.currentUser.uid)
+      updateDoc(ref, { calorieCount })
+    }
+  }, [userData.stepCount])
   // ログイン数をカウントする
   useEffect(() => {
     if (auth.currentUser === null) return
@@ -169,7 +180,7 @@ const Home = (): React.JSX.Element => {
               onPress={() => router.push('/(tabs)/reward')}
             />
             <RecordItem
-              text={`消費カロリー : ${userData.calorieCount.toLocaleString()}kcal`}
+              text={`消費カロリー : 約${userData.calorieCount.toLocaleString()}kcal`}
               isButton={false}
             />
 

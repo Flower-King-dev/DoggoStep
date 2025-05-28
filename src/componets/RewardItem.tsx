@@ -1,20 +1,29 @@
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native"
+import {
+  View, Text, TouchableOpacity, StyleSheet, type ViewStyle
+} from "react-native"
 
 interface Props {
   text: string
   desc: string
   buttonLabel: string
+  style?: ViewStyle
+  onPress?: () => void
+  disabled?: boolean
 }
 
 const RewardItem = (props: Props): React.JSX.Element => {
-  const { text, desc, buttonLabel } = props
+  const { text, desc, buttonLabel, style, onPress, disabled } = props
   return (
     <View style={styles.rewardItem}>
       <View>
         <Text style={styles.rewardItemText}>{text}</Text>
         <Text style={styles.rewardItemDesc}>{desc}</Text>
       </View>
-      <TouchableOpacity style={styles.rewardItemButton}>
+      <TouchableOpacity
+        style={[styles.rewardItemButton, style]}
+        onPress={onPress}
+        disabled={disabled}
+      >
         <Text style={styles.rewardItemButtonLabel}>{buttonLabel}</Text>
       </TouchableOpacity>
     </View>

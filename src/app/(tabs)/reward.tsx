@@ -2,12 +2,27 @@ import { View, StyleSheet } from "react-native"
 import { router } from "expo-router"
 import { useState, useEffect } from "react"
 import { doc, onSnapshot } from "firebase/firestore"
+import * as Linking from "expo-linking"
 
 import { db, auth } from "../../config"
 import Header from "../../componets/Header"
 import RewardItem from "../../componets/RewardItem"
 import InviteItem from "../../componets/InviteItem"
 import { type UserData } from "../../types/userData"
+import { updateDoc, increment } from "firebase/firestore"
+
+const handleSharePress = (steps: number): void => {
+  const tweetText = encodeURIComponent(`今日の DoggoStep 🐶🚶‍♂️${'\n'}一緒に歩いた歩数は…なんと ${steps}歩！！${'\n'}${'\n'}毎日の散歩でポイントもらえるアプリで記録中🎁${'\n'}▼アプリはこちら${'\n'}{app_link}${'\n'}${'\n'}#犬の散歩 #愛犬との暮らし #犬活 #歩数記録`)
+    const tweetUrl = `https://twitter.com/intent/tweet?text=${tweetText}`
+    Linking.openURL(tweetUrl)
+  if (auth.currentUser) {
+    const userRef = doc(db, "users", auth.currentUser.uid)
+    updateDoc(userRef, {
+      point: increment(45),
+      isStepShare: true
+    })
+  }
+}
 
 const Reward = (): React.JSX.Element => {
   const [userData, setUserData] = useState<UserData>({
@@ -26,8 +41,23 @@ const Reward = (): React.JSX.Element => {
     profilePicture: '',
     sex: '',
     stepCount: 0,
-    totalLoginCount: 0
+    totalLoginCount: 0,
+    isStepShare: false
   })
+  useEffect(() => {
+    let lastDate = new Date().toDateString()
+    const interval = setInterval(() => {
+      const currentDate = new Date().toDateString()
+      if (currentDate !== lastDate) {
+        lastDate = currentDate
+        if (auth.currentUser) {
+          const userRef = doc(db, "users", auth.currentUser.uid)
+          updateDoc(userRef, { isStepShare: false })
+        }
+      }
+    }, 60 * 1000)
+    return () => clearInterval(interval)
+  }, [])
   useEffect(() => {
     if (auth.currentUser === null) return
     const ref = doc(db, 'users', auth.currentUser.uid)
@@ -66,8 +96,11 @@ const Reward = (): React.JSX.Element => {
         />
         <RewardItem
           text='今日の歩数をシェアする'
-          desc='X（旧Twitter）でシェアするとポイントGET'
-          buttonLabel='GET'
+          desc='XでシェアするとポイントGET'
+          buttonLabel={userData.isStepShare ? '取得済' : 'GET'}
+          style={{ opacity: userData.isStepShare ? 0.5 : 1 }}
+          onPress={() => handleSharePress(userData.stepCount)}
+          disabled={userData.isStepShare}
         />
         <InviteItem inviteCode={userData.inviteCode} />
       </View>

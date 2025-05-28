@@ -32,7 +32,8 @@ const Home = (): React.JSX.Element => {
     profilePicture: '',
     sex: '',
     stepCount: 0,
-    totalLoginCount: 0
+    totalLoginCount: 0,
+    isStepShare: false
   })
   useEffect(() => {
     if (auth.currentUser === null) return

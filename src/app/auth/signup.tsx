@@ -88,7 +88,8 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
         dailyCount: 5,
         dailyStepRewardCount: 0,
         dailyStepRewardDoneCount: 0,
-        lastLogin: Timestamp.fromDate(new Date())
+        lastLogin: Timestamp.fromDate(new Date()),
+        isStepShare: false
       })
     } else {
       await setDoc(ref, {

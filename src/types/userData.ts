@@ -17,6 +17,7 @@ interface UserData {
   sex: string
   stepCount: number
   totalLoginCount: number
+  isStepShare: boolean
 }
 
 export type { UserData }

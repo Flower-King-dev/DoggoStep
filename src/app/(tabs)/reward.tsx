@@ -1,7 +1,7 @@
 import { View, StyleSheet } from "react-native"
 import { router } from "expo-router"
 import { useState, useEffect } from "react"
-import { doc, onSnapshot } from "firebase/firestore"
+import { doc, onSnapshot, updateDoc, increment } from "firebase/firestore"
 import * as Linking from "expo-linking"
 
 import { db, auth } from "../../config"
@@ -9,7 +9,6 @@ import Header from "../../componets/Header"
 import RewardItem from "../../componets/RewardItem"
 import InviteItem from "../../componets/InviteItem"
 import { type UserData } from "../../types/userData"
-import { updateDoc, increment } from "firebase/firestore"
 
 const handleSharePress = (steps: number): void => {
   const tweetText = encodeURIComponent(`今日の DoggoStep 🐶🚶‍♂️${'\n'}一緒に歩いた歩数は…なんと ${steps}歩！！${'\n'}${'\n'}毎日の散歩でポイントもらえるアプリで記録中🎁${'\n'}▼アプリはこちら${'\n'}{app_link}${'\n'}${'\n'}#犬の散歩 #愛犬との暮らし #犬活 #歩数記録`)
@@ -80,7 +79,7 @@ const Reward = (): React.JSX.Element => {
       />
       <View style={styles.listContainer}>
         <RewardItem
-          text={`累計ログイン : ${userData.totalLoginCount}日`}
+          text={`累計ログイン日数 : ${userData.totalLoginCount}日`}
           desc={`累計${userData.totalLoginCount}日ログイン中`}
           buttonLabel='GET'
         />

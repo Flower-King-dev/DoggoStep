@@ -1,6 +1,6 @@
 import { View, Text, Image, ImageBackground, StyleSheet } from 'react-native'
 import { router } from 'expo-router'
-import { doc, onSnapshot } from 'firebase/firestore'
+import { doc, onSnapshot, updateDoc } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 
 import { db, auth } from '../../config'
@@ -35,6 +35,34 @@ const Home = (): React.JSX.Element => {
     totalLoginCount: 0,
     isStepShare: false
   })
+
+  // ログイン数をカウントする
+  useEffect(() => {
+    if (auth.currentUser === null) return
+    const ref = doc(db, 'users', auth.currentUser.uid)
+    const unsubscribe = onSnapshot(ref, (docSnap) => {
+      if (docSnap.exists()) {
+        const userData = docSnap.data() as UserData
+        const today = new Date()
+        const lastLogin = userData.lastLogin ? new Date(userData.lastLogin.seconds * 1000) : null
+
+        // 日付が変わっていればログインカウントを増やす
+        if (
+          !lastLogin ||
+          lastLogin.getFullYear() !== today.getFullYear() ||
+          lastLogin.getMonth() !== today.getMonth() ||
+          lastLogin.getDate() !== today.getDate()
+        ) {
+          updateDoc(ref, {
+            totalLoginCount: (userData.totalLoginCount || 0) + 1,
+            lastLogin: new Date()
+          })
+        }
+        setUserData(userData)
+      }
+    })
+    return unsubscribe
+  }, [])
   useEffect(() => {
     if (auth.currentUser === null) return
     const ref = doc(db, 'users', auth.currentUser.uid)

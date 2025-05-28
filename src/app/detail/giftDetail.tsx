@@ -9,6 +9,7 @@ import Header from "../../componets/Header"
 import PointBox from "../../componets/PointBox"
 import CommonButton from "../../componets/CommonButton"
 import { type RewardItem } from "../../types/rewardItem"
+import { type UserData } from "../../types/userData"
 
 const backIcon = (): React.JSX.Element => {
   return (
@@ -32,6 +33,35 @@ const handleBackPress = (): void => {
 const GiftDetail = (): React.JSX.Element => {
   const { id } = useLocalSearchParams()
   const [rewardItem, setRewardItem] = useState<RewardItem | null>(null)
+  const [userData, setUserData] = useState<UserData>({
+    birthday: null,
+    breed: '',
+    calorieCount: 0,
+    dailyCount: 5,
+    dailyStepRewardCount: 0,
+    dailyStepRewardDoneCount: 0,
+    email: '',
+    inviteCode: '',
+    invitedBy: '',
+    lastLogin: null,
+    name: '',
+    point: 0,
+    profilePicture: '',
+    sex: '',
+    stepCount: 0,
+    totalLoginCount: 0
+  })
+  useEffect(() => {
+    if (auth.currentUser === null) return
+    const ref = doc(db, 'users', auth.currentUser.uid)
+    const unsubscribe = onSnapshot(ref, (docSnap) => {
+      if (docSnap.exists()) {
+      const userData = docSnap.data() as UserData
+      setUserData(userData)
+      }
+    })
+    return unsubscribe
+  }, [])
   useEffect(() => {
     if (auth.currentUser === null) return
     const ref = doc(db, 'rewardItems', String(id))
@@ -57,7 +87,10 @@ const GiftDetail = (): React.JSX.Element => {
         onPress={handleBackPress}
       />
       <ScrollView>
-        <PointBox style={{ paddingTop: 24, paddingBottom: 16 }} />
+        <PointBox
+          point={userData.point}
+          style={{ paddingTop: 24, paddingBottom: 16 }}
+        />
 
         <View style={styles.giftContainer}>
           <View style={styles.giftNameBox}>

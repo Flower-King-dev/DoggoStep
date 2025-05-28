@@ -1,11 +1,12 @@
 import { View, Text, StyleSheet, type ViewStyle } from 'react-native'
 
 interface Props {
+  point: number
   style?: ViewStyle
 }
 
 const PointBox = (props: Props): React.JSX.Element => {
-  const { style } = props
+  const { point, style } = props
   return (
     <View style={[styles.container, style]}>
       <View style={styles.pointBox}>
@@ -15,7 +16,7 @@ const PointBox = (props: Props): React.JSX.Element => {
         <View style={[styles.circle, styles.bottomRight]} />
         <View style={styles.pointBoxTextArea}>
           <Text style={styles.pointBoxText}>現在のポイント数</Text>
-          <Text style={styles.pointBoxText}>5,200 P</Text>
+          <Text style={styles.pointBoxText}>{`${point.toLocaleString()} P`}</Text>
         </View>
       </View>
     </View>

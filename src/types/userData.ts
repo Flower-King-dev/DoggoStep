@@ -18,6 +18,10 @@ interface UserData {
   stepCount: number
   totalLoginCount: number
   isStepShare: boolean
+  isLoginBonus: boolean
+  personName: string
+  phoneNumber: string
+  address: string
 }
 
 export type { UserData }

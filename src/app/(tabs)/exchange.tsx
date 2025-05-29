@@ -27,7 +27,11 @@ const Exchange = (): React.JSX.Element => {
     sex: '',
     stepCount: 0,
     totalLoginCount: 0,
-    isStepShare: false
+    isStepShare: false,
+    isLoginBonus: false,
+    personName: '',
+    phoneNumber: '',
+    address: ''
   })
   useEffect(() => {
     if (auth.currentUser === null) return

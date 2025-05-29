@@ -56,7 +56,8 @@ const Reward = (): React.JSX.Element => {
     isLoginBonus: false,
     personName: '',
     phoneNumber: '',
-    address: ''
+    address: '',
+    postalCode: ''
   })
   useEffect(() => {
     if (auth.currentUser === null) return

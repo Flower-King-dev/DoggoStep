@@ -93,7 +93,8 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
         isLoginBonus: false,
         personName: '',
         phoneNumber: '',
-        address: ''
+        address: '',
+        postalCode: ''
       })
     } else {
       await setDoc(ref, {

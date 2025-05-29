@@ -1,0 +1,231 @@
+import { View, Text, StyleSheet, TextInput, Alert } from "react-native"
+import { Ionicons } from "@expo/vector-icons"
+import { router, useLocalSearchParams } from "expo-router"
+import { useEffect, useState } from "react"
+import { doc, getDoc, updateDoc } from "firebase/firestore"
+
+import { db, auth } from "../../config"
+import Header from "../../componets/Header"
+import { type RewardItem } from "../../types/rewardItem"
+import { type UserData } from "../../types/userData"
+import CommonButton from "../../componets/CommonButton"
+
+const backIcon = (): React.JSX.Element => {
+  return (
+    <Ionicons
+      name='chevron-back'
+      size={24}
+      color='#FFFFFF'
+    />
+  )
+}
+
+const handleBackPress = (): void => {
+  router.back()
+}
+
+const handleSubmitPress = (
+  userData: UserData,
+  rewardItem: RewardItem | null
+): void => {
+  if (auth.currentUser === null) return
+  // 商品を交換の処理
+  // ユーザーに商品交換完了のメールを送信
+  // 開発者にSlackでユーザーの入力した情報を通知
+  const ref = doc(db, 'users', auth.currentUser.uid)
+  updateDoc(ref, {
+    personName: userData.personName,
+    phoneNumber: userData.phoneNumber,
+    postalCode: userData.postalCode,
+    address: userData.address,
+    point: userData.point - (rewardItem?.requirePoint ?? 0)
+  })
+    .then(() => {
+      router.replace('/(tabs)/exchange')
+      Alert.alert('交換完了', '商品交換が完了しました。')
+    })
+    .catch((error) => {
+      Alert.alert('エラー', '交換に失敗しました。')
+      console.error('Error updating user data:', error)
+    })
+}
+
+const ConfirmExchange = (): React.JSX.Element => {
+  const { id } = useLocalSearchParams()
+  const [rewardItem, setRewardItem] = useState<RewardItem | null>(null)
+  const [userData, setUserData] = useState<UserData>({
+    birthday: null,
+    breed: '',
+    calorieCount: 0,
+    dailyCount: 5,
+    dailyStepRewardCount: 0,
+    dailyStepRewardDoneCount: 0,
+    email: '',
+    inviteCode: '',
+    invitedBy: '',
+    lastLogin: null,
+    name: '',
+    point: 0,
+    profilePicture: '',
+    sex: '',
+    stepCount: 0,
+    totalLoginCount: 0,
+    isStepShare: false,
+    isLoginBonus: false,
+    personName: '',
+    phoneNumber: '',
+    address: '',
+    postalCode: ''
+  })
+  useEffect(() => {
+    const ref = doc(db, 'rewardItems', id as string)
+    getDoc(ref)
+      .then((docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data() as RewardItem
+          setRewardItem({
+            id: docSnap.id,
+            name: data.name,
+            description: data.description,
+            requirePoint: data.requirePoint,
+            image: data.image
+          })
+        }
+      })
+      .catch((error) => {
+        console.error('Error fetching reward item:', error)
+      })
+  }, [])
+  useEffect(() => {
+    if (auth.currentUser === null) return
+    const ref = doc(db, 'users', auth.currentUser.uid)
+    getDoc(ref)
+      .then((docSnap) => {
+        if (docSnap.exists()) {
+          const userData = docSnap.data() as UserData
+          setUserData(userData)
+        }
+      })
+      .catch((error) => {
+        console.error('Error fetching user data:', error)
+      })
+  }, [])
+  return (
+    <View style={styles.container}>
+      <Header
+        title='DoggoStep'
+        leftText={backIcon()}
+        isLeftText
+        isRightText={false}
+        onPress={handleBackPress}
+      />
+
+      <View style={styles.mainContainer}>
+        <Text style={styles.rewardName}>{rewardItem?.name}</Text>
+        <View style={styles.infoContainer}>
+          <Text style={styles.infoText}>お名前</Text>
+          <TextInput
+            style={styles.input}
+            placeholder='お名前を入力してください'
+            textContentType="name"
+            autoCapitalize="none"
+            value={userData.personName}
+            onChangeText={(text) => setUserData({ ...userData, personName: text })}
+          />
+        </View>
+        <View style={styles.infoContainer}>
+          <Text style={styles.infoText}>メールアドレス</Text>
+          <Text style={[styles.input, styles.email]}>{userData.email}</Text>
+        </View>
+        <View style={styles.infoContainer}>
+          <Text style={styles.infoText}>電話番号</Text>
+          <TextInput
+            style={styles.input}
+            placeholder='電話番号を入力してください'
+            autoCapitalize="none"
+            textContentType="telephoneNumber"
+            value={userData.phoneNumber}
+            onChangeText={(text) => setUserData({ ...userData, phoneNumber: text })}
+          />
+        </View>
+        <View style={styles.infoContainer}>
+          <Text style={styles.infoText}>郵便番号</Text>
+          <TextInput
+            style={styles.input}
+            autoCapitalize="none"
+            placeholder='郵便番号を入力してください'
+            textContentType="postalCode"
+            value={userData.postalCode}
+            onChangeText={(text) => setUserData({ ...userData, postalCode: text })}
+          />
+        </View>
+        <View style={styles.infoContainer}>
+          <Text style={styles.infoText}>お届け先</Text>
+          <TextInput
+            style={styles.input}
+            autoCapitalize="none"
+            placeholder='お届け先を入力してください'
+            value={userData.address}
+            onChangeText={(text) => setUserData({ ...userData, address: text })}
+          />
+        </View>
+      </View>
+
+      <View style={styles.bottomContainer}>
+          <CommonButton
+            label='確定'
+            style={{ marginBottom: 24}}
+            onPress={() => handleSubmitPress(userData, rewardItem)}
+          />
+          <CommonButton
+            label='キャンセル'
+            style={{ backgroundColor: '#ACACAB' }}
+            onPress={handleBackPress}
+          />
+        </View>
+    </View>
+  )
+}
+const styles = StyleSheet.create({
+  container: {
+    flex: 1
+  },
+  mainContainer: {
+    padding: 24
+  },
+  rewardName: {
+    fontSize: 24,
+    lineHeight: 32,
+    fontWeight: 'bold',
+    marginBottom: 16,
+    textAlign: 'center',
+    color: '#F48C66'
+  },
+  infoContainer: {
+    marginBottom: 16
+  },
+  infoText: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: 'bold',
+    marginBottom: 8
+  },
+  input: {
+    height: 48,
+    borderColor: '#D9D9D9',
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 16,
+    fontSize: 16
+  },
+  email: {
+    paddingVertical: 12
+  },
+  bottomContainer: {
+    paddingHorizontal: 24,
+    paddingBottom: 24,
+    alignItems: 'center'
+  }
+})
+
+export default ConfirmExchange

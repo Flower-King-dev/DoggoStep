@@ -85,7 +85,8 @@ const Home = (): React.JSX.Element => {
     isLoginBonus: false,
     personName: '',
     phoneNumber: '',
-    address: ''
+    address: '',
+    postalCode: ''
   })
   // 歩数から消費カロリーを計算
   useEffect(() => {

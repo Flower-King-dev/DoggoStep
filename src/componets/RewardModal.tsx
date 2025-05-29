@@ -8,7 +8,7 @@ interface Props {
   point: number
 }
 
-const RewardModal = (props: Props) => {
+const RewardModal = (props: Props): React.JSX.Element => {
   const { showModal, setShowModal, point } = props
   return (
     <Modal

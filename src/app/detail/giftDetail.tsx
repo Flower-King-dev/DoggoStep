@@ -21,9 +21,8 @@ const backIcon = (): React.JSX.Element => {
   )
 }
 
-const handlePress = (): void => {
-  // ギフト交換処理
-  router.back()
+const handlePress = (id: string): void => {
+  router.push({pathname: '/detail/confirmExchange', params: { id }})
 }
 
 const handleBackPress = (): void => {
@@ -54,7 +53,8 @@ const GiftDetail = (): React.JSX.Element => {
     isLoginBonus: false,
     personName: '',
     phoneNumber: '',
-    address: ''
+    address: '',
+    postalCode: ''
   })
   useEffect(() => {
     if (auth.currentUser === null) return
@@ -138,7 +138,7 @@ const GiftDetail = (): React.JSX.Element => {
                 elevation: 4,
                 opacity: userData.point < (rewardItem?.requirePoint ?? 0) ? 0.5 : 1
               }}
-              onPress={handlePress}
+              onPress={() => handlePress(rewardItem?.id ?? '')}
               disabled={userData.point < (rewardItem?.requirePoint ?? 0)}
               />
             </View>

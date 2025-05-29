@@ -22,6 +22,7 @@ interface UserData {
   personName: string
   phoneNumber: string
   address: string
+  postalCode: string
 }
 
 export type { UserData }

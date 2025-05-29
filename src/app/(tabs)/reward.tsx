@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Modal } from "react-native"
+import { View, StyleSheet } from "react-native"
 import { router } from "expo-router"
 import { useState, useEffect } from "react"
 import { doc, onSnapshot, updateDoc, increment } from "firebase/firestore"
@@ -9,9 +9,13 @@ import Header from "../../componets/Header"
 import RewardItem from "../../componets/RewardItem"
 import InviteItem from "../../componets/InviteItem"
 import { type UserData } from "../../types/userData"
-import CommonButton from "../../componets/CommonButton"
+import RewardModal from "../../componets/RewardModal"
 
-const handleSharePress = async(steps: number, setShowModal: (value: boolean) => void): Promise<void> => {
+const handleSharePress = async(
+  steps: number,
+  setShowModal: (value: boolean) => void,
+  setPoint: (value: number) => void
+): Promise<void> => {
   const tweetText = encodeURIComponent(`今日の DoggoStep 🐶🚶‍♂️${'\n'}一緒に歩いた歩数は…なんと ${steps}歩！！${'\n'}${'\n'}毎日の散歩でポイントもらえるアプリで記録中🎁${'\n'}▼アプリはこちら${'\n'}{app_link}${'\n'}${'\n'}#犬の散歩 #愛犬との暮らし #犬活 #歩数記録`)
     const tweetUrl = `https://twitter.com/intent/tweet?text=${tweetText}`
     await Linking.openURL(tweetUrl)
@@ -22,6 +26,7 @@ const handleSharePress = async(steps: number, setShowModal: (value: boolean) => 
       isStepShare: true
     })
   }
+  setPoint(45)
   setShowModal(true)
 }
 
@@ -29,6 +34,7 @@ const handleSharePress = async(steps: number, setShowModal: (value: boolean) => 
 
 const Reward = (): React.JSX.Element => {
   const [showModal, setShowModal] = useState(false)
+  const [point, setPoint] = useState(0)
   const [userData, setUserData] = useState<UserData>({
     birthday: null,
     breed: '',
@@ -93,43 +99,16 @@ const Reward = (): React.JSX.Element => {
           desc='XでシェアするとポイントGET'
           buttonLabel={userData.isStepShare ? '取得済' : 'GET'}
           style={{ opacity: userData.isStepShare ? 0.5 : 1 }}
-          onPress={() => handleSharePress(userData.stepCount, setShowModal)}
+          onPress={() => handleSharePress(userData.stepCount, setShowModal, setPoint)}
           disabled={userData.isStepShare}
         />
         <InviteItem inviteCode={userData.inviteCode} />
       </View>
-      <Modal
-        visible={showModal}
-        transparent={true}
-        animationType='fade'
-        onRequestClose={() => setShowModal(false)}
-      >
-        <View style={styles.modalContainer}>
-          <View style={styles.modalInner}>
-            <View style={styles.textContainer}>
-              <Text style={styles.text}>45ポイントGET!</Text>
-            </View>
-            <View style={styles.adContainer}>
-              <Text style={styles.text}>広告を表示</Text>
-            </View>
-            <View>
-              <CommonButton
-                label='close'
-                style={{
-                  width: 104,
-                  height: 40,
-                  borderRadius: 24,
-                  borderColor: '#999',
-                  borderWidth: 1,
-                  backgroundColor: '#fff'
-                }}
-                textStyle={{ color: '#555', fontSize: 16 }}
-                onPress={() => setShowModal(false)}
-              />
-            </View>
-          </View>
-        </View>
-      </Modal>
+      <RewardModal
+        showModal={showModal}
+        setShowModal={setShowModal}
+        point={point}
+      />
     </View>
 
   )
@@ -141,44 +120,6 @@ const styles = StyleSheet.create({
   },
   listContainer: {
     paddingHorizontal: 20
-  },
-  modalContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  modalInner: {
-    width: '75%',
-    height: 400,
-    padding: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 16,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5
-  },
-  textContainer: {
-    alignItems: 'center'
-  },
-  text: {
-    color: '#333',
-    fontSize: 18,
-    fontWeight: 'bold'
-  },
-  adContainer: {
-    width: '100%',
-    height: 216,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#f0f0f0',
-    marginVertical: 32
   }
 })
 

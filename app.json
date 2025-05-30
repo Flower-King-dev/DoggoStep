@@ -14,7 +14,12 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.smartsiteworks.doggostep",
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "config": {
+        "googleMobileAdsAppId": "ca-app-pub-3277177834083128~7533867861"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -28,7 +33,17 @@
     },
     "plugins": [
       "expo-router",
-      "react-native-google-mobile-ads"
-    ]
+      "react-native-google-mobile-ads",
+      {
+        "userTrackingUsageDescription": "このアプリでは広告表示のためにトラッキングを利用します。"
+      }
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "fed5d65a-6a8e-4c15-9187-aea9843253a0"
+      }
+    },
+    "owner": "hiroshi-smartsiteworks"
   }
 }

@@ -1,5 +1,5 @@
-import { View, ScrollView, Text, StyleSheet, Image } from "react-native"
-import { router, useLocalSearchParams } from "expo-router"
+import { View, ScrollView, Text, StyleSheet, Image, TouchableOpacity } from "react-native"
+import { Link, router, useLocalSearchParams } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
 import { onSnapshot, doc } from "firebase/firestore"
 import { useEffect, useState } from "react"
@@ -142,6 +142,16 @@ const GiftDetail = (): React.JSX.Element => {
               disabled={userData.point < (rewardItem?.requirePoint ?? 0)}
               />
             </View>
+            <View style={styles.policyContainer}>
+              <Text style={styles.policyText}>
+                ※交換を取り消すことはできません。
+              </Text>
+              <Link href='/detail/exchangePolicy' asChild>
+                <TouchableOpacity>
+                  <Text style={styles.policyLink}>ポイント交換に関するポリシー</Text>
+                </TouchableOpacity>
+              </Link>
+            </View>
         </View>
       </ScrollView>
 
@@ -206,7 +216,23 @@ const styles = StyleSheet.create({
   },
   bottomContainer: {
     alignItems: 'center',
+    marginBottom: 16
+  },
+  policyContainer: {
+    alignItems: 'center',
+    paddingVertical: 8,
     marginBottom: 32
+  },
+  policyText: {
+    fontSize: 14,
+    lineHeight: 16
+  },
+  policyLink: {
+    fontSize: 14,
+    lineHeight: 16,
+    color: '#3A94FA',
+    textDecorationLine: 'underline',
+    marginTop: 8
   }
 })
 

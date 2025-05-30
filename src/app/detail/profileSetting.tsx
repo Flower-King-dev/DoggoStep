@@ -10,23 +10,81 @@ import * as ImagePicker from 'expo-image-picker'
 import { Feather } from '@expo/vector-icons'
 import { router } from 'expo-router'
 import { doc, getDoc, updateDoc } from 'firebase/firestore'
+import { ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage'
 
-import { db, auth } from "../../config"
+import { db, auth, storage } from "../../config"
 import Header from '../../componets/Header'
 import CommonButton from '../../componets/CommonButton'
 import { type UserData } from '../../types/userData'
 
-const handleSavePress = (
-  image: string,
+// 画像をStorageにアップロードし、ダウンロードURLを返す
+const uploadImageAsync = async (uri: string, uid: string): Promise<string> => {
+  // 画像をblobに変換
+  const response = await fetch(uri)
+  const blob = await response.blob()
+  // ファイル名をuid+timestampで一意に
+  const filename = `profilePictures/${uid}_${Date.now()}`
+  const ref = storageRef(storage, filename)
+  await uploadBytes(ref, blob)
+  const url = await getDownloadURL(ref)
+  return url
+}
+
+const handleSavePress = async (
+  image: string | null,
   name: string,
   breed: string,
   sex: string,
   birthday: Date
-): void => {
+): Promise<void> => {
   if (auth.currentUser === null) return
-  const ref = doc(db, 'users', auth.currentUser.uid)
+  const uid = auth.currentUser.uid
+  let imageUrl = image || ''
+  let previousImageUrl: string | null = null
+
+  // 現在のユーザーデータを取得して、古い画像URLを保持
+  try {
+    const userDoc = await getDoc(doc(db, 'users', uid))
+    if (userDoc.exists()) {
+      const userData = userDoc.data() as UserData
+      previousImageUrl = userData.profilePicture || null
+    }
+  } catch (error) {
+    console.error('ユーザーデータの取得に失敗:', error)
+  }
+
+  // 画像がローカルURIの場合のみアップロード
+  if (image && !image.startsWith('https://')) {
+    try {
+      imageUrl = await uploadImageAsync(image, uid)
+      // 新しい画像のアップロードが成功したら、古い画像を削除
+      if (
+        previousImageUrl &&
+        previousImageUrl.startsWith('https://') &&
+        !previousImageUrl.includes('default') // デフォルト画像は削除しない
+      ) {
+        try {
+          // Firebase Storageのパスを抽出
+          const matches = previousImageUrl.match(/\/o\/(profilePictures%2F[^?]+)/)
+          if (matches && matches[1]) {
+            const decodedPath = decodeURIComponent(matches[1])
+            const oldImageRef = storageRef(storage, decodedPath)
+            await deleteObject(oldImageRef) // Storageから画像を削除
+          }
+        } catch (deleteError) {
+          console.error('古い画像の削除に失敗:', deleteError)
+        }
+      }
+    } catch (error) {
+      console.error('画像アップロード失敗:', error)
+      Alert.alert('エラー', '画像のアップロードに失敗しました。')
+      return
+    }
+  }
+
+  const ref = doc(db, 'users', uid)
   updateDoc(ref, {
-    profilePicture: image,
+    profilePicture: imageUrl,
     name,
     breed,
     sex,
@@ -38,8 +96,7 @@ const handleSavePress = (
     .catch((error) => {
       console.error('Error updating user data:', error)
       Alert.alert('エラー', 'プロフィールの更新に失敗しました。')
-    }
-  )
+    })
 }
 
 const handleCancelPress = (): void => {

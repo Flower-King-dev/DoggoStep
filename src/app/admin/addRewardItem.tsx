@@ -8,8 +8,9 @@ import * as ImagePicker from 'expo-image-picker'
 import { Feather } from '@expo/vector-icons'
 import { addDoc, collection } from "firebase/firestore"
 import { router } from 'expo-router'
+import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage'
 
-import { db } from '../../config'
+import { db, storage } from '../../config'
 import CommonButton from '../../componets/CommonButton'
 
 const AddRewardItem = (): React.JSX.Element => {
@@ -46,20 +47,36 @@ const AddRewardItem = (): React.JSX.Element => {
   }
 
   const handlePress = (): void => {
-    addDoc(collection(db, 'rewardItems'), {
-      name,
-      description,
-      requirePoint,
-      image
-    })
-      .then(() => {
-        Alert.alert('登録完了', '報酬アイテムが登録されました。')
-        // 登録後の処理（例: 画面遷移など）
+    if (!name || !description || !requirePoint || !image) {
+      Alert.alert('エラー', '全ての項目を入力してください。')
+      return
+    }
+
+    const uploadAndSave = async () => {
+      try {
+      // 画像をStorageにアップロード
+      const response = await fetch(image)
+      const blob = await response.blob()
+      const filename = `rewardImages/${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`
+      const imgRef = storageRef(storage, filename)
+      await uploadBytes(imgRef, blob)
+      // ダウンロードURL取得
+      const downloadURL = await getDownloadURL(imgRef)
+      // Firestoreに保存
+      await addDoc(collection(db, 'rewardItems'), {
+        name,
+        description,
+        requirePoint,
+        image: downloadURL
       })
-      .catch((error) => {
-        Alert.alert('エラー', '報酬アイテムの登録に失敗しました。')
-        console.error(error)
-      })
+      Alert.alert('登録完了', '報酬アイテムが登録されました。')
+      } catch (error) {
+      Alert.alert('エラー', '報酬アイテムの登録に失敗しました。')
+      console.error(error)
+      }
+    }
+
+    uploadAndSave()
     router.replace('/(tabs)/setting')
   }
 

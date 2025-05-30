@@ -22,11 +22,11 @@ const handleSharePress = async(
   if (auth.currentUser) {
     const userRef = doc(db, "users", auth.currentUser.uid)
     updateDoc(userRef, {
-      point: increment(45),
+      point: increment(15),
       isStepShare: true
     })
   }
-  setPoint(45)
+  setPoint(15)
   setShowModal(true)
 }
 

@@ -29,9 +29,6 @@ const handleSubmitPress = (
   rewardItem: RewardItem | null
 ): void => {
   if (auth.currentUser === null) return
-  // 商品を交換の処理
-  // ユーザーに商品交換完了のメールを送信
-  // 開発者にSlackでユーザーの入力した情報を通知
   const ref = doc(db, 'users', auth.currentUser.uid)
   // 入力チェック: すべての項目が入力されているか確認
   if (
@@ -59,6 +56,9 @@ const handleSubmitPress = (
       Alert.alert('エラー', '交換に失敗しました。')
       console.error('Error updating user data:', error)
     })
+  // 商品を交換の処理
+  // ユーザーに商品交換完了のメールを送信
+  // 開発者にSlackでユーザーの入力した情報を通知
 }
 
 const ConfirmExchange = (): React.JSX.Element => {

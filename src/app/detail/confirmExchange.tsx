@@ -33,6 +33,17 @@ const handleSubmitPress = (
   // ユーザーに商品交換完了のメールを送信
   // 開発者にSlackでユーザーの入力した情報を通知
   const ref = doc(db, 'users', auth.currentUser.uid)
+  // 入力チェック: すべての項目が入力されているか確認
+  if (
+    !userData.personName ||
+    !userData.phoneNumber ||
+    !userData.postalCode ||
+    !userData.address
+  ) {
+    Alert.alert('入力エラー', 'すべての項目を入力してください。')
+    return
+  }
+
   updateDoc(ref, {
     personName: userData.personName,
     phoneNumber: userData.phoneNumber,

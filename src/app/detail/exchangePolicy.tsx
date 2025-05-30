@@ -74,6 +74,14 @@ const ExchangePolicy = (): React.JSX.Element => {
             - 本ポリシーの内容は予告なく変更される場合があります。
           </Text>
         </View>
+        <View style={styles.bottomBox}>
+          <Text style={styles.text}>
+            制定日：2025年5月30日
+          </Text>
+          <Text style={styles.text}>
+            【Smart Site Works】
+          </Text>
+        </View>
       </ScrollView>
     </View>
   )
@@ -106,6 +114,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 24,
     marginBottom: 8
+  },
+  bottomBox: {
+    padding: 16,
+    alignItems: 'flex-end'
   }
 })
 

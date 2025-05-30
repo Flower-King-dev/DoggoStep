@@ -192,6 +192,18 @@ const Signup = (): React.JSX.Element => {
               </TouchableOpacity>
             </Link>
           </View>
+          <View style={[styles.bottomContainer, { marginTop: 16, paddingVertical: 8 }]}>
+            <Link href='/detail/termsOfService' asChild>
+              <TouchableOpacity style={styles.bottomLinkBox}>
+                <Text style={styles.bottomLink}>利用規約</Text>
+              </TouchableOpacity>
+            </Link>
+            <Link href='/detail/privacyPolicy' asChild>
+              <TouchableOpacity style={styles.bottomLinkBox}>
+                <Text style={styles.bottomLink}>プライバシーポリシー</Text>
+              </TouchableOpacity>
+            </Link>
+          </View>
         </View>
       </ImageBackground>
     </View>
@@ -269,6 +281,9 @@ const styles = StyleSheet.create({
     color: '#3A94FA',
     fontWeight: 'bold',
     marginLeft: 8
+  },
+  bottomLinkBox: {
+    marginHorizontal: 16
   }
 
 })

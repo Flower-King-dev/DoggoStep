@@ -50,7 +50,9 @@ const handleDeletePress = (userData: UserData): void => {
                 await deleteObject(pictureRef)
               } catch (error) {
                 // 画像が存在しない等のエラーは無視
-                console.error('画像削除に失敗:', error)
+                if ((error as { code?: string }).code !== 'storage/object-not-found') {
+                  Alert.alert('エラー', 'プロフィール画像の削除に失敗しました。')
+                }
               }
             }
             await auth.currentUser.delete()

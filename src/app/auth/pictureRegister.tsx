@@ -6,26 +6,39 @@ import { useState } from 'react'
 import * as ImagePicker from 'expo-image-picker'
 import { Feather } from '@expo/vector-icons'
 import { router } from 'expo-router'
+import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage'
 import { doc, updateDoc } from 'firebase/firestore'
 
-import { db, auth } from '../../config'
+import { db, auth, storage } from '../../config'
 import bgImage from '../../../assets/picture-register-bg.png'
 import CommonButton from '../../componets/CommonButton'
 
-const handleRegisterPress = (profilePicture: string): void => {
+
+const handleRegisterPress = async (profilePicture: string): Promise<void> => {
   // 画像登録
   if (auth.currentUser === null) { return }
   const ref = doc(db, 'users', auth.currentUser.uid)
-  updateDoc(ref, {
-    profilePicture
-  })
-    .then(() => {
-      router.replace('/(tabs)/home')
+
+  if (!profilePicture) {
+    Alert.alert('エラー', '画像が選択されていません。')
+    return
+  }
+
+  try {
+    const response = await fetch(profilePicture)
+    const blob = await response.blob()
+    const imageRef = storageRef(storage, `profilePictures/${auth.currentUser.uid}.jpg`)
+
+    await uploadBytes(imageRef, blob)
+    const downloadURL = await getDownloadURL(imageRef)
+    await updateDoc(ref, {
+      profilePicture: downloadURL
     })
-    .catch((error) => {
-      Alert.alert('エラー', '画像の登録に失敗しました。')
-      console.error(error)
-    })
+    router.replace('/(tabs)/home')
+  } catch (error) {
+    Alert.alert('エラー', '画像の登録に失敗しました。')
+    console.error(error)
+  }
 }
 
 const handleBackPress = (): void => {

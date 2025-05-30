@@ -24,7 +24,7 @@ const handleLogoutPress = (): void => {
     })
 }
 
-const handleDeletePress = (): void => {
+const handleDeletePress = (userData: UserData): void => {
   // アカウント削除処理
   Alert.alert(
     'アカウント削除',
@@ -37,21 +37,38 @@ const handleDeletePress = (): void => {
       {
         text: '削除',
         style: 'destructive',
-        onPress: () => {
+        onPress: async () => {
           if (auth.currentUser) {
             const ref = doc(db, 'users', auth.currentUser.uid)
-            deleteDoc(ref)
-            auth.currentUser.delete()
-              .catch(async (error) => {
-              // 再認証が必要な場合
-              if (error.code === 'auth/requires-recent-login') {
-                Alert.alert('エラー', '再ログイン後に再度お試しください。')
-                await signOut(auth)
-                router.replace('/auth/login')
-              } else {
-                Alert.alert('エラー', 'アカウント削除に失敗しました。')
+            await deleteDoc(ref)
+            // プロフィール画像が設定されていればStorageから削除
+            if (userData.profilePicture) {
+              try {
+                const { getStorage, ref: storageRef, deleteObject } = await import('firebase/storage')
+                const storage = getStorage()
+                const pictureRef = storageRef(storage, userData.profilePicture)
+                await deleteObject(pictureRef)
+              } catch (error) {
+                // 画像が存在しない等のエラーは無視
+                console.error('画像削除に失敗:', error)
               }
-            })
+            }
+            await auth.currentUser.delete()
+              .catch(async (error) => {
+                // 再認証が必要な場合
+                if (error.code === 'auth/requires-recent-login') {
+                  Alert.alert('エラー', '再ログイン後に再度お試しください。')
+                  await signOut(auth)
+                  // ログイン画面に遷移し、再ログイン後に再度アカウント削除を促す
+                  router.replace({
+                    pathname: '/auth/login',
+                    params: { redirectToDelete: 'true' }
+                  })
+                  return
+                } else {
+                  Alert.alert('エラー', 'アカウント削除に失敗しました。')
+                }
+              })
           }
           Alert.alert('アカウントが削除されました。')
           router.replace('/auth/login')
@@ -189,7 +206,7 @@ const Setting = (): React.JSX.Element => {
               elevation: 4
             }}
             textStyle={{ color: 'red' }}
-            onPress={handleDeletePress}
+            onPress={() => handleDeletePress(userData)}
           />
           {
             auth.currentUser?.uid === 'CmGkyfNN9CUFKNpZE2OSDMUmsCy2' ?

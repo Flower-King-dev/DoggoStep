@@ -3,6 +3,7 @@ import { router } from 'expo-router'
 import { doc, onSnapshot, updateDoc, getDoc } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 import { Pedometer } from 'expo-sensors'
+import { BannerAd, TestIds, BannerAdSize } from 'react-native-google-mobile-ads'
 
 import { db, auth } from '../../config'
 import bgImage from '../../../assets/home-bg.png'
@@ -217,6 +218,10 @@ const Home = (): React.JSX.Element => {
             )}
           </View>
         </View>
+        <BannerAd
+          unitId={TestIds.BANNER}
+          size={BannerAdSize.BANNER}
+        />
       </ImageBackground>
     </View>
   )

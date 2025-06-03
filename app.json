@@ -18,7 +18,8 @@
       "bundleIdentifier": "com.smartsiteworks.doggostep",
       "buildNumber": "1.0.0",
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "このアプリでは写真ライブラリへのアクセスが必要です。"
+        "NSPhotoLibraryUsageDescription": "このアプリでは写真ライブラリへのアクセスが必要です。",
+        "ITSAppUsesNonExemptEncryption": false
       },
       "googleServicesFile": "./GoogleService-Info.plist",
       "config": {
@@ -45,10 +46,12 @@
     },
     "plugins": [
       "expo-router",
-      "react-native-google-mobile-ads",
-      {
-        "userTrackingUsageDescription": "このアプリでは広告表示のためにトラッキングを利用します。"
-      }
+      [
+        "react-native-google-mobile-ads",
+        {
+          "userTrackingUsageDescription": "このアプリでは広告表示のためにトラッキングを利用します。"
+        }
+      ]
     ],
     "extra": {
       "router": {},

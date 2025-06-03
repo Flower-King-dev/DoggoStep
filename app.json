@@ -39,7 +39,10 @@
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION"
       ],
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "config": {
+        "googleMobileAdsAppId": "ca-app-pub-3277177834083128~6781051212"
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"

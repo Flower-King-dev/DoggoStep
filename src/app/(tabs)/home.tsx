@@ -3,7 +3,6 @@ import { router } from 'expo-router'
 import { doc, onSnapshot, updateDoc, getDoc } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 import { Pedometer } from 'expo-sensors'
-import { BannerAd, TestIds, BannerAdSize } from 'react-native-google-mobile-ads'
 
 import { db, auth } from '../../config'
 import bgImage from '../../../assets/home-bg.png'
@@ -99,6 +98,20 @@ const Home = (): React.JSX.Element => {
     if (auth.currentUser) {
       const ref = doc(db, 'users', auth.currentUser.uid)
       updateDoc(ref, { calorieCount })
+    }
+  }, [userData.stepCount])
+  useEffect(() => {
+    const step = userData.stepCount || 0
+    const rewardCount = Math.floor(step / 500)
+    if (userData.dailyStepRewardCount !== rewardCount) {
+      setUserData(prev => ({
+        ...prev,
+        dailyStepRewardCount: rewardCount
+      }))
+      if (auth.currentUser) {
+        const ref = doc(db, 'users', auth.currentUser.uid)
+        updateDoc(ref, { dailyStepRewardCount: rewardCount })
+      }
     }
   }, [userData.stepCount])
   // ログイン数をカウントする
@@ -218,10 +231,6 @@ const Home = (): React.JSX.Element => {
             )}
           </View>
         </View>
-        <BannerAd
-          unitId={TestIds.BANNER}
-          size={BannerAdSize.BANNER}
-        />
       </ImageBackground>
     </View>
   )

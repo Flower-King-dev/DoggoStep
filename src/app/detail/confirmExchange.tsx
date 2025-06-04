@@ -1,8 +1,9 @@
-import { View, Text, StyleSheet, TextInput, Alert } from "react-native"
+import { View, Text, StyleSheet, TextInput, Alert, ScrollView } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import { router, useLocalSearchParams } from "expo-router"
 import { useEffect, useState } from "react"
 import { doc, getDoc, updateDoc } from "firebase/firestore"
+import { getFunctions, httpsCallable } from "firebase/functions"
 
 import { db, auth } from "../../config"
 import Header from "../../componets/Header"
@@ -20,14 +21,27 @@ const backIcon = (): React.JSX.Element => {
   )
 }
 
+const sendExchangeToSlack = async (userData: UserData, rewardItem: RewardItem) => {
+  const functions = getFunctions()
+  const notifySlack = httpsCallable(functions, "notifySlackOnExchange")
+  await notifySlack({
+    userId: auth.currentUser?.uid,
+    userName: userData.personName,
+    rewardName: rewardItem.name,
+    postalCode: userData.postalCode,
+    address: userData.address,
+    phoneNumber: userData.phoneNumber
+  })
+}
+
 const handleBackPress = (): void => {
   router.back()
 }
 
-const handleSubmitPress = (
+const handleSubmitPress = async(
   userData: UserData,
-  rewardItem: RewardItem | null
-): void => {
+  rewardItem: RewardItem
+): Promise<void> => {
   if (auth.currentUser === null) return
   const ref = doc(db, 'users', auth.currentUser.uid)
   // 入力チェック: すべての項目が入力されているか確認
@@ -40,6 +54,8 @@ const handleSubmitPress = (
     Alert.alert('入力エラー', 'すべての項目を入力してください。')
     return
   }
+
+  await sendExchangeToSlack(userData, rewardItem)
 
   updateDoc(ref, {
     personName: userData.personName,
@@ -63,7 +79,14 @@ const handleSubmitPress = (
 
 const ConfirmExchange = (): React.JSX.Element => {
   const { id } = useLocalSearchParams()
-  const [rewardItem, setRewardItem] = useState<RewardItem | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
+  const [rewardItem, setRewardItem] = useState<RewardItem>({
+    id: '',
+    name: '',
+    description: '',
+    requirePoint: 0,
+    image: ''
+  })
   const [userData, setUserData] = useState<UserData>({
     birthday: null,
     breed: '',
@@ -131,74 +154,85 @@ const ConfirmExchange = (): React.JSX.Element => {
         onPress={handleBackPress}
       />
 
-      <View style={styles.mainContainer}>
-        <Text style={styles.rewardName}>{rewardItem?.name}</Text>
-        <View style={styles.infoContainer}>
-          <Text style={styles.infoText}>お名前</Text>
-          <TextInput
-            style={styles.input}
-            placeholder='お名前を入力してください'
-            textContentType="name"
-            autoCapitalize="none"
-            value={userData.personName}
-            onChangeText={(text) => setUserData({ ...userData, personName: text })}
-          />
+      <ScrollView style={styles.scroll}>
+        <View style={styles.mainContainer}>
+          <Text style={styles.rewardName}>{rewardItem?.name}</Text>
+          <View style={styles.infoContainer}>
+            <Text style={styles.infoText}>お名前</Text>
+            <TextInput
+              style={styles.input}
+              placeholder='お名前を入力してください'
+              textContentType="name"
+              autoCapitalize="none"
+              value={userData.personName}
+              onChangeText={(text) => setUserData({ ...userData, personName: text })}
+            />
+          </View>
+          <View style={styles.infoContainer}>
+            <Text style={styles.infoText}>メールアドレス</Text>
+            <Text style={[styles.input, styles.email]}>{userData.email}</Text>
+          </View>
+          <View style={styles.infoContainer}>
+            <Text style={styles.infoText}>電話番号</Text>
+            <TextInput
+              style={styles.input}
+              placeholder='電話番号を入力してください'
+              autoCapitalize="none"
+              textContentType="telephoneNumber"
+              value={userData.phoneNumber}
+              onChangeText={(text) => setUserData({ ...userData, phoneNumber: text })}
+            />
+          </View>
+          <View style={styles.infoContainer}>
+            <Text style={styles.infoText}>郵便番号</Text>
+            <TextInput
+              style={styles.input}
+              autoCapitalize="none"
+              placeholder='郵便番号を入力してください'
+              textContentType="postalCode"
+              value={userData.postalCode}
+              onChangeText={(text) => setUserData({ ...userData, postalCode: text })}
+            />
+          </View>
+          <View style={styles.infoContainer}>
+            <Text style={styles.infoText}>お届け先</Text>
+            <TextInput
+              style={styles.input}
+              autoCapitalize="none"
+              placeholder='お届け先を入力してください'
+              value={userData.address}
+              onChangeText={(text) => setUserData({ ...userData, address: text })}
+            />
+          </View>
         </View>
-        <View style={styles.infoContainer}>
-          <Text style={styles.infoText}>メールアドレス</Text>
-          <Text style={[styles.input, styles.email]}>{userData.email}</Text>
-        </View>
-        <View style={styles.infoContainer}>
-          <Text style={styles.infoText}>電話番号</Text>
-          <TextInput
-            style={styles.input}
-            placeholder='電話番号を入力してください'
-            autoCapitalize="none"
-            textContentType="telephoneNumber"
-            value={userData.phoneNumber}
-            onChangeText={(text) => setUserData({ ...userData, phoneNumber: text })}
-          />
-        </View>
-        <View style={styles.infoContainer}>
-          <Text style={styles.infoText}>郵便番号</Text>
-          <TextInput
-            style={styles.input}
-            autoCapitalize="none"
-            placeholder='郵便番号を入力してください'
-            textContentType="postalCode"
-            value={userData.postalCode}
-            onChangeText={(text) => setUserData({ ...userData, postalCode: text })}
-          />
-        </View>
-        <View style={styles.infoContainer}>
-          <Text style={styles.infoText}>お届け先</Text>
-          <TextInput
-            style={styles.input}
-            autoCapitalize="none"
-            placeholder='お届け先を入力してください'
-            value={userData.address}
-            onChangeText={(text) => setUserData({ ...userData, address: text })}
-          />
-        </View>
-      </View>
 
-      <View style={styles.bottomContainer}>
+        <View style={styles.bottomContainer}>
           <CommonButton
             label='確定'
-            style={{ marginBottom: 24}}
-            onPress={() => handleSubmitPress(userData, rewardItem)}
+            style={{ marginBottom: 24, opacity: isSubmitting ? 0.5 : 1 }}
+            onPress={async () => {
+              setIsSubmitting(true)
+              await handleSubmitPress(userData, rewardItem)
+              setIsSubmitting(false)
+            }}
+            disabled={isSubmitting}
           />
           <CommonButton
             label='キャンセル'
             style={{ backgroundColor: '#ACACAB' }}
             onPress={handleBackPress}
+            disabled={isSubmitting}
           />
         </View>
+      </ScrollView>
     </View>
   )
 }
 const styles = StyleSheet.create({
   container: {
+    flex: 1
+  },
+  scroll: {
     flex: 1
   },
   mainContainer: {
@@ -234,7 +268,7 @@ const styles = StyleSheet.create({
   },
   bottomContainer: {
     paddingHorizontal: 24,
-    paddingBottom: 24,
+    paddingBottom: 240,
     alignItems: 'center'
   }
 })

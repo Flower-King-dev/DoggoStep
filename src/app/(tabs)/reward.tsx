@@ -195,8 +195,7 @@ const Reward = (): React.JSX.Element => {
           text={`今日の歩数 : ${userData.stepCount.toLocaleString()}歩`}
           desc={`あと${Math.max(0, Math.min(userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount, 40 - userData.dailyStepRewardDoneCount))}回 (最大40回/日)`}
           buttonLabel={
-        userData.dailyStepRewardDoneCount >= 40 ||
-        userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount <= 0
+        userData.dailyStepRewardDoneCount >= 40
           ? '取得済'
           : 'GET'
           }

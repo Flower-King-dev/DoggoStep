@@ -30,6 +30,7 @@ const sendExchangeToSlack = async (userData: UserData, rewardItem: RewardItem) =
     rewardName: rewardItem.name,
     postalCode: userData.postalCode,
     address: userData.address,
+    email: userData.email,
     phoneNumber: userData.phoneNumber
   })
 }

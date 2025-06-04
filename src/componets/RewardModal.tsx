@@ -1,6 +1,9 @@
-import { View, Modal, Text, StyleSheet } from "react-native"
+import { View, Modal, Text, StyleSheet, LayoutChangeEvent } from "react-native"
+import { BannerAd, TestIds } from "react-native-google-mobile-ads"
+import { useState } from "react"
 
 import CommonButton from './CommonButton'
+
 
 interface Props {
   showModal: boolean
@@ -8,8 +11,17 @@ interface Props {
   point: number
 }
 
+const adUnitId = __DEV__ ? TestIds.BANNER : 'ca-app-pub-xxxxxxx/yyyyyyyy'
+
 const RewardModal = (props: Props): React.JSX.Element => {
   const { showModal, setShowModal, point } = props
+  const [adSize, setAdSize] =
+    useState<{width: number, height: number}>({width: 320, height: 100})
+
+  const onAdContainerLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout
+    setAdSize({ width, height })
+  }
   return (
     <Modal
       visible={showModal}
@@ -22,9 +34,15 @@ const RewardModal = (props: Props): React.JSX.Element => {
           <View style={styles.textContainer}>
             <Text style={styles.text}>{point}ポイントGET!</Text>
           </View>
-          <View style={styles.adContainer}>
-            <Text style={styles.text}>広告を表示</Text>
-          </View>
+            <View style={styles.adContainer} onLayout={onAdContainerLayout}>
+            <BannerAd
+              unitId={adUnitId}
+              size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
+              requestOptions={{
+              requestNonPersonalizedAdsOnly: true
+              }}
+            />
+            </View>
           <View>
             <CommonButton
               label='close'
@@ -82,7 +100,6 @@ const styles = StyleSheet.create({
     height: 216,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#f0f0f0',
     marginVertical: 32
   }
 })

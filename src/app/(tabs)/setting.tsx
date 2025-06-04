@@ -1,6 +1,7 @@
 import {
   View, Text, TouchableOpacity,
-  Image, StyleSheet, Alert
+  Image, StyleSheet, Alert,
+  LayoutChangeEvent
 } from 'react-native'
 import { router } from 'expo-router'
 import { signOut } from 'firebase/auth'
@@ -12,6 +13,9 @@ import Header from '../../componets/Header'
 import profileDefault from '../../../assets/profile-default.png'
 import CommonButton from '../../componets/CommonButton'
 import { type UserData } from '../../types/userData'
+import { BannerAd, TestIds } from 'react-native-google-mobile-ads'
+
+const adBannerUnitId = __DEV__ ? TestIds.BANNER : 'ca-app-pub-xxxxxxx/yyyyyyyy'
 
 const handleLogoutPress = (): void => {
   // ログアウト処理
@@ -90,6 +94,8 @@ const handleAdminPress = (): void => {
 }
 
 const Setting = (): React.JSX.Element => {
+  const [adSize, setAdSize] =
+    useState<{width: number, height: number}>({width: 320, height: 100})
   const [userData, setUserData] = useState<UserData>({
     birthday: null,
     breed: '',
@@ -114,6 +120,10 @@ const Setting = (): React.JSX.Element => {
     address: '',
     postalCode: ''
   })
+  const onAdContainerLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout
+    setAdSize({ width, height })
+  }
   useEffect(() => {
     if (auth.currentUser === null) return
     const ref = doc(db, 'users', auth.currentUser.uid)
@@ -236,6 +246,22 @@ const Setting = (): React.JSX.Element => {
 
       </View>
 
+      {
+        auth.currentUser?.uid === 'CmGkyfNN9CUFKNpZE2OSDMUmsCy2' ?
+          <></>
+        :
+          <View style={styles.bottomBannerContainer} onLayout={onAdContainerLayout}>
+            <BannerAd
+              unitId={adBannerUnitId}
+              size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
+              requestOptions={{
+              requestNonPersonalizedAdsOnly: true
+              }}
+            />
+          </View>
+      }
+
+
     </View>
   )
 }
@@ -298,6 +324,21 @@ const styles = StyleSheet.create({
   bottomContainer: {
     paddingVertical: 36,
     alignItems: 'center'
+  },
+  bottomBannerContainer: {
+    position: 'absolute',
+    bottom: 24,
+    left: 40,
+    right: 40,
+    height: 192,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: -2
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5
   }
 })
 

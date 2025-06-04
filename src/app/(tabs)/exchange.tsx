@@ -1,6 +1,7 @@
-import { View, StyleSheet, FlatList } from 'react-native'
+import { View, StyleSheet, FlatList, LayoutChangeEvent } from 'react-native'
 import { collection, onSnapshot, query, doc } from 'firebase/firestore'
 import { useState, useEffect } from 'react'
+import { BannerAd, TestIds } from 'react-native-google-mobile-ads'
 
 import { db, auth } from '../../config'
 import ExchangeItem from '../../componets/ExchangeItem'
@@ -8,7 +9,11 @@ import PointBox from '../../componets/PointBox'
 import { type RewardItem } from '../../types/rewardItem'
 import { type UserData } from '../../types/userData'
 
+const adBannerUnitId = __DEV__ ? TestIds.BANNER : 'ca-app-pub-xxxxxxx/yyyyyyyy'
+
 const Exchange = (): React.JSX.Element => {
+  const [adSize, setAdSize] =
+    useState<{width: number, height: number}>({width: 320, height: 100})
   const [rewardItems, setRewardItems] = useState<RewardItem[]>([])
   const [userData, setUserData] = useState<UserData>({
     birthday: null,
@@ -34,6 +39,10 @@ const Exchange = (): React.JSX.Element => {
     address: '',
     postalCode: ''
   })
+  const onAdContainerLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout
+    setAdSize({ width, height })
+  }
   useEffect(() => {
     if (auth.currentUser === null) return
     const ref = doc(db, 'users', auth.currentUser.uid)
@@ -72,6 +81,15 @@ const Exchange = (): React.JSX.Element => {
         renderItem={({ item }) => <ExchangeItem rewardItem={item} />}
         style={styles.itemContainer}
       />
+      <View style={styles.bottomBannerContainer} onLayout={onAdContainerLayout}>
+        <BannerAd
+          unitId={adBannerUnitId}
+          size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
+          requestOptions={{
+          requestNonPersonalizedAdsOnly: true
+          }}
+        />
+      </View>
     </View>
   )
 }
@@ -81,6 +99,21 @@ const styles = StyleSheet.create({
   },
   itemContainer: {
     paddingHorizontal: 32
+  },
+  bottomBannerContainer: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 60,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: -2
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5
   }
 })
 

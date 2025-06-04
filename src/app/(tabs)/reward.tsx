@@ -1,4 +1,4 @@
-import { View, StyleSheet, Alert } from "react-native"
+import { View, StyleSheet, Alert, LayoutChangeEvent } from "react-native"
 import { router } from "expo-router"
 import { useState, useEffect, useRef } from "react"
 import { doc, onSnapshot, updateDoc, increment } from "firebase/firestore"
@@ -10,12 +10,15 @@ import RewardItem from "../../componets/RewardItem"
 import InviteItem from "../../componets/InviteItem"
 import { type UserData } from "../../types/userData"
 import RewardModal from "../../componets/RewardModal"
-import { RewardedAd, RewardedAdEventType, TestIds } from "react-native-google-mobile-ads"
+import { BannerAd, RewardedAd, RewardedAdEventType, TestIds } from "react-native-google-mobile-ads"
 
 const adUnitId = __DEV__ ? TestIds.REWARDED : 'ca-app-pub-xxxxxxx/yyyyyyyy'
+const adBannerUnitId = __DEV__ ? TestIds.BANNER : 'ca-app-pub-xxxxxxx/yyyyyyyy'
 
 const Reward = (): React.JSX.Element => {
   const [isAdLoaded, setIsAdLoaded] = useState(false)
+  const [adSize, setAdSize] =
+    useState<{width: number, height: number}>({width: 320, height: 100})
   const [showModal, setShowModal] = useState(false)
   const [point, setPoint] = useState(0)
   const [userData, setUserData] = useState<UserData>({
@@ -42,6 +45,11 @@ const Reward = (): React.JSX.Element => {
     address: '',
     postalCode: ''
   })
+
+  const onAdContainerLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout
+    setAdSize({ width, height })
+  }
 
   // RewardedAdインスタンスをuseRefで管理
   const rewardedRef = useRef<RewardedAd | null>(null)
@@ -216,6 +224,15 @@ const Reward = (): React.JSX.Element => {
         />
         <InviteItem inviteCode={userData.inviteCode} />
       </View>
+      <View style={styles.bottomBannerContainer} onLayout={onAdContainerLayout}>
+        <BannerAd
+          unitId={adBannerUnitId}
+          size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
+          requestOptions={{
+          requestNonPersonalizedAdsOnly: true
+          }}
+        />
+      </View>
       <RewardModal
         showModal={showModal}
         setShowModal={setShowModal}
@@ -231,6 +248,21 @@ const styles = StyleSheet.create({
   },
   listContainer: {
     paddingHorizontal: 20
+  },
+  bottomBannerContainer: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 60,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: -2
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5
   }
 })
 

@@ -139,6 +139,7 @@ const Home = (): React.JSX.Element => {
             calorieCount: 0,
             isStepShare: false,
             dailyCount: 5,
+            isLoginBonus: false,
             dailyStepRewardDoneCount: 0,
             dailyStepRewardCount: 0
           })

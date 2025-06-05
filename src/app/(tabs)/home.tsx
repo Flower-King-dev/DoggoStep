@@ -160,6 +160,16 @@ const Home = (): React.JSX.Element => {
     })
     return unsubscribe
   }, [])
+  // メールアドレスの変更を行った場合、Firestoreのユーザーデータも更新する
+  useEffect(() => {
+    const updateFirestoreEmailIfNeeded = async () => {
+      if (auth.currentUser && auth.currentUser.emailVerified) {
+        const userRef = doc(db, "users", auth.currentUser.uid)
+        await updateDoc(userRef, { email: auth.currentUser.email })
+      }
+    }
+    updateFirestoreEmailIfNeeded()
+  }, [])
   return (
     <View style={styles.container}>
 

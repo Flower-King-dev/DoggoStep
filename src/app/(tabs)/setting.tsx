@@ -161,7 +161,7 @@ const Setting = (): React.JSX.Element => {
             style={styles.emailModalInner}
             onStartShouldSetResponder={() => true}
           >
-            <Text style={styles.emailModalValue}>Email : {userData.email || "未設定"}</Text>
+            <Text style={styles.emailModalValue}>Email : {auth.currentUser?.email || "未設定"}</Text>
             <TouchableOpacity
               style={styles.emailChangeButton}
               onPress={() => {

@@ -1,12 +1,14 @@
 import {
   View, Text, TouchableOpacity,
   Image, StyleSheet, Alert,
-  LayoutChangeEvent
+  LayoutChangeEvent,
+  Modal
 } from 'react-native'
 import { router } from 'expo-router'
 import { signOut } from 'firebase/auth'
 import { doc, onSnapshot, deleteDoc } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
+import { Feather } from '@expo/vector-icons'
 
 import { auth, db } from '../../config'
 import Header from '../../componets/Header'
@@ -94,6 +96,7 @@ const handleAdminPress = (): void => {
 }
 
 const Setting = (): React.JSX.Element => {
+  const [showEmailModal, setShowEmailModal] = useState<boolean>(false)
   const [adSize, setAdSize] =
     useState<{width: number, height: number}>({width: 320, height: 100})
   const [userData, setUserData] = useState<UserData>({
@@ -139,9 +142,38 @@ const Setting = (): React.JSX.Element => {
     <View style={styles.container}>
       <Header
         title='設定'
-        isRightText={false}
+        rightText={<Feather name='settings' size={24} color='#fff' />}
+        onPress={() => setShowEmailModal(true)}
+        isRightText
         isLeftText={false}
       />
+      <Modal
+        visible={showEmailModal}
+        transparent={true}
+        animationType='fade'
+        onRequestClose={() => setShowEmailModal(false)}
+      >
+        <TouchableOpacity
+          style={styles.emailModalContainer}
+          onPress={() => setShowEmailModal(false)}
+        >
+          <View
+            style={styles.emailModalInner}
+            onStartShouldSetResponder={() => true}
+          >
+            <Text style={styles.emailModalValue}>Email : {userData.email || "未設定"}</Text>
+            <TouchableOpacity
+              style={styles.emailChangeButton}
+              onPress={() => {
+                setShowEmailModal(false)
+                router.push('/detail/changeEmail')
+              }}
+            >
+              <Text style={styles.emailChangeButtonLabel}>メールアドレス変更</Text>
+            </TouchableOpacity>
+          </View>
+        </TouchableOpacity>
+      </Modal>
       <View style={styles.mainContainer}>
 
         <View style={styles.profileContainer}>
@@ -339,6 +371,42 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 4,
     elevation: 5
+  },
+  emailModalContainer: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)'
+  },
+  emailModalInner: {
+    position: 'absolute',
+    top: 80,
+    right: 0,
+    width: 200,
+    backgroundColor: '#fff',
+    borderRadius: 15,
+    padding: 20,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5
+  },
+  emailModalValue: {
+    fontSize: 16,
+    marginBottom: 10
+  },
+  emailChangeButton: {
+    backgroundColor: '#F48C66',
+    padding: 10,
+    borderRadius: 5,
+    alignItems: 'center'
+  },
+  emailChangeButtonLabel: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold'
   }
 })
 

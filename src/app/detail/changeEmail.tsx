@@ -75,11 +75,10 @@ const ChangeEmail = () => {
         isLeftText
         onPress={handleCancelPress}
       />
-      <View>
-        <Text style={styles.label}>Change Email</Text>
+      <View style={styles.mainContainer}>
+        <Text style={styles.label}>メールアドレス</Text>
         <TextInput
           style={styles.input}
-          placeholder="Enter new email"
           keyboardType="email-address"
           autoCapitalize="none"
           value={email}
@@ -93,16 +92,18 @@ const ChangeEmail = () => {
           value={password}
           onChangeText={setPassword}
         />
-        <CommonButton
-          label={loading ? "変更中..." : "変更"}
-          onPress={handleChangeEmail}
-          disabled={loading}
-        />
-        <CommonButton
-          label='キャンセル'
-          style={{ backgroundColor: '#ACACAB' }}
-          onPress={handleCancelPress}
-        />
+        <View style={styles.bottomContainer}>
+          <CommonButton
+            label={loading ? "変更中..." : "変更"}
+            onPress={handleChangeEmail}
+            disabled={loading}
+          />
+          <CommonButton
+            label='キャンセル'
+            style={{ backgroundColor: '#ACACAB', marginTop: 24 }}
+            onPress={handleCancelPress}
+          />
+        </View>
       </View>
     </View>
   )
@@ -112,30 +113,28 @@ const styles = StyleSheet.create({
   container: {
     flex: 1
   },
+  mainContainer: {
+    flex: 1,
+    padding: 32,
+    justifyContent: 'flex-start'
+  },
   label: {
     fontSize: 18,
-    marginBottom: 10,
+    marginBottom: 8,
     color: "#333"
   },
   input: {
-    height: 40,
+    height: 48,
     borderColor: "#ccc",
     borderWidth: 1,
     borderRadius: 5,
-    paddingHorizontal: 10,
-    fontSize: 16,
-    marginBottom: 20
+    paddingHorizontal: 8,
+    fontSize: 18,
+    marginBottom: 24
   },
-  button: {
-    backgroundColor: "#007AFF",
-    paddingVertical: 12,
-    borderRadius: 5,
-    alignItems: "center"
-  },
-  buttonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "bold"
+  bottomContainer: {
+    marginTop: 32,
+    alignItems: 'center'
   }
 })
 

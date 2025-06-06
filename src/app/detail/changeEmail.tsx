@@ -33,6 +33,10 @@ const ChangeEmail = () => {
       Alert.alert("エラー", "メールアドレスを入力してください")
       return
     }
+    if (auth.currentUser && email === auth.currentUser.email) {
+      Alert.alert("エラー", "新しいメールアドレスを入力してください")
+      return
+    }
     setLoading(true)
     try {
       if (auth.currentUser && auth.currentUser.email) {

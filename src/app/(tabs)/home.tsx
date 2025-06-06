@@ -127,7 +127,8 @@ const Home = (): React.JSX.Element => {
       if (!docSnap.exists()) return
       const userDataFromDb = docSnap.data() as UserData
       const today = new Date()
-      const lastLogin = userDataFromDb.lastLogin ? new Date(userDataFromDb.lastLogin.seconds * 1000) : null
+      const lastLogin = userDataFromDb.lastLogin ?
+        new Date(userDataFromDb.lastLogin.seconds * 1000) : null
 
       // 日付が変わっていればログインカウントを増やす
       // 日付が変わっていれば歩数をリセットする
@@ -142,7 +143,8 @@ const Home = (): React.JSX.Element => {
       ) {
         isProcessing = true
         if (userDataFromDb.stepCount > 0) {
-          let rewardPreviousStepCount = Math.round(userDataFromDb.stepCount / 100) // 100歩ごとに1ポイント
+          let rewardPreviousStepCount =
+            Math.round(userDataFromDb.stepCount / 100) // 100歩ごとに1ポイント
           if (rewardPreviousStepCount > 200) {
             // 前回の歩数ボーナスは、200ポイントを上限にする
             setRewardPreviousStepCountPoint(200)
@@ -153,7 +155,8 @@ const Home = (): React.JSX.Element => {
           await updateDoc(ref, {
             point: increment(rewardPreviousStepCount)
           })
-          const previousDate = lastLogin ? `${lastLogin.getMonth() + 1}/${lastLogin.getDate()}` : ''
+          const previousDate =
+            lastLogin ? `${lastLogin.getMonth() + 1}/${lastLogin.getDate()}` : ''
           setPreviousDate(previousDate)
           setShowModal(true)
         }

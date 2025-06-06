@@ -1,6 +1,6 @@
 import { View, Text, Image, ImageBackground, StyleSheet } from 'react-native'
 import { router } from 'expo-router'
-import { doc, onSnapshot, updateDoc, getDoc } from 'firebase/firestore'
+import { doc, onSnapshot, updateDoc, getDoc, increment } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 import { Pedometer } from 'expo-sensors'
 
@@ -12,6 +12,7 @@ import RecordItem from '../../componets/RecordItem'
 import CircleButton from '../../componets/CircleButton'
 import { type UserData } from '../../types/userData'
 import { AppState } from 'react-native'
+import RewardModal from '../../componets/RewardModal'
 
 /**
  * handleStartPress is now a factory that takes userData as an argument.
@@ -63,6 +64,9 @@ const handleFinishPress = (): void => {
 }
 
 const Home = (): React.JSX.Element => {
+  const [rewardPreviousStepCountPoint, setRewardPreviousStepCountPoint] = useState(0)
+  const [previousDate, setPreviousDate] = useState('')
+  const [showModal, setShowModal] = useState(false)
   const [isWalking, setIsWalking] = useState(false)
   const [userData, setUserData] = useState<UserData>({
     birthday: null,
@@ -114,49 +118,59 @@ const Home = (): React.JSX.Element => {
       }
     }
   }, [userData.stepCount])
-  // ログイン数をカウントする
+  // ログイン数をカウントする＋ユーザーデータ取得（リスナーを1つに統合）
   useEffect(() => {
     if (auth.currentUser === null) return
     const ref = doc(db, 'users', auth.currentUser.uid)
-    const unsubscribe = onSnapshot(ref, (docSnap) => {
-      if (docSnap.exists()) {
-        const userData = docSnap.data() as UserData
-        const today = new Date()
-        const lastLogin = userData.lastLogin ? new Date(userData.lastLogin.seconds * 1000) : null
+    let isProcessing = false
+    const unsubscribe = onSnapshot(ref, async (docSnap) => {
+      if (!docSnap.exists()) return
+      const userDataFromDb = docSnap.data() as UserData
+      const today = new Date()
+      const lastLogin = userDataFromDb.lastLogin ? new Date(userDataFromDb.lastLogin.seconds * 1000) : null
 
-        // 日付が変わっていればログインカウントを増やす
-        // 日付が変わっていれば歩数をリセットする
-        if (
+      // 日付が変わっていればログインカウントを増やす
+      // 日付が変わっていれば歩数をリセットする
+      if (
+        !isProcessing &&
+        (
           !lastLogin ||
           lastLogin.getFullYear() !== today.getFullYear() ||
           lastLogin.getMonth() !== today.getMonth() ||
           lastLogin.getDate() !== today.getDate()
-        ) {
-          updateDoc(ref, {
-            totalLoginCount: (userData.totalLoginCount || 0) + 1,
-            lastLogin: new Date(),
-            stepCount: 0,
-            calorieCount: 0,
-            isStepShare: false,
-            dailyCount: 5,
-            isLoginBonus: false,
-            dailyStepRewardDoneCount: 0,
-            dailyStepRewardCount: 0
+        )
+      ) {
+        isProcessing = true
+        if (userDataFromDb.stepCount > 0) {
+          let rewardPreviousStepCount = Math.round(userDataFromDb.stepCount / 100) // 100歩ごとに1ポイント
+          if (rewardPreviousStepCount > 200) {
+            // 前回の歩数ボーナスは、200ポイントを上限にする
+            setRewardPreviousStepCountPoint(200)
+            rewardPreviousStepCount = 200
+          } else {
+            setRewardPreviousStepCountPoint(rewardPreviousStepCount)
+          }
+          await updateDoc(ref, {
+            point: increment(rewardPreviousStepCount)
           })
+          const previousDate = lastLogin ? `${lastLogin.getMonth() + 1}/${lastLogin.getDate()}` : ''
+          setPreviousDate(previousDate)
+          setShowModal(true)
         }
-        setUserData(userData)
+        await updateDoc(ref, {
+          totalLoginCount: (userDataFromDb.totalLoginCount || 0) + 1,
+          lastLogin: new Date(),
+          stepCount: 0,
+          calorieCount: 0,
+          isStepShare: false,
+          dailyCount: 5,
+          isLoginBonus: false,
+          dailyStepRewardDoneCount: 0,
+          dailyStepRewardCount: 0
+        })
+        isProcessing = false
       }
-    })
-    return unsubscribe
-  }, [])
-  useEffect(() => {
-    if (auth.currentUser === null) return
-    const ref = doc(db, 'users', auth.currentUser.uid)
-    const unsubscribe = onSnapshot(ref, (docSnap) => {
-      if (docSnap.exists()) {
-      const userData = docSnap.data() as UserData
-      setUserData(userData)
-      }
+      setUserData(userDataFromDb)
     })
     return unsubscribe
   }, [])
@@ -241,6 +255,12 @@ const Home = (): React.JSX.Element => {
               </CircleButton>
             )}
           </View>
+          <RewardModal
+            showModal={showModal}
+            setShowModal={setShowModal}
+            point={rewardPreviousStepCountPoint}
+            date={previousDate}
+          />
         </View>
       </ImageBackground>
     </View>

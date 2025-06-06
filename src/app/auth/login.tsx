@@ -15,8 +15,7 @@ import CommonButton from '../../componets/CommonButton'
 const handlePress = (email: string, password: string): void => {
   // ログイン
   signInWithEmailAndPassword(auth, email, password)
-    .then((userCredential) => {
-      console.log('ユーザーID:', userCredential.user.uid)
+    .then(() => {
       router.replace('/(tabs)/home')
     })
     .catch((error) => {

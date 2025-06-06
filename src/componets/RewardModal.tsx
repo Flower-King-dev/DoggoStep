@@ -9,12 +9,13 @@ interface Props {
   showModal: boolean
   setShowModal: (show: boolean) => void
   point: number
+  date?: string
 }
 
 const adUnitId = __DEV__ ? TestIds.BANNER : 'ca-app-pub-xxxxxxx/yyyyyyyy'
 
 const RewardModal = (props: Props): React.JSX.Element => {
-  const { showModal, setShowModal, point } = props
+  const { showModal, setShowModal, point, date } = props
   const [adSize, setAdSize] =
     useState<{width: number, height: number}>({width: 320, height: 100})
 
@@ -32,7 +33,9 @@ const RewardModal = (props: Props): React.JSX.Element => {
       <View style={styles.modalContainer}>
         <View style={styles.modalInner}>
           <View style={styles.textContainer}>
-            <Text style={styles.text}>{point}ポイントGET!</Text>
+            <Text style={styles.text}>
+              {date ? `${date}の歩数${'\n'}${point}ポイントGET!` : `${point}ポイントGET!`}
+            </Text>
           </View>
             <View style={styles.adContainer} onLayout={onAdContainerLayout}>
             <BannerAd
@@ -93,7 +96,8 @@ const styles = StyleSheet.create({
   text: {
     color: '#333',
     fontSize: 18,
-    fontWeight: 'bold'
+    fontWeight: 'bold',
+    textAlign: 'center'
   },
   adContainer: {
     width: '100%',

@@ -4,10 +4,10 @@ import {
   LayoutChangeEvent,
   Modal
 } from 'react-native'
-import { router } from 'expo-router'
+import { router, useFocusEffect } from 'expo-router'
 import { signOut } from 'firebase/auth'
-import { doc, onSnapshot, deleteDoc } from 'firebase/firestore'
-import { useEffect, useState } from 'react'
+import { doc, deleteDoc, getDoc } from 'firebase/firestore'
+import { useCallback, useState } from 'react'
 import { Feather } from '@expo/vector-icons'
 
 import { auth, db } from '../../config'
@@ -127,17 +127,20 @@ const Setting = (): React.JSX.Element => {
     const { width, height } = e.nativeEvent.layout
     setAdSize({ width, height })
   }
-  useEffect(() => {
-    if (auth.currentUser === null) return
-    const ref = doc(db, 'users', auth.currentUser.uid)
-    const unsubscribe = onSnapshot(ref, (docSnap) => {
-      if (docSnap.exists()) {
-      const userData = docSnap.data() as UserData
-      setUserData(userData)
+  useFocusEffect(
+    useCallback(() => {
+      const fetchUserData = async () => {
+        if (auth.currentUser === null) return
+        const ref = doc(db, 'users', auth.currentUser.uid)
+        const docSnap = await getDoc(ref)
+        if (docSnap.exists()) {
+          const userData = docSnap.data() as UserData
+          setUserData(userData)
+        }
       }
-    })
-    return unsubscribe
-  }, [])
+      fetchUserData()
+    }, [])
+  )
   return (
     <View style={styles.container}>
       <Header

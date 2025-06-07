@@ -1,8 +1,8 @@
 import { View, ScrollView, Text, StyleSheet, Image, TouchableOpacity } from "react-native"
-import { Link, router, useLocalSearchParams } from "expo-router"
+import { Link, router, useFocusEffect, useLocalSearchParams } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
-import { onSnapshot, doc } from "firebase/firestore"
-import { useEffect, useState } from "react"
+import { doc, getDoc } from "firebase/firestore"
+import { useCallback, useEffect, useState } from "react"
 
 import { auth, db } from "../../config"
 import Header from "../../componets/Header"
@@ -56,21 +56,30 @@ const GiftDetail = (): React.JSX.Element => {
     address: '',
     postalCode: ''
   })
-  useEffect(() => {
-    if (auth.currentUser === null) return
-    const ref = doc(db, 'users', auth.currentUser.uid)
-    const unsubscribe = onSnapshot(ref, (docSnap) => {
-      if (docSnap.exists()) {
-      const userData = docSnap.data() as UserData
-      setUserData(userData)
+  useFocusEffect(
+    useCallback(() => {
+      let isActive = true
+      const fetchUserData = async () => {
+        if (auth.currentUser === null) return
+        const ref = doc(db, 'users', auth.currentUser.uid)
+        const docSnap = await getDoc(ref)
+        if (docSnap.exists() && isActive) {
+          const userData = docSnap.data() as UserData
+          setUserData(userData)
+        }
       }
-    })
-    return unsubscribe
-  }, [])
+      fetchUserData()
+      return () => {
+        isActive = false
+      }
+    }, [])
+  )
   useEffect(() => {
-    if (auth.currentUser === null) return
+  if (auth.currentUser === null) return
+  const fetchRewardItem = async () => {
     const ref = doc(db, 'rewardItems', String(id))
-    const unsubscribe = onSnapshot(ref, (rewardDoc) => {
+    const rewardDoc = await getDoc(ref)
+    if (rewardDoc.exists()) {
       const { name, description, requirePoint, image } = rewardDoc.data() as RewardItem
       setRewardItem({
         id: rewardDoc.id,
@@ -79,9 +88,10 @@ const GiftDetail = (): React.JSX.Element => {
         requirePoint,
         image
       })
-    })
-    return unsubscribe
-  }, [])
+    }
+  }
+  fetchRewardItem()
+}, [id])
   return (
     <View style={styles.container}>
       <Header

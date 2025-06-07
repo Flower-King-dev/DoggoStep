@@ -129,16 +129,20 @@ const Setting = (): React.JSX.Element => {
   }
   useFocusEffect(
     useCallback(() => {
+      let isActive = true
       const fetchUserData = async () => {
         if (auth.currentUser === null) return
         const ref = doc(db, 'users', auth.currentUser.uid)
         const docSnap = await getDoc(ref)
-        if (docSnap.exists()) {
+        if (docSnap.exists() && isActive) {
           const userData = docSnap.data() as UserData
           setUserData(userData)
         }
       }
       fetchUserData()
+      return () => {
+        isActive = false
+      }
     }, [])
   )
   return (

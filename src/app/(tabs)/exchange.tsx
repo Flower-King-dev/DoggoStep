@@ -1,6 +1,6 @@
 import { View, StyleSheet, FlatList, LayoutChangeEvent } from 'react-native'
-import { collection, onSnapshot, query, doc } from 'firebase/firestore'
-import { useState, useEffect } from 'react'
+import { collection, doc, getDoc, getDocs } from 'firebase/firestore'
+import { useState, useEffect, useCallback } from 'react'
 import { BannerAd, TestIds } from 'react-native-google-mobile-ads'
 
 import { db, auth } from '../../config'
@@ -8,6 +8,7 @@ import ExchangeItem from '../../componets/ExchangeItem'
 import PointBox from '../../componets/PointBox'
 import { type RewardItem } from '../../types/rewardItem'
 import { type UserData } from '../../types/userData'
+import { useFocusEffect } from 'expo-router'
 
 const adBannerUnitId = __DEV__ ? TestIds.BANNER : 'ca-app-pub-xxxxxxx/yyyyyyyy'
 
@@ -43,21 +44,28 @@ const Exchange = (): React.JSX.Element => {
     const { width, height } = e.nativeEvent.layout
     setAdSize({ width, height })
   }
-  useEffect(() => {
-    if (auth.currentUser === null) return
-    const ref = doc(db, 'users', auth.currentUser.uid)
-    const unsubscribe = onSnapshot(ref, (docSnap) => {
-      if (docSnap.exists()) {
-      const userData = docSnap.data() as UserData
-      setUserData(userData)
+  useFocusEffect(
+    useCallback(() => {
+      let isActive = true
+      const fetchUserData = async () => {
+        if (auth.currentUser === null) return
+        const ref = doc(db, 'users', auth.currentUser.uid)
+        const docSnap = await getDoc(ref)
+        if (docSnap.exists() && isActive) {
+          const userData = docSnap.data() as UserData
+          setUserData(userData)
+        }
       }
-    })
-    return unsubscribe
-  }, [])
+      fetchUserData()
+      return () => {
+        isActive = false
+      }
+    }, [])
+  )
   useEffect(() => {
-    const ref = collection(db, 'rewardItems')
-    const q = query(ref)
-    const unsubscribe = onSnapshot(q, (snapshot) => {
+    const fetchRewardItems = async () => {
+      const ref = collection(db, 'rewardItems')
+      const snapshot = await getDocs(ref)
       const remoteRewardItems: RewardItem[] = []
       snapshot.forEach((doc) => {
         const { name, description, requirePoint, image } = doc.data()
@@ -70,8 +78,8 @@ const Exchange = (): React.JSX.Element => {
         })
       })
       setRewardItems(remoteRewardItems)
-    })
-    return unsubscribe
+    }
+    fetchRewardItems()
   }, [])
   return (
     <View style={styles.container}>

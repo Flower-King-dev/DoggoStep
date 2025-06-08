@@ -5,12 +5,26 @@ import {
 } from 'react-native'
 import { Link, router } from 'expo-router'
 import { useState } from 'react'
-import { signInWithEmailAndPassword } from 'firebase/auth'
+import { sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth'
 
 import { auth } from '../../config'
 import bgImage from '../../../assets/login-signup-bg.png'
 import logo from '../../../assets/logo.png'
 import CommonButton from '../../componets/CommonButton'
+
+const handleForgotPassword = async (email: string) => {
+  if (!email) {
+    Alert.alert("エラー", "メールアドレスを入力してください。")
+    return
+  }
+  try {
+    await sendPasswordResetEmail(auth, email)
+    Alert.alert("送信完了", "パスワード再設定用のメールを送信しました。")
+  } catch (error) {
+    Alert.alert("エラー", "メール送信に失敗しました。")
+    console.log("パスワードリセットエラー:", error)
+  }
+}
 
 const handlePress = (email: string, password: string): void => {
   // ログイン
@@ -61,7 +75,7 @@ const Login = (): React.JSX.Element => {
               onChangeText={(text) => setEmail(text)}
             />
             <TextInput
-              style={styles.input}
+              style={[styles.input, { marginBottom: 8 }]}
               placeholder="パスワード"
               autoCapitalize="none"
               secureTextEntry
@@ -69,6 +83,11 @@ const Login = (): React.JSX.Element => {
               value={password}
               onChangeText={(text) => setPassword(text)}
             />
+          </View>
+          <View style={styles.passwordResetContainer}>
+            <TouchableOpacity onPress={() => handleForgotPassword(email)}>
+              <Text style={styles.passwordResetText}>パスワードをお忘れですか？</Text>
+            </TouchableOpacity>
           </View>
           <View style={styles.buttonContainer}>
             <CommonButton
@@ -143,6 +162,17 @@ const styles = StyleSheet.create({
     marginBottom: 32,
     backgroundColor: '#fff',
     fontSize: 16
+  },
+  passwordResetContainer: {
+    alignItems: 'flex-end',
+    width: 275,
+    marginBottom: 16
+  },
+  passwordResetText: {
+    fontSize: 16,
+    lineHeight: 24,
+    color: '#3A94FA',
+    fontWeight: 'bold'
   },
   buttonContainer: {
     marginVertical: 16

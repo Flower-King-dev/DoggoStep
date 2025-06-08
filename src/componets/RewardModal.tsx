@@ -37,7 +37,7 @@ const RewardModal = (props: Props): React.JSX.Element => {
               {date ? `${date}の歩数${'\n'}${point}ポイントGET!` : `${point}ポイントGET!`}
             </Text>
           </View>
-            <View style={styles.adContainer} onLayout={onAdContainerLayout}>
+          <View style={styles.adContainer} onLayout={onAdContainerLayout}>
             <BannerAd
               unitId={adUnitId}
               size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
@@ -45,7 +45,7 @@ const RewardModal = (props: Props): React.JSX.Element => {
               requestNonPersonalizedAdsOnly: true
               }}
             />
-            </View>
+          </View>
           <View>
             <CommonButton
               label='close'

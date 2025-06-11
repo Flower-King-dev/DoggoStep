@@ -1,4 +1,4 @@
-import { View, StyleSheet, Alert, LayoutChangeEvent } from "react-native"
+import { View, StyleSheet, Alert, LayoutChangeEvent, ScrollView } from "react-native"
 import { router } from "expo-router"
 import { useState, useEffect, useRef } from "react"
 import { doc, onSnapshot, updateDoc, increment } from "firebase/firestore"
@@ -174,55 +174,57 @@ const Reward = (): React.JSX.Element => {
         isLeftText={false}
         onPress={() => router.push('/(tabs)/exchange')}
       />
-      <View style={styles.listContainer}>
-        <RewardItem
-          text={`累計ログイン日数 : ${userData.totalLoginCount}日目`}
-          desc={`累計${userData.totalLoginCount}日ログイン中`}
-          buttonLabel={userData.isLoginBonus ? '取得済' : 'GET'}
-          style={{ opacity: userData.isLoginBonus ? 0.5 : 1 }}
-          onPress={handleLoginBonusPress}
-          disabled={userData.isLoginBonus || !isAdLoaded}
-        />
-        <RewardItem
-          text='CM視聴'
-          desc={`あと${userData.dailyCount}回`}
-          buttonLabel={userData.dailyCount === 0 ? '取得済' : 'GET'}
-          style={{ opacity: userData.dailyCount === 0 ? 0.5 : 1 }}
-          onPress={handleDailyRewardPress}
-          disabled={userData.dailyCount === 0 || !isAdLoaded}
-        />
-        <RewardItem
-          text={`今日の歩数 : ${userData.stepCount.toLocaleString()}歩`}
-          desc={`あと${Math.max(0, Math.min(userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount, 40 - userData.dailyStepRewardDoneCount))}回 (最大40回/日)`}
-          buttonLabel={
-        userData.dailyStepRewardDoneCount >= 40
-          ? '取得済'
-          : 'GET'
-          }
-          style={{
-        opacity:
+      <ScrollView style={styles.scroll}>
+        <View style={styles.listContainer}>
+          <RewardItem
+            text={`累計ログイン日数 : ${userData.totalLoginCount}日目`}
+            desc={`累計${userData.totalLoginCount}日ログイン中`}
+            buttonLabel={userData.isLoginBonus ? '取得済' : 'GET'}
+            style={{ opacity: userData.isLoginBonus ? 0.5 : 1 }}
+            onPress={handleLoginBonusPress}
+            disabled={userData.isLoginBonus || !isAdLoaded}
+          />
+          <RewardItem
+            text='CM視聴'
+            desc={`あと${userData.dailyCount}回`}
+            buttonLabel={userData.dailyCount === 0 ? '取得済' : 'GET'}
+            style={{ opacity: userData.dailyCount === 0 ? 0.5 : 1 }}
+            onPress={handleDailyRewardPress}
+            disabled={userData.dailyCount === 0 || !isAdLoaded}
+          />
+          <RewardItem
+            text={`今日の歩数 : ${userData.stepCount.toLocaleString()}歩`}
+            desc={`あと${Math.max(0, Math.min(userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount, 40 - userData.dailyStepRewardDoneCount))}回 (最大40回/日)`}
+            buttonLabel={
+          userData.dailyStepRewardDoneCount >= 40
+            ? '取得済'
+            : 'GET'
+            }
+            style={{
+          opacity:
+            userData.dailyStepRewardDoneCount >= 40 ||
+            userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount <= 0
+              ? 0.5
+              : 1
+            }}
+            onPress={handleStepRewardPress}
+            disabled={
           userData.dailyStepRewardDoneCount >= 40 ||
-          userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount <= 0
-            ? 0.5
-            : 1
-          }}
-          onPress={handleStepRewardPress}
-          disabled={
-        userData.dailyStepRewardDoneCount >= 40 ||
-        userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount <= 0 ||
-        !isAdLoaded
-          }
-        />
-        <RewardItem
-          text='今日の歩数をシェアする'
-          desc='XでシェアするとポイントGET'
-          buttonLabel={userData.isStepShare ? '取得済' : 'GET'}
-          style={{ opacity: userData.isStepShare ? 0.5 : 1 }}
-          onPress={() => handleSharePress(userData.stepCount, setShowModal, setPoint)}
-          disabled={userData.isStepShare}
-        />
-        <InviteItem inviteCode={userData.inviteCode} />
-      </View>
+          userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount <= 0 ||
+          !isAdLoaded
+            }
+          />
+          <RewardItem
+            text='今日の歩数をシェアする'
+            desc='XでシェアするとポイントGET'
+            buttonLabel={userData.isStepShare ? '取得済' : 'GET'}
+            style={{ opacity: userData.isStepShare ? 0.5 : 1 }}
+            onPress={() => handleSharePress(userData.stepCount, setShowModal, setPoint)}
+            disabled={userData.isStepShare}
+          />
+          <InviteItem inviteCode={userData.inviteCode} />
+        </View>
+      </ScrollView>
       <View style={styles.bottomBannerContainer} onLayout={onAdContainerLayout}>
         <BannerAd
           unitId={adBannerUnitId}
@@ -243,6 +245,9 @@ const Reward = (): React.JSX.Element => {
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1
+  },
+  scroll: {
     flex: 1
   },
   listContainer: {

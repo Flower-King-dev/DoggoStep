@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32
   },
   imageContainer: {
-    marginTop: 24,
+    marginTop: 16,
     marginBottom: 16,
     alignItems: 'center'
   },
@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 32
   },
   profileInfoEachBox: {
-    marginBottom: 16,
+    marginBottom: 8,
     justifyContent: 'center'
   },
   profileInfoLabel: {
@@ -338,7 +338,7 @@ const styles = StyleSheet.create({
     fontSize: 16
   },
   bottomContainer: {
-    paddingTop: 8,
+    paddingTop: 16,
     alignItems: 'center'
   }
 })

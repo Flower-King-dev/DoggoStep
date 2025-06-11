@@ -1,4 +1,4 @@
-import { View, Text, Image, ImageBackground, StyleSheet } from 'react-native'
+import { View, Text, Image, ImageBackground, StyleSheet, ScrollView } from 'react-native'
 import { router } from 'expo-router'
 import { doc, onSnapshot, updateDoc, getDoc, increment } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
@@ -202,7 +202,7 @@ const Home = (): React.JSX.Element => {
         source={bgImage}
         style={styles.bg}
       >
-        <View>
+        <ScrollView style={styles.scroll}>
 
           <View style={styles.profile}>
             <View style={styles.profilePictureBox}>
@@ -264,7 +264,7 @@ const Home = (): React.JSX.Element => {
             point={rewardPreviousStepCountPoint}
             date={previousDate}
           />
-        </View>
+        </ScrollView>
       </ImageBackground>
     </View>
   )
@@ -275,6 +275,9 @@ const styles = StyleSheet.create({
     flex: 1
   },
   bg: {
+    flex: 1
+  },
+  scroll: {
     flex: 1
   },
   profile: {

@@ -371,7 +371,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold'
   },
   bottomContainer: {
-    paddingVertical: 36,
+    paddingVertical: 16,
     alignItems: 'center'
   },
   bottomBannerContainer: {

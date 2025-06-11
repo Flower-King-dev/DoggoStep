@@ -8,7 +8,9 @@ import { useState } from 'react'
 import { createUserWithEmailAndPassword } from 'firebase/auth'
 import {
   doc, setDoc, collection, query,
-  where, getDocs, Timestamp
+  where, getDocs, serverTimestamp,
+  getDoc,
+  Timestamp
 } from 'firebase/firestore'
 
 import { auth, db } from '../../config'
@@ -61,9 +63,28 @@ const checkInvitedByExists = async (invitedBy: string): Promise<string | null> =
   return null
 }
 
+// 削除済みアカウントの確認
+const checkDeletedAccount = async (email: string) => {
+  const deletedRef = doc(db, "deletedAccounts", email)
+  const deletedSnap = await getDoc(deletedRef)
+  if (deletedSnap.exists()) {
+    const { deletedAt } = deletedSnap.data()
+    const now = Timestamp.now()
+    // 7日(=604800秒)経過しているか判定
+    if (deletedAt && now.seconds - deletedAt.seconds < 604800) {
+      return false // まだ再登録不可
+    }
+  }
+  return true // 登録OK
+}
+
 const handlePress = async(email: string, password: string, invitedBy: string): Promise<void> => {
   // 会員登録
-  console.log('Email:', email)
+  const canSignup = await checkDeletedAccount(email)
+  if (!canSignup) {
+    Alert.alert('エラー', 'このメールアドレスはアカウント削除から7日間は再登録できません。')
+    return
+  }
   try {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password)
     const userId = userCredential.user.uid
@@ -88,7 +109,7 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
         dailyCount: 5,
         dailyStepRewardCount: 0,
         dailyStepRewardDoneCount: 0,
-        lastLogin: Timestamp.fromDate(new Date()),
+        lastLogin: serverTimestamp(),
         isStepShare: false,
         isLoginBonus: false,
         personName: '',
@@ -113,7 +134,13 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
         dailyCount: 5,
         dailyStepRewardCount: 0,
         dailyStepRewardDoneCount: 0,
-        lastLogin: Timestamp.fromDate(new Date())
+        lastLogin: serverTimestamp(),
+        isStepShare: false,
+        isLoginBonus: false,
+        personName: '',
+        phoneNumber: '',
+        address: '',
+        postalCode: ''
       })
     }
     console.log('ユーザー登録完了')

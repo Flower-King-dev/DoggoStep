@@ -1,7 +1,9 @@
 import {
   View, Text, TextInput, TouchableOpacity,
   ImageBackground, Image,
-  StyleSheet, Alert
+  StyleSheet, Alert,
+  TouchableWithoutFeedback,
+  Keyboard
 } from 'react-native'
 import { Link, router } from 'expo-router'
 import { useState } from 'react'
@@ -173,75 +175,77 @@ const Signup = (): React.JSX.Element => {
   const [password, setPassword] = useState<string>('')
   const [invitedBy, setInvitedBy] = useState<string>('')
   return (
-    <View style={styles.container}>
-      <ImageBackground
-        source={bgImage}
-        style={styles.bg}
-        resizeMode="cover"
-      >
-        <View style={styles.mainContainer}>
-          <View style={styles.logoBox}>
-            <Image style={styles.logo} source={logo} />
-            <Text style={styles.logoText}>DoggoStep</Text>
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+      <View style={styles.container}>
+        <ImageBackground
+          source={bgImage}
+          style={styles.bg}
+          resizeMode="cover"
+        >
+          <View style={styles.mainContainer}>
+            <View style={styles.logoBox}>
+              <Image style={styles.logo} source={logo} />
+              <Text style={styles.logoText}>DoggoStep</Text>
+            </View>
+            <View style={styles.inputContainer}>
+              <TextInput
+                style={styles.input}
+                placeholder="メールアドレス"
+                autoCapitalize="none"
+                autoCorrect={false}
+                keyboardType="email-address"
+                textContentType='emailAddress'
+                value={email}
+                onChangeText={(text) => setEmail(text)}
+              />
+              <TextInput
+                style={styles.input}
+                placeholder="パスワード"
+                autoCapitalize="none"
+                secureTextEntry
+                textContentType='password'
+                value={password}
+                onChangeText={(text) => setPassword(text)}
+              />
+              <TextInput
+                style={styles.input}
+                placeholder="招待コード"
+                autoCapitalize="none"
+                value={invitedBy}
+                onChangeText={(text) => setInvitedBy(text)}
+              />
+            </View>
+            <View style={styles.buttonContainer}>
+              <CommonButton
+                label="登録"
+                style={{ marginBottom: 32 }}
+                onPress={() => handlePress(email, password, invitedBy)}
+              />
+            </View>
+            <View style={styles.bottomContainer}>
+              <Text style={styles.bottomText}>すでに会員ですか？</Text>
+              <Link href='/auth/login' asChild replace>
+                <TouchableOpacity>
+                  <Text style={styles.bottomLink}>ログインはこちら</Text>
+                </TouchableOpacity>
+              </Link>
+            </View>
+            <View style={[styles.bottomContainer, { marginTop: 16, paddingVertical: 8 }]}>
+              <Link href='/detail/termsOfService' asChild>
+                <TouchableOpacity style={styles.bottomLinkBox}>
+                  <Text style={styles.bottomLink}>利用規約</Text>
+                </TouchableOpacity>
+              </Link>
+              <Link href='/detail/privacyPolicy' asChild>
+                <TouchableOpacity style={styles.bottomLinkBox}>
+                  <Text style={styles.bottomLink}>プライバシーポリシー</Text>
+                </TouchableOpacity>
+              </Link>
+            </View>
           </View>
-          <View style={styles.inputContainer}>
-            <TextInput
-              style={styles.input}
-              placeholder="メールアドレス"
-              autoCapitalize="none"
-              autoCorrect={false}
-              keyboardType="email-address"
-              textContentType='emailAddress'
-              value={email}
-              onChangeText={(text) => setEmail(text)}
-            />
-            <TextInput
-              style={styles.input}
-              placeholder="パスワード"
-              autoCapitalize="none"
-              secureTextEntry
-              textContentType='password'
-              value={password}
-              onChangeText={(text) => setPassword(text)}
-            />
-            <TextInput
-              style={styles.input}
-              placeholder="招待コード"
-              autoCapitalize="none"
-              value={invitedBy}
-              onChangeText={(text) => setInvitedBy(text)}
-            />
-          </View>
-          <View style={styles.buttonContainer}>
-            <CommonButton
-              label="登録"
-              style={{ marginBottom: 32 }}
-              onPress={() => handlePress(email, password, invitedBy)}
-            />
-          </View>
-          <View style={styles.bottomContainer}>
-            <Text style={styles.bottomText}>すでに会員ですか？</Text>
-            <Link href='/auth/login' asChild replace>
-              <TouchableOpacity>
-                <Text style={styles.bottomLink}>ログインはこちら</Text>
-              </TouchableOpacity>
-            </Link>
-          </View>
-          <View style={[styles.bottomContainer, { marginTop: 16, paddingVertical: 8 }]}>
-            <Link href='/detail/termsOfService' asChild>
-              <TouchableOpacity style={styles.bottomLinkBox}>
-                <Text style={styles.bottomLink}>利用規約</Text>
-              </TouchableOpacity>
-            </Link>
-            <Link href='/detail/privacyPolicy' asChild>
-              <TouchableOpacity style={styles.bottomLinkBox}>
-                <Text style={styles.bottomLink}>プライバシーポリシー</Text>
-              </TouchableOpacity>
-            </Link>
-          </View>
-        </View>
-      </ImageBackground>
-    </View>
+        </ImageBackground>
+      </View>
+    </TouchableWithoutFeedback>
   )
 }
 

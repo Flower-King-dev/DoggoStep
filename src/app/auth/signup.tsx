@@ -86,11 +86,19 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
     return
   }
   try {
+    // 招待コードが入力されている場合は存在チェック
+    let invitedByUserId: string | null = null
+    if (invitedBy) {
+      invitedByUserId = await checkInvitedByExists(invitedBy)
+      if (!invitedByUserId) {
+        Alert.alert('エラー', '招待コードが正しくありません。')
+        return
+      }
+    }
     const userCredential = await createUserWithEmailAndPassword(auth, email, password)
     const userId = userCredential.user.uid
     const ref = doc(db, 'users', userId)
     const inviteCode = await generateUniqueInviteCode()
-    const invitedByUserId = await checkInvitedByExists(invitedBy)
     const invitedReward = 1000
     if (invitedByUserId !== null) {
       await setDoc(ref, {

@@ -6,7 +6,7 @@ import {
 } from 'react-native'
 import { router, useFocusEffect } from 'expo-router'
 import { signOut } from 'firebase/auth'
-import { doc, deleteDoc, getDoc } from 'firebase/firestore'
+import { doc, deleteDoc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { useCallback, useState } from 'react'
 import { Feather } from '@expo/vector-icons'
 
@@ -45,6 +45,7 @@ const handleDeletePress = (userData: UserData): void => {
         style: 'destructive',
         onPress: async () => {
           if (auth.currentUser) {
+            const email = auth.currentUser.email
             const ref = doc(db, 'users', auth.currentUser.uid)
             await deleteDoc(ref)
             // プロフィール画像が設定されていればStorageから削除
@@ -61,6 +62,15 @@ const handleDeletePress = (userData: UserData): void => {
                 }
               }
             }
+            // 削除されたアカウントの情報をdeletedAccountsコレクションに保存
+            if (email) {
+              const deletedRef = doc(db, "deletedAccounts", email)
+              await setDoc(deletedRef, {
+                email,
+                deletedAt: serverTimestamp()
+              })
+            }
+            // Firebase Authenticationからアカウントを削除
             await auth.currentUser.delete()
               .catch(async (error) => {
                 // 再認証が必要な場合

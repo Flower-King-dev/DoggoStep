@@ -55,6 +55,11 @@ const handleSubmitPress = async(
     Alert.alert('入力エラー', 'すべての項目を入力してください。')
     return
   }
+  // 郵便番号が7桁の数字かバリデーション
+  if (!/^\d{7}$/.test(userData.postalCode)) {
+    Alert.alert('入力エラー', '郵便番号は7桁の数字(ハイフン不要)で入力してください。')
+    return
+  }
 
   await sendExchangeToSlack(userData, rewardItem)
 
@@ -189,7 +194,7 @@ const ConfirmExchange = (): React.JSX.Element => {
             <TextInput
               style={styles.input}
               autoCapitalize="none"
-              placeholder='郵便番号を入力してください'
+              placeholder='郵便番号を入力してください(ハイフン不要)'
               textContentType="postalCode"
               value={userData.postalCode}
               onChangeText={(text) => setUserData({ ...userData, postalCode: text })}

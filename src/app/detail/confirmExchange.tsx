@@ -3,7 +3,6 @@ import { Ionicons } from "@expo/vector-icons"
 import { router, useLocalSearchParams } from "expo-router"
 import { useEffect, useState } from "react"
 import { doc, getDoc, updateDoc } from "firebase/firestore"
-import { getFunctions, httpsCallable } from "firebase/functions"
 
 import { db, auth } from "../../config"
 import Header from "../../componets/Header"
@@ -21,27 +20,27 @@ const backIcon = (): React.JSX.Element => {
   )
 }
 
-const sendExchangeToSlack = async (userData: UserData, rewardItem: RewardItem) => {
-  const functions = getFunctions()
-  const notifySlack = httpsCallable(functions, "notifySlackOnExchange")
-  await notifySlack({
-    userId: auth.currentUser?.uid,
-    userName: userData.personName,
-    rewardName: rewardItem.name,
-    postalCode: userData.postalCode,
-    address: userData.address,
-    email: userData.email,
-    phoneNumber: userData.phoneNumber
-  })
-}
-
 const handleBackPress = (): void => {
   router.back()
 }
 
+const prefectures = [
+  "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
+  "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県",
+  "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県",
+  "岐阜県", "静岡県", "愛知県", "三重県",
+  "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県",
+  "鳥取県", "島根県", "岡山県", "広島県", "山口県",
+  "徳島県", "香川県", "愛媛県", "高知県",
+  "福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"
+]
+const isValidAddress = (address: string) => {
+  return prefectures.some(pref => address.startsWith(pref))
+}
+
 const handleSubmitPress = async(
   userData: UserData,
-  rewardItem: RewardItem
+  id: string
 ): Promise<void> => {
   if (auth.currentUser === null) return
   const ref = doc(db, 'users', auth.currentUser.uid)
@@ -61,26 +60,25 @@ const handleSubmitPress = async(
     return
   }
 
-  await sendExchangeToSlack(userData, rewardItem)
+  // 住所が都道府県から始まるかバリデーション
+  if (!isValidAddress(userData.address)) {
+    Alert.alert('入力エラー', '住所は都道府県から入力してください。')
+    return
+  }
 
   updateDoc(ref, {
     personName: userData.personName,
     phoneNumber: userData.phoneNumber,
     postalCode: userData.postalCode,
-    address: userData.address,
-    point: userData.point - (rewardItem?.requirePoint ?? 0)
+    address: userData.address
   })
     .then(() => {
-      router.replace('/(tabs)/exchange')
-      Alert.alert('交換完了', '商品交換が完了しました。')
+      router.push({ pathname: '/detail/finalConfirmExchange', params: { id } })
     })
     .catch((error) => {
       Alert.alert('エラー', '交換に失敗しました。')
       console.error('Error updating user data:', error)
     })
-  // 商品を交換の処理
-  // ユーザーに商品交換完了のメールを送信
-  // 開発者にSlackでユーザーの入力した情報を通知
 }
 
 const ConfirmExchange = (): React.JSX.Element => {
@@ -214,11 +212,11 @@ const ConfirmExchange = (): React.JSX.Element => {
 
         <View style={styles.bottomContainer}>
           <CommonButton
-            label='確定'
+            label='送信'
             style={{ marginBottom: 24, opacity: isSubmitting ? 0.5 : 1 }}
             onPress={async () => {
               setIsSubmitting(true)
-              await handleSubmitPress(userData, rewardItem)
+              await handleSubmitPress(userData, id as string)
               setIsSubmitting(false)
             }}
             disabled={isSubmitting}

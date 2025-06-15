@@ -168,11 +168,11 @@ const Reward = (): React.JSX.Element => {
     if (auth.currentUser) {
       const userRef = doc(db, "users", auth.currentUser.uid)
       const pointRef = collection(db, `users/${auth.currentUser.uid}/pointLog`)
-      updateDoc(userRef, {
+      await updateDoc(userRef, {
         point: increment(15),
         isStepShare: true
       })
-      addDoc(pointRef, {
+      await addDoc(pointRef, {
         point: 15,
         createdAt: Timestamp.fromDate(new Date()),
         desc: 'SNSシェア報酬'

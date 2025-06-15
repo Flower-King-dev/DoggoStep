@@ -2,7 +2,7 @@ import { View, Text, StyleSheet, Alert, ScrollView } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import { router, useLocalSearchParams } from "expo-router"
 import { getFunctions, httpsCallable } from "firebase/functions"
-import { doc, getDoc, updateDoc } from "firebase/firestore"
+import { addDoc, collection, doc, getDoc, Timestamp, updateDoc } from "firebase/firestore"
 import { useState, useEffect } from "react"
 
 import Header from "../../componets/Header"
@@ -45,6 +45,7 @@ const handleSubmitPress = async (
 ): Promise<void> => {
   if (auth.currentUser === null) return
   const ref = doc(db, 'users', auth.currentUser.uid)
+  const pointRef = collection(db, `users/${auth.currentUser.uid}/pointLog`)
 
   // 開発者にSlackでユーザーの入力した情報を通知
   await sendExchangeToSlack(userData, rewardItem)
@@ -53,8 +54,19 @@ const handleSubmitPress = async (
       point: userData.point - (rewardItem?.requirePoint ?? 0)
   })
     .then(() => {
-      router.replace('/(tabs)/exchange')
-      Alert.alert('交換完了', '商品交換が完了しました。')
+      addDoc(pointRef, {
+        point: -(rewardItem?.requirePoint ?? 0),
+        createdAt: Timestamp.fromDate(new Date()),
+        desc: '商品交換によるポイント消費'
+      })
+      .then(() => {
+        router.replace('/(tabs)/exchange')
+        Alert.alert('交換完了', '商品交換が完了しました。')
+      })
+      .catch((error) => {
+        Alert.alert('エラー', 'ポイントログの更新に失敗しました。')
+        console.error('Error adding point log:', error)
+      })
     })
     .catch((error) => {
       Alert.alert('エラー', '交換に失敗しました。')

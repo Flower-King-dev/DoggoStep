@@ -26,10 +26,7 @@
         "NSUserTrackingUsageDescription": "このアプリでは、広告のパーソナライズのためにトラッキングの許可を求めます。",
         "ITSAppUsesNonExemptEncryption": false
       },
-      "googleServicesFile": "./GoogleService-Info.plist",
-      "config": {
-        "googleMobileAdsAppId": "ca-app-pub-3277177834083128~7533867861"
-      }
+      "googleServicesFile": "./GoogleService-Info.plist"
     },
     "android": {
       "adaptiveIcon": {
@@ -39,15 +36,10 @@
       "package": "com.smartsiteworks.doggostep",
       "versionCode": 1,
       "permissions": [
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE",
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION"
       ],
-      "edgeToEdgeEnabled": true,
-      "config": {
-        "googleMobileAdsAppId": "ca-app-pub-3277177834083128~6781051212"
-      }
+      "edgeToEdgeEnabled": true
     },
     "web": {
       "favicon": "./assets/favicon.png"

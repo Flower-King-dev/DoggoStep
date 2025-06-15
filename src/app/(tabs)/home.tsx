@@ -1,6 +1,6 @@
 import { View, Text, Image, ImageBackground, StyleSheet, ScrollView } from 'react-native'
 import { router } from 'expo-router'
-import { doc, onSnapshot, updateDoc, getDoc, increment } from 'firebase/firestore'
+import { doc, onSnapshot, updateDoc, getDoc, increment, collection, addDoc, Timestamp } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 import { Pedometer } from 'expo-sensors'
 
@@ -122,6 +122,7 @@ const Home = (): React.JSX.Element => {
   useEffect(() => {
     if (auth.currentUser === null) return
     const ref = doc(db, 'users', auth.currentUser.uid)
+    const pointRef = collection(db, `users/${auth.currentUser.uid}/pointLog`)
     let isProcessing = false
     const unsubscribe = onSnapshot(ref, async (docSnap) => {
       if (!docSnap.exists()) return
@@ -154,6 +155,11 @@ const Home = (): React.JSX.Element => {
           }
           await updateDoc(ref, {
             point: increment(rewardPreviousStepCount)
+          })
+          await addDoc(pointRef, {
+            point: rewardPreviousStepCount,
+            createdAt: Timestamp.fromDate(new Date()),
+            desc: '前回の歩数ボーナス'
           })
           const previousDate =
             lastLogin ? `${lastLogin.getMonth() + 1}/${lastLogin.getDate()}` : ''

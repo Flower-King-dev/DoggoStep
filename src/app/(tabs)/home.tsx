@@ -3,6 +3,7 @@ import { router } from 'expo-router'
 import { doc, onSnapshot, updateDoc, getDoc, increment, collection, addDoc, Timestamp } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 import { Pedometer } from 'expo-sensors'
+import * as TrackingTransparency from 'expo-tracking-transparency'
 
 import { db, auth } from '../../config'
 import bgImage from '../../../assets/home-bg.png'
@@ -92,6 +93,16 @@ const Home = (): React.JSX.Element => {
     address: '',
     postalCode: ''
   })
+  // トラッキング許可を求める
+  useEffect(() => {
+    const requestPermission = async () => {
+      const { status } = await TrackingTransparency.getTrackingPermissionsAsync()
+      if (status !== 'granted') {
+        await TrackingTransparency.requestTrackingPermissionsAsync()
+      }
+    }
+    requestPermission()
+  }, [])
   // 歩数から消費カロリーを計算
   useEffect(() => {
     const calorieCount = Math.round((userData.stepCount || 0) * 0.00948)

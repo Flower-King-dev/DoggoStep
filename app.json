@@ -13,12 +13,17 @@
       "resizeMode": "cover",
       "backgroundColor": "#ffffff"
     },
+    "react-native-google-mobile-ads": {
+      "ios_app_id": "ca-app-pub-3277177834083128~7533867861",
+      "android_app_id": "ca-app-pub-3277177834083128~6781051212"
+    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.smartsiteworks.doggostep",
       "buildNumber": "1.0.0",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "このアプリでは写真ライブラリへのアクセスが必要です。",
+        "NSUserTrackingUsageDescription": "このアプリでは、広告のパーソナライズのためにトラッキングの許可を求めます。",
         "ITSAppUsesNonExemptEncryption": false
       },
       "googleServicesFile": "./GoogleService-Info.plist",
@@ -54,7 +59,8 @@
         {
           "userTrackingUsageDescription": "このアプリでは広告表示のためにトラッキングを利用します。"
         }
-      ]
+      ],
+      "expo-tracking-transparency"
     ],
     "extra": {
       "router": {},

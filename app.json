@@ -22,7 +22,7 @@
       "bundleIdentifier": "com.smartsiteworks.doggostep",
       "buildNumber": "1.0.0",
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "このアプリでは写真ライブラリへのアクセスが必要です。",
+        "NSPhotoLibraryUsageDescription": "このアプリでは、プロフィール画像のアップロードのために写真ライブラリへのアクセスが必要です。",
         "NSUserTrackingUsageDescription": "このアプリでは、広告のパーソナライズのためにトラッキングの許可を求めます。",
         "ITSAppUsesNonExemptEncryption": false
       },

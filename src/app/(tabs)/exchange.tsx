@@ -1,4 +1,4 @@
-import { View, StyleSheet, FlatList, LayoutChangeEvent } from 'react-native'
+import { View, StyleSheet, FlatList, LayoutChangeEvent, Platform } from 'react-native'
 import { collection, doc, getDoc, getDocs } from 'firebase/firestore'
 import { useState, useEffect, useCallback } from 'react'
 import { BannerAd, TestIds } from 'react-native-google-mobile-ads'
@@ -10,7 +10,9 @@ import { type RewardItem } from '../../types/rewardItem'
 import { type UserData } from '../../types/userData'
 import { useFocusEffect } from 'expo-router'
 
-const adBannerUnitId = __DEV__ ? TestIds.BANNER : 'ca-app-pub-xxxxxxx/yyyyyyyy'
+const adBannerUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
+  ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
+  : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
 const Exchange = (): React.JSX.Element => {
   const [adSize, setAdSize] =

@@ -1,4 +1,4 @@
-import { View, Modal, Text, StyleSheet, LayoutChangeEvent } from "react-native"
+import { View, Modal, Text, StyleSheet, LayoutChangeEvent, Platform } from "react-native"
 import { BannerAd, TestIds } from "react-native-google-mobile-ads"
 import { useState } from "react"
 
@@ -12,7 +12,9 @@ interface Props {
   date?: string
 }
 
-const adUnitId = __DEV__ ? TestIds.BANNER : 'ca-app-pub-xxxxxxx/yyyyyyyy'
+const adUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
+  ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
+  : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
 const RewardModal = (props: Props): React.JSX.Element => {
   const { showModal, setShowModal, point, date } = props

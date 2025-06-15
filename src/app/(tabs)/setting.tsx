@@ -2,7 +2,8 @@ import {
   View, Text, TouchableOpacity,
   Image, StyleSheet, Alert,
   LayoutChangeEvent,
-  Modal
+  Modal,
+  Platform
 } from 'react-native'
 import { router, useFocusEffect } from 'expo-router'
 import { signOut } from 'firebase/auth'
@@ -17,7 +18,9 @@ import CommonButton from '../../componets/CommonButton'
 import { type UserData } from '../../types/userData'
 import { BannerAd, TestIds } from 'react-native-google-mobile-ads'
 
-const adBannerUnitId = __DEV__ ? TestIds.BANNER : 'ca-app-pub-xxxxxxx/yyyyyyyy'
+const adBannerUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
+  ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
+  : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
 const handleLogoutPress = (): void => {
   // ログアウト処理

@@ -1,4 +1,4 @@
-import { View, StyleSheet, Alert, LayoutChangeEvent, ScrollView } from "react-native"
+import { View, StyleSheet, Alert, LayoutChangeEvent, ScrollView, Platform } from "react-native"
 import { router } from "expo-router"
 import { useState, useEffect, useRef } from "react"
 import {
@@ -16,8 +16,12 @@ import { type UserData } from "../../types/userData"
 import RewardModal from "../../componets/RewardModal"
 import { BannerAd, RewardedAd, RewardedAdEventType, TestIds } from "react-native-google-mobile-ads"
 
-const adUnitId = __DEV__ ? TestIds.REWARDED : 'ca-app-pub-xxxxxxx/yyyyyyyy'
-const adBannerUnitId = __DEV__ ? TestIds.BANNER : 'ca-app-pub-xxxxxxx/yyyyyyyy'
+const adUnitId = __DEV__ ? TestIds.REWARDED : Platform.OS === 'ios'
+  ? 'ca-app-pub-3277177834083128/9179035723' // iOSの実際の広告ユニットID
+  : 'ca-app-pub-3277177834083128/6552872384' // Androidの実際の広告ユニットID
+const adBannerUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
+  ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
+  : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
 const Reward = (): React.JSX.Element => {
   const [isAdLoaded, setIsAdLoaded] = useState(false)

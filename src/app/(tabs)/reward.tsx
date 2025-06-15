@@ -7,6 +7,7 @@ import {
   Timestamp
 } from "firebase/firestore"
 import * as Linking from "expo-linking"
+import { BannerAd, RewardedAd, RewardedAdEventType, TestIds } from "react-native-google-mobile-ads"
 
 import { db, auth } from "../../config"
 import Header from "../../componets/Header"
@@ -14,7 +15,6 @@ import RewardItem from "../../componets/RewardItem"
 import InviteItem from "../../componets/InviteItem"
 import { type UserData } from "../../types/userData"
 import RewardModal from "../../componets/RewardModal"
-import { BannerAd, RewardedAd, RewardedAdEventType, TestIds } from "react-native-google-mobile-ads"
 
 const adUnitId = __DEV__ ? TestIds.REWARDED : Platform.OS === 'ios'
   ? 'ca-app-pub-3277177834083128/9179035723' // iOSの実際の広告ユニットID

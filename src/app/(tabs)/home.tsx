@@ -201,7 +201,7 @@ const Home = (): React.JSX.Element => {
         rightText={`${userData.point.toLocaleString()} P`}
         isRightText
         isLeftText={false}
-        onPress={() => router.push('/(tabs)/exchange')}
+        onPress={() => router.push('/detail/pointHistory')}
       />
 
       <ImageBackground

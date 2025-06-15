@@ -189,7 +189,7 @@ const Reward = (): React.JSX.Element => {
         rightText={`${userData.point.toLocaleString()} P`}
         isRightText
         isLeftText={false}
-        onPress={() => router.push('/(tabs)/exchange')}
+        onPress={() => router.push('/detail/pointHistory')}
       />
       <ScrollView style={styles.scroll}>
         <View style={styles.listContainer}>

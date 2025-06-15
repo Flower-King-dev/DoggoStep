@@ -11,7 +11,7 @@ import { createUserWithEmailAndPassword } from 'firebase/auth'
 import {
   doc, setDoc, collection, query,
   where, getDocs, serverTimestamp,
-  getDoc,
+  getDoc, addDoc,
   Timestamp
 } from 'firebase/firestore'
 
@@ -59,7 +59,13 @@ const checkInvitedByExists = async (invitedBy: string): Promise<string | null> =
     // 1000ポイント付与
     const userId = snapshot.docs[0].id
     const ref = doc(db, 'users', userId)
+    const pointRef = collection(db, `users/${userId}/pointLog`)
     await setDoc(ref, { point: (snapshot.docs[0].data().point || 0) + inviteReward }, { merge: true })
+    await addDoc(pointRef, {
+      point: inviteReward,
+      createdAt: Timestamp.fromDate(new Date()),
+      desc: '招待コード入力によるポイント付与'
+    })
     return userId
   }
   return null
@@ -100,6 +106,7 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
     const userCredential = await createUserWithEmailAndPassword(auth, email, password)
     const userId = userCredential.user.uid
     const ref = doc(db, 'users', userId)
+    const pointRef = collection(db, `users/${userId}/pointLog`)
     const inviteCode = await generateUniqueInviteCode()
     const invitedReward = 1000
     if (invitedByUserId !== null) {
@@ -126,6 +133,11 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
         phoneNumber: '',
         address: '',
         postalCode: ''
+      })
+      await addDoc(pointRef, {
+        point: invitedReward,
+        createdAt: Timestamp.fromDate(new Date()),
+        desc: '招待コード入力によるポイント付与'
       })
     } else {
       await setDoc(ref, {

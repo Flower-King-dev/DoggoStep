@@ -101,7 +101,7 @@ const handleDeletePress = (userData: UserData): void => {
 
 const handleAdminPress = (): void => {
   // アドミン設定画面へ遷移
-  if (auth.currentUser?.uid === 'CmGkyfNN9CUFKNpZE2OSDMUmsCy2') {
+  if (auth.currentUser?.uid === 'l3Tu1pVVnwhFBIRoAHngmNUBZYz1') {
     router.replace('/admin/addRewardItem')
   } else {
     Alert.alert('アクセス拒否', 'この機能は管理者のみが利用できます。')
@@ -273,7 +273,7 @@ const Setting = (): React.JSX.Element => {
             onPress={() => handleDeletePress(userData)}
           />
           {
-            auth.currentUser?.uid === 'CmGkyfNN9CUFKNpZE2OSDMUmsCy2' ?
+            auth.currentUser?.uid === 'l3Tu1pVVnwhFBIRoAHngmNUBZYz1' ?
               <CommonButton
                 label='アドミン設定'
                 style={{
@@ -299,7 +299,7 @@ const Setting = (): React.JSX.Element => {
       </View>
 
       {
-        auth.currentUser?.uid === 'CmGkyfNN9CUFKNpZE2OSDMUmsCy2' ?
+        auth.currentUser?.uid === 'l3Tu1pVVnwhFBIRoAHngmNUBZYz1' ?
           <></>
         :
           <View style={styles.bottomBannerContainer} onLayout={onAdContainerLayout}>

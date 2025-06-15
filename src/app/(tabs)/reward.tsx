@@ -1,7 +1,11 @@
 import { View, StyleSheet, Alert, LayoutChangeEvent, ScrollView } from "react-native"
 import { router } from "expo-router"
 import { useState, useEffect, useRef } from "react"
-import { doc, onSnapshot, updateDoc, increment } from "firebase/firestore"
+import {
+  doc, onSnapshot, updateDoc,
+  increment, collection, addDoc,
+  Timestamp
+} from "firebase/firestore"
 import * as Linking from "expo-linking"
 
 import { db, auth } from "../../config"
@@ -67,8 +71,14 @@ const Reward = (): React.JSX.Element => {
     rewarded.addAdEventListener(RewardedAdEventType.EARNED_REWARD, () => {
       if (auth.currentUser) {
         const userRef = doc(db, "users", auth.currentUser.uid)
+        const pointRef = collection(db, `users/${auth.currentUser.uid}/pointLog`)
         updateDoc(userRef, {
           point: increment(30)
+        })
+        addDoc(pointRef, {
+          point: 30,
+          createdAt: Timestamp.fromDate(new Date()),
+          desc: '広告視聴報酬'
         })
         setPoint(30)
         setShowModal(true)
@@ -146,19 +156,26 @@ const Reward = (): React.JSX.Element => {
     }
   }
 
+  // SNSにシェアしたときの処理
   const handleSharePress = async (
     steps: number,
     setShowModal: (value: boolean) => void,
     setPoint: (value: number) => void
   ): Promise<void> => {
-    const tweetText = encodeURIComponent(`今日の DoggoStep 🐶🚶‍♂️${'\n'}一緒に歩いた歩数は…なんと ${steps}歩！！${'\n'}${'\n'}毎日の散歩でポイントもらえるアプリで記録中🎁${'\n'}▼アプリはこちら${'\n'}{app_link}${'\n'}${'\n'}#犬の散歩 #愛犬との暮らし #犬活 #歩数記録`)
+    const tweetText = encodeURIComponent(`今日の DoggoStep 🐶🚶‍♂️${'\n'}一緒に歩いた歩数は…なんと ${steps}歩！！${'\n'}${'\n'}毎日の散歩でポイントもらえるアプリで記録中🎁${'\n'}▼アプリはこちら${'\n'}{app_link}${'\n'}${'\n'}@DoggoStep${'\n'}${'\n'}#犬の散歩 #愛犬との暮らし #犬活 #歩数記録`)
     const tweetUrl = `https://twitter.com/intent/tweet?text=${tweetText}`
     await Linking.openURL(tweetUrl)
     if (auth.currentUser) {
       const userRef = doc(db, "users", auth.currentUser.uid)
+      const pointRef = collection(db, `users/${auth.currentUser.uid}/pointLog`)
       updateDoc(userRef, {
         point: increment(15),
         isStepShare: true
+      })
+      addDoc(pointRef, {
+        point: 15,
+        createdAt: Timestamp.fromDate(new Date()),
+        desc: 'SNSシェア報酬'
       })
     }
     setPoint(15)

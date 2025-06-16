@@ -187,14 +187,14 @@ const styles = StyleSheet.create({
     color: '#F48C66'
   },
   giftPictureBox: {
-    height: 200,
+    height: 300,
     marginBottom: 24,
     justifyContent: 'center',
     alignItems: 'center'
   },
   giftPicture: {
     width: '100%',
-    height: 200
+    height: 300
   },
   giftDescBox: {
     height: 176,

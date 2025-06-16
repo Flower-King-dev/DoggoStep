@@ -99,15 +99,6 @@ const handleDeletePress = (userData: UserData): void => {
   )
 }
 
-const handleAdminPress = (): void => {
-  // アドミン設定画面へ遷移
-  if (auth.currentUser?.uid === 'l3Tu1pVVnwhFBIRoAHngmNUBZYz1') {
-    router.replace('/admin/addRewardItem')
-  } else {
-    Alert.alert('アクセス拒否', 'この機能は管理者のみが利用できます。')
-  }
-}
-
 const Setting = (): React.JSX.Element => {
   const [showEmailModal, setShowEmailModal] = useState<boolean>(false)
   const [adSize, setAdSize] =
@@ -272,47 +263,19 @@ const Setting = (): React.JSX.Element => {
             textStyle={{ color: 'red' }}
             onPress={() => handleDeletePress(userData)}
           />
-          {
-            auth.currentUser?.uid === 'l3Tu1pVVnwhFBIRoAHngmNUBZYz1' ?
-              <CommonButton
-                label='アドミン設定'
-                style={{
-                  backgroundColor: '#fff',
-                  marginTop: 32,
-                  shadowColor: '#000',
-                  shadowOpacity: 0.25,
-                  shadowOffset: {
-                    width: 4,
-                    height: 4
-                  },
-                  shadowRadius: 8,
-                  elevation: 4
-                }}
-                textStyle={{ color: 'red' }}
-                onPress={handleAdminPress}
-              />
-            :
-            <></>
-          }
         </View>
 
       </View>
 
-      {
-        auth.currentUser?.uid === 'l3Tu1pVVnwhFBIRoAHngmNUBZYz1' ?
-          <></>
-        :
-          <View style={styles.bottomBannerContainer} onLayout={onAdContainerLayout}>
-            <BannerAd
-              unitId={adBannerUnitId}
-              size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
-              requestOptions={{
-              requestNonPersonalizedAdsOnly: true
-              }}
-            />
-          </View>
-      }
-
+      <View style={styles.bottomBannerContainer} onLayout={onAdContainerLayout}>
+        <BannerAd
+          unitId={adBannerUnitId}
+          size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
+          requestOptions={{
+          requestNonPersonalizedAdsOnly: true
+          }}
+        />
+      </View>
 
     </View>
   )

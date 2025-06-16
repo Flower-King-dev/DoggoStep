@@ -8,16 +8,24 @@
         "EXPO_PUBLIC_FB_STORAGE_BUCKET": "doggostep.firebasestorage.app",
         "EXPO_PUBLIC_FB_MESSAGING_SENDER_ID": "647167921031",
         "EXPO_PUBLIC_FB_APP_ID": "1:647167921031:web:c3aa5ef4773724feb3e122"
+      },
+      "cli": {
+        "appVersionSource": "local"
       }
     },
     "preview": {
+      "cli": {
+        "appVersionSource": "local"
+      },
       "extends": "production",
       "distribution": "internal",
       "ios": {
-        "simulator": true
+        "simulator": true,
+        "buildNumber": "auto"
       },
       "android": {
-        "buildType": "apk"
+        "buildType": "apk",
+        "buildNumber": "auto"
       }
     }
   }

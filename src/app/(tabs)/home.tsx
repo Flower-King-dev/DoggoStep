@@ -179,7 +179,7 @@ const Home = (): React.JSX.Element => {
         }
         await updateDoc(ref, {
           totalLoginCount: (userDataFromDb.totalLoginCount || 0) + 1,
-          lastLogin: new Date(),
+          lastLogin: Timestamp.fromDate(new Date()),
           stepCount: 0,
           calorieCount: 0,
           isStepShare: false,
@@ -235,7 +235,9 @@ const Home = (): React.JSX.Element => {
               {userData.breed.length < 5 ?
                 <Text style={styles.profileText}>{userData.breed}・{userData.sex}</Text>
                 :
-                <Text style={styles.profileText}>{userData.breed}{'\n'}{userData.sex}</Text>
+                <Text style={styles.profileText}>
+                  {`${userData.breed.slice(0, 8)}${userData.breed.length > 9 ? '...' : ''}\n${userData.sex}`}
+                </Text>
               }
             </View>
           </View>

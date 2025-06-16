@@ -32,7 +32,8 @@ const RewardItem = (props: Props): React.JSX.Element => {
 
 const styles = StyleSheet.create({
   rewardItem: {
-    padding: 24,
+    paddingVertical: 24,
+    paddingHorizontal: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -49,8 +50,8 @@ const styles = StyleSheet.create({
     lineHeight: 24
   },
   rewardItemButton: {
-    width: 72,
-    height: 32,
+    width: 104,
+    height: 56,
     borderColor: '#919191',
     borderWidth: 1,
     borderRadius: 28,
@@ -59,7 +60,7 @@ const styles = StyleSheet.create({
   },
   rewardItemButtonLabel: {
     fontSize: 16,
-    lineHeight: 24
+    textAlign: 'center'
   }
 })
 

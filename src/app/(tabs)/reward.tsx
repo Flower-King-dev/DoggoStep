@@ -1,4 +1,8 @@
-import { View, StyleSheet, Alert, LayoutChangeEvent, ScrollView, Platform } from "react-native"
+import {
+  View, StyleSheet, Alert,
+  LayoutChangeEvent, ScrollView,
+  Platform
+} from "react-native"
 import { router } from "expo-router"
 import { useState, useEffect, useRef } from "react"
 import {
@@ -200,7 +204,7 @@ const Reward = (): React.JSX.Element => {
           <RewardItem
             text={`累計ログイン日数 : ${userData.totalLoginCount}日目`}
             desc={`累計${userData.totalLoginCount}日ログイン中`}
-            buttonLabel={userData.isLoginBonus ? '取得済' : 'GET'}
+            buttonLabel={userData.isLoginBonus ? '取得済' : `広告を見て${'\n'}GET`}
             style={{ opacity: userData.isLoginBonus ? 0.5 : 1 }}
             onPress={handleLoginBonusPress}
             disabled={userData.isLoginBonus || !isAdLoaded}
@@ -208,7 +212,7 @@ const Reward = (): React.JSX.Element => {
           <RewardItem
             text='CM視聴'
             desc={`あと${userData.dailyCount}回`}
-            buttonLabel={userData.dailyCount === 0 ? '取得済' : 'GET'}
+            buttonLabel={userData.dailyCount === 0 ? '取得済' : `広告を見て${'\n'}GET`}
             style={{ opacity: userData.dailyCount === 0 ? 0.5 : 1 }}
             onPress={handleDailyRewardPress}
             disabled={userData.dailyCount === 0 || !isAdLoaded}
@@ -219,7 +223,7 @@ const Reward = (): React.JSX.Element => {
             buttonLabel={
           userData.dailyStepRewardDoneCount >= 40
             ? '取得済'
-            : 'GET'
+            : `広告を見て${'\n'}GET`
             }
             style={{
           opacity:
@@ -238,7 +242,7 @@ const Reward = (): React.JSX.Element => {
           <RewardItem
             text='今日の歩数をシェアする'
             desc='XでシェアするとポイントGET'
-            buttonLabel={userData.isStepShare ? '取得済' : 'GET'}
+            buttonLabel={userData.isStepShare ? '取得済' : `広告を見て${'\n'}GET`}
             style={{ opacity: userData.isStepShare ? 0.5 : 1 }}
             onPress={() => handleSharePress(userData.stepCount, setShowModal, setPoint)}
             disabled={userData.isStepShare}

@@ -14,39 +14,16 @@ import {
   getDoc, addDoc,
   Timestamp
 } from 'firebase/firestore'
+import { getFunctions, httpsCallable } from "firebase/functions"
+import { getApp } from "firebase/app"
 
 import { auth, db } from '../../config'
 import bgImage from '../../../assets/login-signup-bg.png'
 import logo from '../../../assets/logo.png'
 import CommonButton from '../../componets/CommonButton'
 
-const generateRandomCode = (length = 6): string => {
-  const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
-  let code = ''
-  for (let i = 0; i < length; i++) {
-    code += characters.charAt(Math.floor(Math.random() * characters.length))
-  }
-  return code
-}
-
-const generateUniqueInviteCode = async(): Promise<string> => {
-  let unique = false
-  let code = ''
-
-  while (!unique) {
-    code = generateRandomCode()
-
-    const usersRef = collection(db, 'users')
-    const q = query(usersRef, where('inviteCode', '==', code))
-    const existing = await getDocs(q)
-
-    if (existing.empty) {
-      unique = true
-    }
-  }
-
-  return code
-}
+const functions = getFunctions(getApp())
+const generateUniqueInviteCode = httpsCallable(functions, "generateUniqueInviteCode")
 
 const checkInvitedByExists = async (invitedBy: string): Promise<string | null> => {
   if (!invitedBy) return null
@@ -107,7 +84,8 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
     const userId = userCredential.user.uid
     const ref = doc(db, 'users', userId)
     const pointRef = collection(db, `users/${userId}/pointLog`)
-    const inviteCode = await generateUniqueInviteCode()
+    const result = await generateUniqueInviteCode()
+    const inviteCode = (result.data as { inviteCode: string }).inviteCode
     const invitedReward = 1000
     if (invitedByUserId !== null) {
       await setDoc(ref, {

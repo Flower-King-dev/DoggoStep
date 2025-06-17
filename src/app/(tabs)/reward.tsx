@@ -243,7 +243,7 @@ const Reward = (): React.JSX.Element => {
           <RewardItem
             text='今日の歩数をシェアする'
             desc='XでシェアするとポイントGET'
-            buttonLabel={userData.isStepShare ? '取得済' : `広告を見て${'\n'}GET`}
+            buttonLabel={userData.isStepShare ? '取得済' : `GET`}
             style={{ opacity: userData.isStepShare ? 0.5 : 1 }}
             onPress={() => handleSharePress(userData.stepCount, setShowModal, setPoint)}
             disabled={userData.isStepShare}

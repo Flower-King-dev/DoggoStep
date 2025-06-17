@@ -108,7 +108,8 @@ const styles = StyleSheet.create({
     flex: 1
   },
   itemContainer: {
-    paddingHorizontal: 32
+    paddingHorizontal: 32,
+    marginBottom: 60
   },
   bottomBannerContainer: {
     position: 'absolute',

@@ -6,7 +6,7 @@
 // import { getApp } from "firebase/app"
 
 // import { db, auth } from '../../config'
-// import bgImage from '../../../assets/name-register-bg.png'
+// import bgImage from '../../../assets/login-signup-bg.png'
 // import CommonButton from '../../componets/CommonButton'
 
 // const functions = getFunctions(getApp())
@@ -16,15 +16,15 @@
 // await generateUniqueInviteCode()
 // // const inviteCode = (result.data as { inviteCode: string }).inviteCode
 
-// const handlePress = (name: string): void => {
+// const handlePress = (invitedBy: string): void => {
 //   // 名前の登録
 //   if (auth.currentUser === null) { return}
 //   const ref = doc(db, 'users', auth.currentUser.uid)
 //   updateDoc(ref, {
-//     name
+//     invitedBy
 //   })
 //     .then(() => {
-//       router.push('/auth/sexRegister')
+//       router.push('/auth/nameRegister')
 //     })
 //     .catch((error) => {
 //       Alert.alert('エラー', '名前の登録に失敗しました。')
@@ -32,8 +32,12 @@
 //     })
 // }
 
+// const handleSkipPress = (): void => {
+//   router.replace('/auth/nameRegister')
+// }
+
 // const InvitedRegister = (): React.JSX.Element => {
-//   const [name, setName] = useState<string>('')
+//   const [invitedBy, setInvitedBy] = useState<string>('')
 //   return (
 //     <View style={styles.container}>
 //       <ImageBackground
@@ -42,19 +46,21 @@
 //         resizeMode="cover"
 //       >
 //         <View style={styles.mainContainer}>
-//           <Text style={styles.title}>ワンちゃんのお名前</Text>
+//           <Text style={styles.title}>招待コード</Text>
 //           <TextInput
-//             placeholder="お名前"
 //             style={styles.input}
+//             placeholder="招待コードがあれば入力してください"
 //             autoCapitalize="none"
-//             autoCorrect={false}
-//             textContentType='name'
-//             value={name}
-//             onChangeText={(text) => setName(text)}
+//             value={invitedBy}
+//             onChangeText={(text) => setInvitedBy(text)}
 //           />
 //           <CommonButton
 //             label="次へ"
-//             onPress={() => handlePress(name)}
+//             onPress={() => handlePress(invitedBy)}
+//           />
+//           <CommonButton
+//             label="スキップ"
+//             onPress={() => handleSkipPress()}
 //           />
 //         </View>
 

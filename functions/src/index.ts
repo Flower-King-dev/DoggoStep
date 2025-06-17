@@ -4,10 +4,7 @@ import fetch from "node-fetch"
 
 admin.initializeApp()
 
-export const helloWorld = functions.https.onRequest((request, response) => {
-  response.send("Hello from Firebase!")
-})
-
+// Slack通知のためのWebhook URL
 const SLACK_WEBHOOK_URL = "https://hooks.slack.com/services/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"
 
 export const notifySlackOnExchange = functions.https.onCall(async (data) => {
@@ -66,4 +63,37 @@ export const generateUniqueInviteCode = functions.https.onCall(async (request) =
   }
 
   return { inviteCode: code }
+})
+
+export const checkInvitedByExists = functions.https.onCall(async (data) => {
+  const { invitedBy } = data.data
+  if (!invitedBy) return { userId: null }
+  const usersRef = admin.firestore().collection("users")
+  const q = usersRef.where("inviteCode", "==", invitedBy)
+  const snapshot = await q.get()
+  const inviteReward = 1000
+
+  if (!snapshot.empty) {
+    // 1件だけのはず
+    const userDoc = snapshot.docs[0]
+    const userId = userDoc.id
+    const ref = usersRef.doc(userId)
+    const pointLogRef = ref.collection("pointLog")
+
+    // 現在のポイントを取得
+    const currentPoint = userDoc.data().point || 0
+
+    // ポイントを加算
+    await ref.set({ point: currentPoint + inviteReward }, { merge: true })
+
+    // ポイントログを追加
+    await pointLogRef.add({
+      point: inviteReward,
+      createdAt: admin.firestore.Timestamp.now(),
+      desc: "招待コード入力によるポイント付与"
+    })
+
+    return { userId }
+  }
+  return { userId: null }
 })

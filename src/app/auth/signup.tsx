@@ -9,9 +9,8 @@ import { Link, router } from 'expo-router'
 import { useState } from 'react'
 import { createUserWithEmailAndPassword } from 'firebase/auth'
 import {
-  doc, setDoc, collection, query,
-  where, getDocs, serverTimestamp,
-  getDoc, addDoc,
+  doc, setDoc, collection,
+  serverTimestamp, getDoc, addDoc,
   Timestamp
 } from 'firebase/firestore'
 import { getFunctions, httpsCallable } from "firebase/functions"
@@ -24,29 +23,7 @@ import CommonButton from '../../componets/CommonButton'
 
 const functions = getFunctions(getApp())
 const generateUniqueInviteCode = httpsCallable(functions, "generateUniqueInviteCode")
-
-const checkInvitedByExists = async (invitedBy: string): Promise<string | null> => {
-  if (!invitedBy) return null
-  const usersRef = collection(db, 'users')
-  const q = query(usersRef, where('inviteCode', '==', invitedBy))
-  const snapshot = await getDocs(q)
-  const inviteReward = 1000
-  if (!snapshot.empty) {
-    // 1件だけのはず
-    // 1000ポイント付与
-    const userId = snapshot.docs[0].id
-    const ref = doc(db, 'users', userId)
-    const pointRef = collection(db, `users/${userId}/pointLog`)
-    await setDoc(ref, { point: (snapshot.docs[0].data().point || 0) + inviteReward }, { merge: true })
-    await addDoc(pointRef, {
-      point: inviteReward,
-      createdAt: Timestamp.fromDate(new Date()),
-      desc: '招待コード入力によるポイント付与'
-    })
-    return userId
-  }
-  return null
-}
+const checkInvitedByExists = httpsCallable(functions, "checkInvitedByExists")
 
 // 削除済みアカウントの確認
 const checkDeletedAccount = async (email: string) => {
@@ -74,7 +51,8 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
     // 招待コードが入力されている場合は存在チェック
     let invitedByUserId: string | null = null
     if (invitedBy) {
-      invitedByUserId = await checkInvitedByExists(invitedBy)
+      const result = await checkInvitedByExists({ invitedBy })
+      invitedByUserId = (result.data as { userId: string | null }).userId
       if (!invitedByUserId) {
         Alert.alert('エラー', '招待コードが正しくありません。')
         return

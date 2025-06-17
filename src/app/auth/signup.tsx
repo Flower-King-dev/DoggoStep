@@ -40,7 +40,13 @@ const checkDeletedAccount = async (email: string) => {
   return true // 登録OK
 }
 
-const handlePress = async(email: string, password: string, invitedBy: string): Promise<void> => {
+const handlePress = async(
+  email: string,
+  password: string,
+  invitedBy: string,
+  setLoading: (loading: boolean) => void
+): Promise<void> => {
+  setLoading(true)
   // 会員登録
   const canSignup = await checkDeletedAccount(email)
   if (!canSignup) {
@@ -135,6 +141,8 @@ const handlePress = async(email: string, password: string, invitedBy: string): P
       Alert.alert('エラー', '会員登録に失敗しました。')
     }
     console.error(error)
+  } finally {
+    setLoading(false)
   }
 }
 
@@ -142,6 +150,7 @@ const Signup = (): React.JSX.Element => {
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
   const [invitedBy, setInvitedBy] = useState<string>('')
+  const [loading, setLoading] = useState<boolean>(false)
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
       <View style={styles.container}>
@@ -186,8 +195,9 @@ const Signup = (): React.JSX.Element => {
             <View style={styles.buttonContainer}>
               <CommonButton
                 label="登録"
-                style={{ marginBottom: 32 }}
-                onPress={() => handlePress(email, password, invitedBy)}
+                style={{ marginBottom: 32, opacity: loading ? 0.5 : 1 }}
+                onPress={() => handlePress(email, password, invitedBy, setLoading)}
+                disabled={loading}
               />
             </View>
             <View style={styles.bottomContainer}>

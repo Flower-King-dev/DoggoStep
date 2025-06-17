@@ -10,7 +10,7 @@ import { useState } from 'react'
 import { createUserWithEmailAndPassword } from 'firebase/auth'
 import {
   doc, setDoc, collection,
-  serverTimestamp, getDoc, addDoc,
+  getDoc, addDoc,
   Timestamp
 } from 'firebase/firestore'
 import { getFunctions, httpsCallable } from "firebase/functions"
@@ -88,7 +88,7 @@ const handlePress = async(
         dailyCount: 5,
         dailyStepRewardCount: 0,
         dailyStepRewardDoneCount: 0,
-        lastLogin: serverTimestamp(),
+        lastLogin: Timestamp.fromDate(new Date()),
         isStepShare: false,
         isLoginBonus: false,
         personName: '',

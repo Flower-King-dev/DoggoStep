@@ -7,9 +7,11 @@ import {
 } from 'react-native'
 import { router, useFocusEffect } from 'expo-router'
 import { signOut } from 'firebase/auth'
-import { doc, deleteDoc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
+import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { useCallback, useState } from 'react'
 import { Feather } from '@expo/vector-icons'
+import { getFunctions, httpsCallable } from "firebase/functions"
+import { getApp } from "firebase/app"
 
 import { auth, db } from '../../config'
 import Header from '../../componets/Header'
@@ -22,6 +24,9 @@ const adBannerUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
   ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
   : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
+const functions = getFunctions(getApp())
+const deleteUserWithSubcollections = httpsCallable(functions, "deleteUserWithSubcollections")
+
 const handleLogoutPress = (): void => {
   // ログアウト処理
   signOut(auth)
@@ -33,8 +38,63 @@ const handleLogoutPress = (): void => {
     })
 }
 
-const handleDeletePress = (userData: UserData): void => {
+const handleDeletePress = (userData: UserData, setDeleting: (value: boolean) => void): void => {
   // アカウント削除処理
+  const handleDeleteAsync = async () => {
+    setDeleting(true)
+    try {
+      if (auth.currentUser) {
+        const email = auth.currentUser.email
+        // const ref = doc(db, 'users', auth.currentUser.uid)
+        // await deleteDoc(ref)
+        await deleteUserWithSubcollections({ userId: auth.currentUser.uid })
+        // プロフィール画像が設定されていればStorageから削除
+        if (userData.profilePicture) {
+          try {
+            const { getStorage, ref: storageRef, deleteObject } = await import('firebase/storage')
+            const storage = getStorage()
+            const pictureRef = storageRef(storage, userData.profilePicture)
+            await deleteObject(pictureRef)
+          } catch (error) {
+            // 画像が存在しない等のエラーは無視
+            if ((error as { code?: string }).code !== 'storage/object-not-found') {
+              Alert.alert('エラー', 'プロフィール画像の削除に失敗しました。')
+            }
+          }
+        }
+        // 削除されたアカウントの情報をdeletedAccountsコレクションに保存
+        if (email) {
+          const deletedRef = doc(db, "deletedAccounts", email)
+          await setDoc(deletedRef, {
+            email,
+            deletedAt: serverTimestamp()
+          })
+        }
+        // Firebase Authenticationからアカウントを削除
+        await auth.currentUser.delete()
+          .catch(async (error) => {
+            // 再認証が必要な場合
+            if (error.code === 'auth/requires-recent-login') {
+              Alert.alert('エラー', '再ログイン後に再度お試しください。')
+              await signOut(auth)
+              // ログイン画面に遷移し、再ログイン後に再度アカウント削除を促す
+              router.replace({
+                pathname: '/auth/login',
+                params: { redirectToDelete: 'true' }
+              })
+              return
+            } else {
+              Alert.alert('エラー', 'アカウント削除に失敗しました。')
+            }
+          })
+      }
+      Alert.alert('アカウントが削除されました。')
+      router.replace('/auth/login')
+    } finally {
+      setDeleting(false)
+    }
+  }
+
   Alert.alert(
     'アカウント削除',
     '本当にアカウントを削除しますか？',
@@ -46,60 +106,14 @@ const handleDeletePress = (userData: UserData): void => {
       {
         text: '削除',
         style: 'destructive',
-        onPress: async () => {
-          if (auth.currentUser) {
-            const email = auth.currentUser.email
-            const ref = doc(db, 'users', auth.currentUser.uid)
-            await deleteDoc(ref)
-            // プロフィール画像が設定されていればStorageから削除
-            if (userData.profilePicture) {
-              try {
-                const { getStorage, ref: storageRef, deleteObject } = await import('firebase/storage')
-                const storage = getStorage()
-                const pictureRef = storageRef(storage, userData.profilePicture)
-                await deleteObject(pictureRef)
-              } catch (error) {
-                // 画像が存在しない等のエラーは無視
-                if ((error as { code?: string }).code !== 'storage/object-not-found') {
-                  Alert.alert('エラー', 'プロフィール画像の削除に失敗しました。')
-                }
-              }
-            }
-            // 削除されたアカウントの情報をdeletedAccountsコレクションに保存
-            if (email) {
-              const deletedRef = doc(db, "deletedAccounts", email)
-              await setDoc(deletedRef, {
-                email,
-                deletedAt: serverTimestamp()
-              })
-            }
-            // Firebase Authenticationからアカウントを削除
-            await auth.currentUser.delete()
-              .catch(async (error) => {
-                // 再認証が必要な場合
-                if (error.code === 'auth/requires-recent-login') {
-                  Alert.alert('エラー', '再ログイン後に再度お試しください。')
-                  await signOut(auth)
-                  // ログイン画面に遷移し、再ログイン後に再度アカウント削除を促す
-                  router.replace({
-                    pathname: '/auth/login',
-                    params: { redirectToDelete: 'true' }
-                  })
-                  return
-                } else {
-                  Alert.alert('エラー', 'アカウント削除に失敗しました。')
-                }
-              })
-          }
-          Alert.alert('アカウントが削除されました。')
-          router.replace('/auth/login')
-        }
+        onPress: handleDeleteAsync
       }
     ]
   )
 }
 
 const Setting = (): React.JSX.Element => {
+  const [deleting, setDeleting] = useState(false)
   const [showEmailModal, setShowEmailModal] = useState<boolean>(false)
   const [adSize, setAdSize] =
     useState<{width: number, height: number}>({width: 320, height: 100})
@@ -242,10 +256,12 @@ const Setting = (): React.JSX.Element => {
                 height: 4
               },
               shadowRadius: 8,
-              elevation: 4
+              elevation: 4,
+              opacity: deleting ? 0.5 : 1
             }}
             textStyle={{ color: 'red' }}
             onPress={handleLogoutPress}
+            disabled={deleting}
           />
           <CommonButton
             label='アカウント削除'
@@ -258,10 +274,12 @@ const Setting = (): React.JSX.Element => {
                 height: 4
               },
               shadowRadius: 8,
-              elevation: 4
+              elevation: 4,
+              opacity: deleting ? 0.5 : 1
             }}
             textStyle={{ color: 'red' }}
-            onPress={() => handleDeletePress(userData)}
+            onPress={() => handleDeletePress(userData, setDeleting)}
+            disabled={deleting}
           />
         </View>
 

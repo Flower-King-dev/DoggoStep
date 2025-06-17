@@ -97,3 +97,25 @@ export const checkInvitedByExists = functions.https.onCall(async (data) => {
   }
   return { userId: null }
 })
+
+// ユーザーとそのサブコレクションを削除する関数
+export const deleteUserWithSubcollections = functions.https.onCall(async (data) => {
+  const { userId } = data.data
+  const userRef = admin.firestore().collection("users").doc(userId)
+
+  // サブコレクション(pointLog)の全ドキュメントを取得
+  const pointLogSnap = await userRef.collection("pointLog").get()
+  const docs = pointLogSnap.docs
+
+  // 500件ずつバッチで削除
+  while (docs.length > 0) {
+    const batch = admin.firestore().batch()
+    docs.splice(0, 500).forEach(doc => batch.delete(doc.ref))
+    await batch.commit()
+  }
+
+  // ユーザードキュメント本体を削除
+  await userRef.delete()
+
+  return { result: "deleted" }
+})

@@ -50,6 +50,7 @@ const handlePress = async(
   // 会員登録
   const canSignup = await checkDeletedAccount(email)
   if (!canSignup) {
+    setLoading(false)
     Alert.alert('エラー', 'このメールアドレスはアカウント削除から7日間は再登録できません。')
     return
   }

@@ -1,9 +1,10 @@
-import { View, Text, Image, ImageBackground, StyleSheet, ScrollView } from 'react-native'
+import { View, Text, Image, ImageBackground, StyleSheet, ScrollView, Platform } from 'react-native'
 import { router } from 'expo-router'
 import { doc, onSnapshot, updateDoc, getDoc, increment, collection, addDoc, Timestamp } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 import { Pedometer } from 'expo-sensors'
 import * as TrackingTransparency from 'expo-tracking-transparency'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { db, auth } from '../../config'
 import bgImage from '../../../assets/home-bg.png'
@@ -65,6 +66,7 @@ const handleFinishPress = (): void => {
 }
 
 const Home = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const [rewardPreviousStepCountPoint, setRewardPreviousStepCountPoint] = useState(0)
   const [previousDate, setPreviousDate] = useState('')
   const [showModal, setShowModal] = useState(false)
@@ -205,7 +207,11 @@ const Home = (): React.JSX.Element => {
     updateFirestoreEmailIfNeeded()
   }, [])
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
 
       <Header
         title='DoggoStep'
@@ -229,13 +235,15 @@ const Home = (): React.JSX.Element => {
               />
             </View>
             <View style={styles.profileTextBox}>
-              <Text style={styles.profileText}>
+              <Text style={styles.profileText} allowFontScaling={false}>
                 {userData.name ? userData.name : '名前 : 未設定'}
               </Text>
               {userData.breed.length < 5 ?
-                <Text style={styles.profileText}>{userData.breed}・{userData.sex}</Text>
+                <Text style={styles.profileText} allowFontScaling={false}>
+                  {userData.breed}・{userData.sex}
+                </Text>
                 :
-                <Text style={styles.profileText}>
+                <Text style={styles.profileText} allowFontScaling={false}>
                   {`${userData.breed.slice(0, 8)}${userData.breed.length > 9 ? '...' : ''}\n${userData.sex}`}
                 </Text>
               }

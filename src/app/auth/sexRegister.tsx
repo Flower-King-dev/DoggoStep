@@ -1,8 +1,9 @@
-import { View, Text, ImageBackground, StyleSheet, Alert } from 'react-native'
+import { View, Text, ImageBackground, StyleSheet, Alert, Platform } from 'react-native'
 import { useState } from 'react'
 import DropDownPicker from 'react-native-dropdown-picker'
 import { router } from 'expo-router'
 import { doc, updateDoc } from 'firebase/firestore'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { db, auth } from '../../config'
 import bgImage from '../../../assets/sex-register-bg.png'
@@ -29,6 +30,7 @@ import CommonButton from '../../componets/CommonButton'
   }
 
 const SexRegister = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const [open, setOpen] = useState<boolean>(false)
   const [value, setValue] = useState<string | null>(null)
   const [items, setItems] = useState([
@@ -37,7 +39,11 @@ const SexRegister = (): React.JSX.Element => {
   ])
 
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <ImageBackground
         source={bgImage}
         style={styles.bg}

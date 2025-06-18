@@ -25,6 +25,7 @@ const ExchangeItem = (props: Props): React.JSX.Element => {
               style={styles.exchangeItemName}
               ellipsizeMode='tail'
               numberOfLines={1}
+              allowFontScaling={false}
             >
               {name}
             </Text>
@@ -32,13 +33,14 @@ const ExchangeItem = (props: Props): React.JSX.Element => {
               style={styles.exchangeItemDesc}
               ellipsizeMode='tail'
               numberOfLines={2}
+              allowFontScaling={false}
             >
               {description}
             </Text>
           </View>
         </View>
         <View style={styles.exchangeItemRequirePointBox}>
-          <Text style={styles.exchangeItemRequirePoint}>
+          <Text style={styles.exchangeItemRequirePoint} allowFontScaling={false}>
             {requirePoint.toLocaleString()} P
           </Text>
         </View>

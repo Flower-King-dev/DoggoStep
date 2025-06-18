@@ -1,10 +1,11 @@
-import { View, TextInput, Text, StyleSheet, Alert } from "react-native"
+import { View, TextInput, Text, StyleSheet, Alert, Platform } from "react-native"
 import { router } from "expo-router"
 import { useState, useEffect } from "react"
 import {
   EmailAuthProvider, reauthenticateWithCredential, verifyBeforeUpdateEmail,
   signOut
 } from "firebase/auth"
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { auth } from "../../config"
 import Header from "../../componets/Header"
@@ -15,6 +16,7 @@ const handleCancelPress = (): void => {
   router.back()
 }
 const ChangeEmail = () => {
+  const insets = useSafeAreaInsets()
   const [email, setEmail] = useState<string>("")
   const [password, setPassword] = useState<string>("")
   const [loading, setLoading] = useState<boolean>(false)
@@ -71,7 +73,11 @@ const ChangeEmail = () => {
   }
 
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <Header
         title='Email設定'
         leftText='キャンセル'

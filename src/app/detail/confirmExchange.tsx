@@ -1,8 +1,9 @@
-import { View, Text, StyleSheet, TextInput, Alert, ScrollView } from "react-native"
+import { View, Text, StyleSheet, TextInput, Alert, ScrollView, Platform } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import { router, useLocalSearchParams } from "expo-router"
 import { useEffect, useState } from "react"
 import { doc, getDoc, updateDoc } from "firebase/firestore"
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { db, auth } from "../../config"
 import Header from "../../componets/Header"
@@ -82,6 +83,7 @@ const handleSubmitPress = async(
 }
 
 const ConfirmExchange = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const { id } = useLocalSearchParams()
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
   const [rewardItem, setRewardItem] = useState<RewardItem>({
@@ -149,7 +151,11 @@ const ConfirmExchange = (): React.JSX.Element => {
       })
   }, [])
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <Header
         title='DoggoStep'
         leftText={backIcon()}

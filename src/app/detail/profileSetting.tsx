@@ -11,6 +11,7 @@ import { Feather } from '@expo/vector-icons'
 import { router } from 'expo-router'
 import { doc, getDoc, updateDoc } from 'firebase/firestore'
 import { ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { db, auth, storage } from "../../config"
 import Header from '../../componets/Header'
@@ -104,6 +105,7 @@ const handleCancelPress = (): void => {
 }
 
 const ProfileSetting = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const [name, setName] = useState<string>('')
   const [breed, setBreed] = useState<string>('')
   // 画像選択関連
@@ -174,7 +176,11 @@ const ProfileSetting = (): React.JSX.Element => {
   }, [])
 
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <Header
         title='プロフィール設定'
         leftText='キャンセル'

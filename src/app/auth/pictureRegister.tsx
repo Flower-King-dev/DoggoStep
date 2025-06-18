@@ -8,6 +8,7 @@ import { Feather } from '@expo/vector-icons'
 import { router } from 'expo-router'
 import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage'
 import { doc, updateDoc } from 'firebase/firestore'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { db, auth, storage } from '../../config'
 import bgImage from '../../../assets/picture-register-bg.png'
@@ -46,6 +47,7 @@ const handleBackPress = (): void => {
 }
 
 const PictureRegister = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const [image, setImage] = useState<string | null>(null)
 
   // 画像選択
@@ -77,7 +79,11 @@ const PictureRegister = (): React.JSX.Element => {
   }
 
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <ImageBackground
         source={bgImage}
         style={styles.bg}

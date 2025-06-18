@@ -12,6 +12,7 @@ import { useCallback, useState } from 'react'
 import { Feather } from '@expo/vector-icons'
 import { getFunctions, httpsCallable } from "firebase/functions"
 import { getApp } from "firebase/app"
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { auth, db } from '../../config'
 import Header from '../../componets/Header'
@@ -113,6 +114,7 @@ const handleDeletePress = (userData: UserData, setDeleting: (value: boolean) => 
 }
 
 const Setting = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const [deleting, setDeleting] = useState(false)
   const [showEmailModal, setShowEmailModal] = useState<boolean>(false)
   const [adSize, setAdSize] =
@@ -164,7 +166,11 @@ const Setting = (): React.JSX.Element => {
     }, [])
   )
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+        Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <Header
         title='設定'
         rightText={<Feather name='settings' size={24} color='#fff' />}

@@ -33,7 +33,7 @@
       </dict>
     </array>
     <key>CFBundleVersion</key>
-    <string>1.0.3</string>
+    <string>1.0.4</string>
     <key>GADApplicationIdentifier</key>
     <string>ca-app-pub-3277177834083128~7533867861</string>
     <key>GADDelayAppMeasurementInit</key>
@@ -58,13 +58,13 @@
     <key>NSMotionUsageDescription</key>
     <string>Allow $(PRODUCT_NAME) to access your device motion</string>
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>このアプリでは写真ライブラリへのアクセスが必要です。</string>
+    <string>このアプリでは、ワンちゃんのプロフィール画像のアップロードのために写真ライブラリへのアクセスが必要です。</string>
     <key>NSUserActivityTypes</key>
     <array>
       <string>$(PRODUCT_BUNDLE_IDENTIFIER).expo.index_route</string>
     </array>
     <key>NSUserTrackingUsageDescription</key>
-    <string>このアプリでは広告表示のためにトラッキングを利用します。</string>
+    <string>このアプリでは、広告のパーソナライズのためにトラッキングの許可を求めます。</string>
     <key>UILaunchStoryboardName</key>
     <string>SplashScreen</string>
     <key>UIRequiredDeviceCapabilities</key>

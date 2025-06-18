@@ -1,7 +1,8 @@
-import { View, Text, TextInput, ImageBackground, StyleSheet, Alert } from 'react-native'
+import { View, Text, TextInput, ImageBackground, StyleSheet, Alert, Platform } from 'react-native'
 import { router } from 'expo-router'
 import { useState } from 'react'
 import { doc, updateDoc } from 'firebase/firestore'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { db, auth } from '../../config'
 import bgImage from '../../../assets/breed-register-bg.png'
@@ -28,9 +29,14 @@ const handleBackPress = (): void => {
 }
 
 const BreedRegister = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const [breed, setBreed] = useState<string>('')
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <ImageBackground
         source={bgImage}
         style={styles.bg}

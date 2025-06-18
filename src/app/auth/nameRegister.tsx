@@ -1,7 +1,8 @@
-import { View, Text, TextInput, ImageBackground, StyleSheet, Alert } from 'react-native'
+import { View, Text, TextInput, ImageBackground, StyleSheet, Alert, Platform } from 'react-native'
 import { router } from 'expo-router'
 import { doc, updateDoc } from 'firebase/firestore'
 import { useState } from 'react'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { db, auth } from '../../config'
 import bgImage from '../../../assets/name-register-bg.png'
@@ -24,9 +25,14 @@ const handlePress = (name: string): void => {
 }
 
 const NameRegister = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const [name, setName] = useState<string>('')
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <ImageBackground
         source={bgImage}
         style={styles.bg}

@@ -2,6 +2,7 @@ import { View, StyleSheet, FlatList, LayoutChangeEvent, Platform } from 'react-n
 import { collection, doc, getDoc, getDocs } from 'firebase/firestore'
 import { useState, useEffect, useCallback } from 'react'
 import { BannerAd, TestIds } from 'react-native-google-mobile-ads'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { db, auth } from '../../config'
 import ExchangeItem from '../../componets/ExchangeItem'
@@ -15,6 +16,7 @@ const adBannerUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
   : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
 const Exchange = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const [adSize, setAdSize] =
     useState<{width: number, height: number}>({width: 320, height: 100})
   const [rewardItems, setRewardItems] = useState<RewardItem[]>([])
@@ -84,7 +86,11 @@ const Exchange = (): React.JSX.Element => {
     fetchRewardItems()
   }, [])
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <PointBox point={userData.point} />
       <FlatList
         data={rewardItems}

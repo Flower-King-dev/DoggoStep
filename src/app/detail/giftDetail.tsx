@@ -1,8 +1,9 @@
-import { View, ScrollView, Text, StyleSheet, Image, TouchableOpacity } from "react-native"
+import { View, ScrollView, Text, StyleSheet, Image, TouchableOpacity, Platform } from "react-native"
 import { Link, router, useFocusEffect, useLocalSearchParams } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
 import { doc, getDoc } from "firebase/firestore"
 import { useCallback, useEffect, useState } from "react"
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { auth, db } from "../../config"
 import Header from "../../componets/Header"
@@ -30,6 +31,7 @@ const handleBackPress = (): void => {
 }
 
 const GiftDetail = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const { id } = useLocalSearchParams()
   const [rewardItem, setRewardItem] = useState<RewardItem | null>(null)
   const [userData, setUserData] = useState<UserData>({
@@ -93,7 +95,11 @@ const GiftDetail = (): React.JSX.Element => {
   fetchRewardItem()
 }, [id])
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <Header
         title='DoggoStep'
         leftText={backIcon()}

@@ -1,6 +1,7 @@
-import { View, Text, StyleSheet, ScrollView } from "react-native"
+import { View, Text, StyleSheet, ScrollView, Platform } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import { router } from "expo-router"
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import Header from "../../componets/Header"
 
@@ -19,8 +20,13 @@ const handleBackPress = (): void => {
 }
 
 const PrivacyPolicy = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <Header
         title='DoggoStep'
         leftText={backIcon()}

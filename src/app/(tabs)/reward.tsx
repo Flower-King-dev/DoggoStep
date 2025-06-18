@@ -1,16 +1,13 @@
-import {
-  View, StyleSheet, Alert,
-  LayoutChangeEvent, ScrollView
-} from "react-native"
+import { View, StyleSheet, ScrollView, Platform } from "react-native"
 import { router } from "expo-router"
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect } from "react"
 import {
   doc, onSnapshot, updateDoc,
   increment, collection, addDoc,
   Timestamp
 } from "firebase/firestore"
 import * as Linking from "expo-linking"
-import { BannerAd, RewardedAd, RewardedAdEventType, TestIds } from "react-native-google-mobile-ads"
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { db, auth } from "../../config"
 import Header from "../../componets/Header"
@@ -19,19 +16,8 @@ import InviteItem from "../../componets/InviteItem"
 import { type UserData } from "../../types/userData"
 import RewardModal from "../../componets/RewardModal"
 
-  const adRewardedUnitId = TestIds.REWARDED
-  // : Platform.OS === 'ios'
-  // ? 'ca-app-pub-3277177834083128/9179035723' // iOSの実際の広告ユニットID
-  // : 'ca-app-pub-3277177834083128/6552872384' // Androidの実際の広告ユニットID
-const adBannerUnitId = TestIds.BANNER
-  // : Platform.OS === 'ios'
-  // ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
-  // : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
-
 const Reward = (): React.JSX.Element => {
-  const [isAdLoaded, setIsAdLoaded] = useState(false)
-  const [adSize, setAdSize] =
-    useState<{width: number, height: number}>({width: 320, height: 100})
+  const insets = useSafeAreaInsets()
   const [showModal, setShowModal] = useState(false)
   const [point, setPoint] = useState(0)
   const [userData, setUserData] = useState<UserData>({
@@ -59,44 +45,6 @@ const Reward = (): React.JSX.Element => {
     postalCode: ''
   })
 
-  const onAdContainerLayout = (e: LayoutChangeEvent) => {
-    const { width, height } = e.nativeEvent.layout
-    setAdSize({ width, height })
-  }
-
-  // RewardedAdインスタンスをuseRefで管理
-  const rewardedRef = useRef<RewardedAd | null>(null)
-
-  // RewardedAdの生成とロード
-  const createAndLoadAd = () => {
-    // 既存のイベントリスナーは自動でクリーンアップされる
-    const rewarded = RewardedAd.createForAdRequest(adRewardedUnitId, {
-      requestNonPersonalizedAdsOnly: true,
-      keywords: ['dog', 'walking', 'health']
-    })
-    rewarded.addAdEventListener(RewardedAdEventType.LOADED, () => {
-      setIsAdLoaded(true)
-    })
-    rewarded.addAdEventListener(RewardedAdEventType.EARNED_REWARD, () => {
-      if (auth.currentUser) {
-        const userRef = doc(db, "users", auth.currentUser.uid)
-        const pointRef = collection(db, `users/${auth.currentUser.uid}/pointLog`)
-        updateDoc(userRef, {
-          point: increment(30)
-        })
-        addDoc(pointRef, {
-          point: 30,
-          createdAt: Timestamp.fromDate(new Date()),
-          desc: '広告視聴報酬'
-        })
-        setPoint(30)
-        setShowModal(true)
-      }
-    })
-    rewarded.load()
-    rewardedRef.current = rewarded
-  }
-
   useEffect(() => {
     if (auth.currentUser === null) return
     const ref = doc(db, 'users', auth.currentUser.uid)
@@ -109,60 +57,42 @@ const Reward = (): React.JSX.Element => {
     return unsubscribe
   }, [])
 
-  useEffect(() => {
-    createAndLoadAd()
-    return () => {
-      rewardedRef.current = null
-    }
-  }, [])
 
   // 各ボタンのハンドラ
   const handleLoginBonusPress = async () => {
-    if (isAdLoaded && rewardedRef.current) {
-      setIsAdLoaded(false)
-      await rewardedRef.current.show()
-      createAndLoadAd() // 新しいインスタンスで再ロード
       if (auth.currentUser) {
         const userRef = doc(db, "users", auth.currentUser.uid)
+        const pointRef = collection(db, `users/${auth.currentUser.uid}/pointLog`)
         await updateDoc(userRef, {
-          isLoginBonus: true
+          isLoginBonus: true,
+          point: increment(10)
         })
-      }
-    } else {
-      Alert.alert('広告の読込中です。')
-    }
-  }
-
-  const handleDailyRewardPress = async () => {
-    if (isAdLoaded && rewardedRef.current) {
-      setIsAdLoaded(false)
-      await rewardedRef.current.show()
-      createAndLoadAd()
-      if (auth.currentUser) {
-        const userRef = doc(db, "users", auth.currentUser.uid)
-        await updateDoc(userRef, {
-          dailyCount: increment(-1)
+        await addDoc(pointRef, {
+          point: 10,
+          createdAt: Timestamp.fromDate(new Date()),
+          desc: 'ログインボーナス'
         })
+        setPoint(10)
+        setShowModal(true)
       }
-    } else {
-      Alert.alert('広告の読込中です。')
-    }
   }
 
   const handleStepRewardPress = async () => {
-    if (isAdLoaded && rewardedRef.current) {
-      setIsAdLoaded(false)
-      await rewardedRef.current.show()
-      createAndLoadAd()
       if (auth.currentUser) {
         const userRef = doc(db, "users", auth.currentUser.uid)
+        const pointRef = collection(db, `users/${auth.currentUser.uid}/pointLog`)
         await updateDoc(userRef, {
-          dailyStepRewardDoneCount: increment(1)
+          dailyStepRewardDoneCount: increment(1),
+          point: increment(5)
         })
+        await addDoc(pointRef, {
+          point: 5,
+          createdAt: Timestamp.fromDate(new Date()),
+          desc: '歩数報酬'
+        })
+        setPoint(5)
+        setShowModal(true)
       }
-    } else {
-      Alert.alert('広告の読込中です。')
-    }
   }
 
   // SNSにシェアしたときの処理
@@ -192,7 +122,11 @@ const Reward = (): React.JSX.Element => {
   }
 
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <Header
         title='DoggoStep'
         rightText={`${userData.point.toLocaleString()} P`}
@@ -205,26 +139,17 @@ const Reward = (): React.JSX.Element => {
           <RewardItem
             text={`累計ログイン日数 : ${userData.totalLoginCount}日目`}
             desc={`累計${userData.totalLoginCount}日ログイン中`}
-            buttonLabel={userData.isLoginBonus ? '取得済' : `広告を見て${'\n'}GET`}
+            buttonLabel={userData.isLoginBonus ? '取得済' : 'GET'}
             style={{ opacity: userData.isLoginBonus ? 0.5 : 1 }}
             onPress={handleLoginBonusPress}
-            disabled={userData.isLoginBonus || !isAdLoaded}
-          />
-          <RewardItem
-            text='CM視聴'
-            desc={`あと${userData.dailyCount}回`}
-            buttonLabel={userData.dailyCount === 0 ? '取得済' : `広告を見て${'\n'}GET`}
-            style={{ opacity: userData.dailyCount === 0 ? 0.5 : 1 }}
-            onPress={handleDailyRewardPress}
-            disabled={userData.dailyCount === 0 || !isAdLoaded}
           />
           <RewardItem
             text={`今日の歩数 : ${userData.stepCount.toLocaleString()}歩`}
             desc={`あと${Math.max(0, Math.min(userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount, 40 - userData.dailyStepRewardDoneCount))}回 (最大40回/日)`}
             buttonLabel={
-          userData.dailyStepRewardDoneCount >= 40
-            ? '取得済'
-            : `広告を見て${'\n'}GET`
+              userData.dailyStepRewardDoneCount >= 40
+                ? '取得済'
+                : 'GET'
             }
             style={{
           opacity:
@@ -236,8 +161,7 @@ const Reward = (): React.JSX.Element => {
             onPress={handleStepRewardPress}
             disabled={
           userData.dailyStepRewardDoneCount >= 40 ||
-          userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount <= 0 ||
-          !isAdLoaded
+          userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount <= 0
             }
           />
           <RewardItem
@@ -251,15 +175,6 @@ const Reward = (): React.JSX.Element => {
           <InviteItem inviteCode={userData.inviteCode} />
         </View>
       </ScrollView>
-      <View style={styles.bottomBannerContainer} onLayout={onAdContainerLayout}>
-        <BannerAd
-          unitId={adBannerUnitId}
-          size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
-          requestOptions={{
-          requestNonPersonalizedAdsOnly: true
-          }}
-        />
-      </View>
       <RewardModal
         showModal={showModal}
         setShowModal={setShowModal}

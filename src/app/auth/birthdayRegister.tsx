@@ -1,8 +1,9 @@
-import { View, Text, TouchableOpacity, ImageBackground, StyleSheet, Alert } from 'react-native'
+import { View, Text, TouchableOpacity, ImageBackground, StyleSheet, Alert, Platform } from 'react-native'
 import { useState } from 'react'
 import DateTimePickerModal from 'react-native-modal-datetime-picker'
 import { router } from 'expo-router'
 import { doc, updateDoc } from 'firebase/firestore'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { db, auth } from '../../config'
 import bgImage from '../../../assets/birthday-register-bg.png'
@@ -29,6 +30,7 @@ const handleBackPress = (): void => {
 }
 
 const BirthdayRegister = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const [isDatePickerVisible, setDatePickerVisible] = useState<boolean>(false)
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
 
@@ -37,7 +39,11 @@ const BirthdayRegister = (): React.JSX.Element => {
     setDatePickerVisible(false)
   }
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <ImageBackground
         source={bgImage}
         style={styles.bg}

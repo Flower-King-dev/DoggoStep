@@ -3,11 +3,13 @@ import {
   ImageBackground, Image,
   StyleSheet, Alert,
   TouchableWithoutFeedback,
-  Keyboard
+  Keyboard,
+  Platform
 } from 'react-native'
 import { Link, router } from 'expo-router'
 import { useState } from 'react'
 import { sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { auth } from '../../config'
 import bgImage from '../../../assets/login-signup-bg.png'
@@ -51,11 +53,16 @@ const handlePress = (email: string, password: string): void => {
   }
 
 const Login = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-      <View style={styles.container}>
+      <View style={[
+        styles.container,
+        // Androidのみ下部に安全マージンを追加
+        Platform.OS === 'android' && { marginBottom: insets.bottom }
+      ]}>
         <ImageBackground
           source={bgImage}
           style={styles.bg}

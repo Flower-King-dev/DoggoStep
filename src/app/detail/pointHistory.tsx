@@ -1,8 +1,9 @@
-import { View, Text, FlatList, StyleSheet } from "react-native"
+import { View, Text, FlatList, StyleSheet, Platform } from "react-native"
 import { router } from "expo-router"
 import { useEffect, useState } from "react"
 import { collection, getDocs, orderBy, query } from "firebase/firestore"
 import { Ionicons } from "@expo/vector-icons"
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { db, auth } from "../../config"
 import Header from "../../componets/Header"
@@ -23,6 +24,7 @@ const handleBackPress = (): void => {
 }
 
 const PointHistory = (): React.JSX.Element => {
+  const insets = useSafeAreaInsets()
   const [pointLogs, setPointLogs] = useState<PointLog[]>([])
   useEffect(() => {
     if (auth.currentUser === null) return
@@ -47,7 +49,11 @@ const PointHistory = (): React.JSX.Element => {
   }, [])
 
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      // Androidのみ下部に安全マージンを追加
+      Platform.OS === 'android' && { marginBottom: insets.bottom }
+    ]}>
       <Header
         title='ポイントログ'
         leftText={backIcon()}

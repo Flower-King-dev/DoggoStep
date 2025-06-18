@@ -15,8 +15,12 @@ const PointBox = (props: Props): React.JSX.Element => {
         <View style={[styles.circle, styles.bottomLeft]} />
         <View style={[styles.circle, styles.bottomRight]} />
         <View style={styles.pointBoxTextArea}>
-          <Text style={styles.pointBoxText}>現在のポイント数</Text>
-          <Text style={styles.pointBoxText}>{`${point.toLocaleString()} P`}</Text>
+          <Text style={styles.pointBoxText} allowFontScaling={false}>
+            現在のポイント数
+          </Text>
+          <Text style={styles.pointBoxText}>
+            {`${point.toLocaleString()} P`}
+          </Text>
         </View>
       </View>
     </View>

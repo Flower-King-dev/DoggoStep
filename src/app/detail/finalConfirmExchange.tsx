@@ -160,31 +160,43 @@ const FinalConfirmExchange = (): React.JSX.Element => {
       />
       <ScrollView style={styles.scroll}>
         <View style={styles.mainContainer}>
-          <Text style={styles.rewardName}>{rewardItem?.name}</Text>
+          <Text style={styles.rewardName} allowFontScaling={false}>
+            {rewardItem?.name}
+          </Text>
           <View style={styles.infoContainer}>
-            <Text style={styles.infoText}>お名前</Text>
-            <Text style={styles.infoText}>{userData.personName}</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>お名前</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>
+              {userData.personName}
+            </Text>
           </View>
           <View style={styles.infoContainer}>
-            <Text style={styles.infoText}>メールアドレス</Text>
-            <Text style={styles.infoText}>{userData.email}</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>メールアドレス</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>
+              {userData.email}
+            </Text>
           </View>
           <View style={styles.infoContainer}>
-            <Text style={styles.infoText}>電話番号</Text>
-            <Text style={styles.infoText}>{userData.phoneNumber}</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>電話番号</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>
+              {userData.phoneNumber}
+            </Text>
           </View>
           <View style={styles.infoContainer}>
-            <Text style={styles.infoText}>郵便番号</Text>
-            <Text style={styles.infoText}>{userData.postalCode}</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>郵便番号</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>
+              {userData.postalCode}
+            </Text>
           </View>
           <View style={styles.infoContainer}>
-            <Text style={styles.infoText}>お届け先</Text>
-            <Text style={styles.infoText}>{userData.address}</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>お届け先</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>{userData.address}</Text>
           </View>
         </View>
 
         <View style={styles.bottomContainer}>
-          <Text style={styles.subText}>上記の内容でお間違いないですか？</Text>
+          <Text style={styles.subText} allowFontScaling={false}>
+            上記の内容でお間違いないですか？
+          </Text>
           <CommonButton
             label='確定'
             style={{ marginBottom: 24, opacity: isSubmitting ? 0.5 : 1 }}

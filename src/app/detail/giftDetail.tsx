@@ -115,7 +115,9 @@ const GiftDetail = (): React.JSX.Element => {
 
         <View style={styles.giftContainer}>
           <View style={styles.giftNameBox}>
-            <Text style={styles.giftName}>{`●${rewardItem?.name}`}</Text>
+            <Text style={styles.giftName} allowFontScaling={false}>
+              {`●${rewardItem?.name}`}
+            </Text>
           </View>
           <View style={styles.giftPictureBox}>
             <Image
@@ -128,16 +130,18 @@ const GiftDetail = (): React.JSX.Element => {
             style={styles.giftDescBox}
             contentContainerStyle={{ paddingBottom: 16 }}
           >
-            <Text style={styles.giftDesc}>
+            <Text style={styles.giftDesc} allowFontScaling={false}>
               {rewardItem?.description || 'このギフトの説明はありません。'}
             </Text>
           </ScrollView>
           <View style={styles.giftRequirePointBox}>
-            <Text style={styles.giftRequirePoint}>
+            <Text style={styles.giftRequirePoint} allowFontScaling={false}>
               {`必要ポイント : ${rewardItem?.requirePoint}`}
             </Text>
             {userData.point < (rewardItem?.requirePoint ?? 0) && (
-              <Text style={styles.giftRequirePointSub}>ポイントが足りません</Text>
+              <Text style={styles.giftRequirePointSub} allowFontScaling={false}>
+                ポイントが足りません
+              </Text>
             )}
           </View>
             <View style={styles.bottomContainer}>
@@ -159,12 +163,14 @@ const GiftDetail = (): React.JSX.Element => {
               />
             </View>
             <View style={styles.policyContainer}>
-              <Text style={styles.policyText}>
+              <Text style={styles.policyText} allowFontScaling={false}>
                 ※交換を取り消すことはできません。
               </Text>
               <Link href='/detail/exchangePolicy' asChild>
                 <TouchableOpacity>
-                  <Text style={styles.policyLink}>ポイント交換に関するポリシー</Text>
+                  <Text style={styles.policyLink} allowFontScaling={false}>
+                    ポイント交換に関するポリシー
+                  </Text>
                 </TouchableOpacity>
               </Link>
             </View>

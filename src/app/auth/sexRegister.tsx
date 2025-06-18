@@ -50,7 +50,7 @@ const SexRegister = (): React.JSX.Element => {
         resizeMode="cover"
       >
         <View style={styles.mainContainer}>
-          <Text style={styles.title}>ワンちゃんの性別</Text>
+          <Text style={styles.title} allowFontScaling={false}>ワンちゃんの性別</Text>
           <DropDownPicker
               open={open}
               value={value}

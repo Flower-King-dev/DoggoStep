@@ -17,14 +17,18 @@ const RecordItem = (props: Props): React.JSX.Element => {
     <View style={styles.recordItem}>
       <View style={styles.recordItemInner}>
         <View>
-          <Text style={styles.recordItemText}>{text}</Text>
+          <Text style={styles.recordItemText} allowFontScaling={false}>
+            {text}
+          </Text>
         </View>
         {isButton ?
           <TouchableOpacity
             onPress={onPress}
             style={[styles.recordItemButton, style]}
           >
-            <Text style={styles.recordItemButtonLabel}>{buttonLabel}</Text>
+            <Text style={styles.recordItemButtonLabel} allowFontScaling={false}>
+              {buttonLabel}
+            </Text>
           </TouchableOpacity>
           :
           <></>

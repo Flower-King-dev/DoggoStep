@@ -142,6 +142,7 @@ const Reward = (): React.JSX.Element => {
             buttonLabel={userData.isLoginBonus ? '取得済' : 'GET'}
             style={{ opacity: userData.isLoginBonus ? 0.5 : 1 }}
             onPress={handleLoginBonusPress}
+            disabled={userData.isLoginBonus}
           />
           <RewardItem
             text={`今日の歩数 : ${userData.stepCount.toLocaleString()}歩`}

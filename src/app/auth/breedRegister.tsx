@@ -43,7 +43,7 @@ const BreedRegister = (): React.JSX.Element => {
         resizeMode="cover"
       >
         <View style={styles.mainContainer}>
-          <Text style={styles.title}>ワンちゃんの犬種</Text>
+          <Text style={styles.title} allowFontScaling={false}>ワンちゃんの犬種</Text>
           <TextInput
             placeholder="犬種"
             style={styles.input}
@@ -52,6 +52,7 @@ const BreedRegister = (): React.JSX.Element => {
             textContentType='name'
             value={breed}
             onChangeText={(text) => setBreed(text)}
+            allowFontScaling={false}
           />
           <CommonButton
             label="次へ"

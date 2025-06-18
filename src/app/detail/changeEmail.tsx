@@ -86,21 +86,23 @@ const ChangeEmail = () => {
         onPress={handleCancelPress}
       />
       <View style={styles.mainContainer}>
-        <Text style={styles.label}>メールアドレス</Text>
+        <Text style={styles.label} allowFontScaling={false}>メールアドレス</Text>
         <TextInput
           style={styles.input}
           keyboardType="email-address"
           autoCapitalize="none"
           value={email}
           onChangeText={setEmail}
+          allowFontScaling={false}
         />
-        <Text style={styles.label}>パスワード</Text>
+        <Text style={styles.label} allowFontScaling={false}>パスワード</Text>
         <TextInput
           style={styles.input}
           placeholder="パスワードを入力"
           secureTextEntry
           value={password}
           onChangeText={setPassword}
+          allowFontScaling={false}
         />
         <View style={styles.bottomContainer}>
           <CommonButton

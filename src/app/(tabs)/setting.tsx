@@ -192,7 +192,9 @@ const Setting = (): React.JSX.Element => {
             style={styles.emailModalInner}
             onStartShouldSetResponder={() => true}
           >
-            <Text style={styles.emailModalValue}>Email : {auth.currentUser?.email || "未設定"}</Text>
+            <Text style={styles.emailModalValue} allowFontScaling={false}>
+              Email : {auth.currentUser?.email || "未設定"}
+            </Text>
             <TouchableOpacity
               style={styles.emailChangeButton}
               onPress={() => {
@@ -200,7 +202,9 @@ const Setting = (): React.JSX.Element => {
                 router.push('/detail/changeEmail')
               }}
             >
-              <Text style={styles.emailChangeButtonLabel}>メールアドレス変更</Text>
+              <Text style={styles.emailChangeButtonLabel} allowFontScaling={false}>
+                メールアドレス変更
+              </Text>
             </TouchableOpacity>
           </View>
         </TouchableOpacity>
@@ -220,18 +224,18 @@ const Setting = (): React.JSX.Element => {
                 />
               </View>
               <View style={styles.profileTopRightBox}>
-                <Text style={styles.profileTopRightText}>
+                <Text style={styles.profileTopRightText} allowFontScaling={false}>
                   {userData.name ? `名前 : ${userData.name}` : '名前 : 未設定'}
                 </Text>
-                <Text style={styles.profileTopRightText}>
+                <Text style={styles.profileTopRightText} allowFontScaling={false}>
                   {userData.sex ? `性別 : ${userData.sex}` : '性別 : 未設定'}
                 </Text>
               </View>
             </View>
             <View>
               <View style={styles.profileBottomBox}>
-                <Text style={styles.profileBottomText}>誕生日</Text>
-                <Text style={styles.profileBottomText}>
+                <Text style={styles.profileBottomText} allowFontScaling={false}>誕生日</Text>
+                <Text style={styles.profileBottomText} allowFontScaling={false}>
                   {userData.birthday
                     ? userData.birthday.toDate
                       ? userData.birthday.toDate().toLocaleDateString()
@@ -240,8 +244,8 @@ const Setting = (): React.JSX.Element => {
                 </Text>
               </View>
               <View style={styles.profileBottomBox}>
-                <Text style={styles.profileBottomText}>犬種</Text>
-                <Text style={styles.profileBottomText}>
+                <Text style={styles.profileBottomText} allowFontScaling={false}>犬種</Text>
+                <Text style={styles.profileBottomText} allowFontScaling={false}>
                   {userData.breed ? userData.breed : '未設定'}
                 </Text>
               </View>

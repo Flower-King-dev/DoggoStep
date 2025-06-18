@@ -18,19 +18,23 @@ const Header = (props: Props): React.JSX.Element => {
       <View style={styles.headerInner}>
         {isLeftText ?
           <TouchableOpacity style={styles.headerLeft} onPress={onPress}>
-            <Text style={styles.headerLeftText}>{leftText}</Text>
+            <Text style={styles.headerLeftText} allowFontScaling={false}>
+              {leftText}
+            </Text>
           </TouchableOpacity>
           :
           <></>
         }
         {isRightText ?
           <TouchableOpacity style={styles.headerRight} onPress={onPress}>
-            <Text style={styles.headerRightText}>{rightText}</Text>
+            <Text style={styles.headerRightText} allowFontScaling={false}>
+              {rightText}
+            </Text>
           </TouchableOpacity>
           :
           <></>
         }
-        <Text style={styles.headerTitle}>{title}</Text>
+        <Text style={styles.headerTitle} allowFontScaling={false}>{title}</Text>
       </View>
     </View>
   )

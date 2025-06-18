@@ -39,7 +39,7 @@ const NameRegister = (): React.JSX.Element => {
         resizeMode="cover"
       >
         <View style={styles.mainContainer}>
-          <Text style={styles.title}>ワンちゃんのお名前</Text>
+          <Text style={styles.title} allowFontScaling={false}>ワンちゃんのお名前</Text>
           <TextInput
             placeholder="お名前"
             style={styles.input}
@@ -48,6 +48,7 @@ const NameRegister = (): React.JSX.Element => {
             textContentType='name'
             value={name}
             onChangeText={(text) => setName(text)}
+            allowFontScaling={false}
           />
           <CommonButton
             label="次へ"

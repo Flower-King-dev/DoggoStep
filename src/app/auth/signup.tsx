@@ -170,7 +170,7 @@ const Signup = (): React.JSX.Element => {
           <View style={styles.mainContainer}>
             <View style={styles.logoBox}>
               <Image style={styles.logo} source={logo} />
-              <Text style={styles.logoText}>DoggoStep</Text>
+              <Text style={styles.logoText} allowFontScaling={false}>DoggoStep</Text>
             </View>
             <View style={styles.inputContainer}>
               <TextInput
@@ -182,6 +182,7 @@ const Signup = (): React.JSX.Element => {
                 textContentType='emailAddress'
                 value={email}
                 onChangeText={(text) => setEmail(text)}
+                allowFontScaling={false}
               />
               <TextInput
                 style={styles.input}
@@ -191,6 +192,7 @@ const Signup = (): React.JSX.Element => {
                 textContentType='password'
                 value={password}
                 onChangeText={(text) => setPassword(text)}
+                allowFontScaling={false}
               />
               <TextInput
                 style={styles.input}
@@ -198,6 +200,7 @@ const Signup = (): React.JSX.Element => {
                 autoCapitalize="none"
                 value={invitedBy}
                 onChangeText={(text) => setInvitedBy(text)}
+                allowFontScaling={false}
               />
             </View>
             <View style={styles.buttonContainer}>
@@ -209,22 +212,30 @@ const Signup = (): React.JSX.Element => {
               />
             </View>
             <View style={styles.bottomContainer}>
-              <Text style={styles.bottomText}>すでに会員ですか？</Text>
+              <Text style={styles.bottomText} allowFontScaling={false}>
+                すでに会員ですか？
+              </Text>
               <Link href='/auth/login' asChild replace>
                 <TouchableOpacity>
-                  <Text style={styles.bottomLink}>ログインはこちら</Text>
+                  <Text style={styles.bottomLink} allowFontScaling={false}>
+                    ログインはこちら
+                  </Text>
                 </TouchableOpacity>
               </Link>
             </View>
             <View style={[styles.bottomContainer, { marginTop: 16, paddingVertical: 8 }]}>
               <Link href='/detail/termsOfService' asChild>
                 <TouchableOpacity style={styles.bottomLinkBox}>
-                  <Text style={styles.bottomLink}>利用規約</Text>
+                  <Text style={styles.bottomLink} allowFontScaling={false}>
+                    利用規約
+                  </Text>
                 </TouchableOpacity>
               </Link>
               <Link href='/detail/privacyPolicy' asChild>
                 <TouchableOpacity style={styles.bottomLinkBox}>
-                  <Text style={styles.bottomLink}>プライバシーポリシー</Text>
+                  <Text style={styles.bottomLink} allowFontScaling={false}>
+                    プライバシーポリシー
+                  </Text>
                 </TouchableOpacity>
               </Link>
             </View>

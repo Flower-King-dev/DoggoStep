@@ -35,7 +35,7 @@ const RewardModal = (props: Props): React.JSX.Element => {
       <View style={styles.modalContainer}>
         <View style={styles.modalInner}>
           <View style={styles.textContainer}>
-            <Text style={styles.text}>
+            <Text style={styles.text} allowFontScaling={false}>
               {date ? `${date}の歩数${'\n'}${point}ポイントGET!` : `${point}ポイントGET!`}
             </Text>
           </View>

@@ -19,7 +19,9 @@ const CommonButton = (props: Props): React.JSX.Element => {
       style={[styles.commonButton, style]}
       disabled={props.disabled}
     >
-      <Text style={[styles.commonButtonLabel, textStyle]}>{label}</Text>
+      <Text style={[styles.commonButtonLabel, textStyle]} allowFontScaling={false}>
+        {label}
+      </Text>
     </TouchableOpacity>
   )
 }

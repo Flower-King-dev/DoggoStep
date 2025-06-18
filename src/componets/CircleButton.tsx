@@ -9,7 +9,9 @@ const CircleButton = (props: Props): React.JSX.Element => {
   const { children, onPress } = props
   return (
     <TouchableOpacity onPress={onPress} style={styles.circleButton}>
-      <Text style={styles.circleButtonLabel}>{children}</Text>
+      <Text style={styles.circleButtonLabel} allowFontScaling={false}>
+        {children}
+      </Text>
     </TouchableOpacity>
   )
 }

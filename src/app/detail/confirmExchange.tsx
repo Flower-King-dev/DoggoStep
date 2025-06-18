@@ -166,9 +166,11 @@ const ConfirmExchange = (): React.JSX.Element => {
 
       <ScrollView style={styles.scroll}>
         <View style={styles.mainContainer}>
-          <Text style={styles.rewardName}>{rewardItem?.name}</Text>
+          <Text style={styles.rewardName} allowFontScaling={false}>
+            {rewardItem?.name}
+          </Text>
           <View style={styles.infoContainer}>
-            <Text style={styles.infoText}>お名前</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>お名前</Text>
             <TextInput
               style={styles.input}
               placeholder='お名前を入力してください'
@@ -176,14 +178,15 @@ const ConfirmExchange = (): React.JSX.Element => {
               autoCapitalize="none"
               value={userData.personName}
               onChangeText={(text) => setUserData({ ...userData, personName: text })}
+              allowFontScaling={false}
             />
           </View>
           <View style={styles.infoContainer}>
-            <Text style={styles.infoText}>メールアドレス</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>メールアドレス</Text>
             <Text style={[styles.input, styles.email]}>{userData.email}</Text>
           </View>
           <View style={styles.infoContainer}>
-            <Text style={styles.infoText}>電話番号</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>電話番号</Text>
             <TextInput
               style={styles.input}
               placeholder='電話番号を入力してください'
@@ -191,10 +194,11 @@ const ConfirmExchange = (): React.JSX.Element => {
               textContentType="telephoneNumber"
               value={userData.phoneNumber}
               onChangeText={(text) => setUserData({ ...userData, phoneNumber: text })}
+              allowFontScaling={false}
             />
           </View>
           <View style={styles.infoContainer}>
-            <Text style={styles.infoText}>郵便番号</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>郵便番号</Text>
             <TextInput
               style={styles.input}
               autoCapitalize="none"
@@ -202,16 +206,18 @@ const ConfirmExchange = (): React.JSX.Element => {
               textContentType="postalCode"
               value={userData.postalCode}
               onChangeText={(text) => setUserData({ ...userData, postalCode: text })}
+              allowFontScaling={false}
             />
           </View>
           <View style={styles.infoContainer}>
-            <Text style={styles.infoText}>お届け先</Text>
+            <Text style={styles.infoText} allowFontScaling={false}>お届け先</Text>
             <TextInput
               style={styles.input}
               autoCapitalize="none"
               placeholder='お届け先を入力してください'
               value={userData.address}
               onChangeText={(text) => setUserData({ ...userData, address: text })}
+              allowFontScaling={false}
             />
           </View>
         </View>

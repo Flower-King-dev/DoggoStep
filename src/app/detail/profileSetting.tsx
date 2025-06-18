@@ -207,25 +207,27 @@ const ProfileSetting = (): React.JSX.Element => {
 
         <View style={styles.profileInfoContainer}>
           <View style={styles.profileInfoEachBox}>
-            <Text style={styles.profileInfoLabel}>名前</Text>
+            <Text style={styles.profileInfoLabel} allowFontScaling={false}>名前</Text>
             <TextInput
               style={styles.profileInfoTextInput}
               autoCapitalize='none'
               value={name}
               onChangeText={(text) => setName(text)}
+              allowFontScaling={false}
             />
           </View>
           <View style={styles.profileInfoEachBox}>
-            <Text style={styles.profileInfoLabel}>犬種</Text>
+            <Text style={styles.profileInfoLabel} allowFontScaling={false}>犬種</Text>
             <TextInput
               style={styles.profileInfoTextInput}
               autoCapitalize='none'
               value={breed}
               onChangeText={(text) => setBreed(text)}
+              allowFontScaling={false}
             />
           </View>
           <View style={styles.profileInfoEachBox}>
-            <Text style={styles.profileInfoLabel}>性別</Text>
+            <Text style={styles.profileInfoLabel} allowFontScaling={false}>性別</Text>
             <DropDownPicker
               open={open}
               value={sex}
@@ -238,12 +240,12 @@ const ProfileSetting = (): React.JSX.Element => {
             />
           </View>
           <View style={styles.profileInfoEachBox}>
-            <Text style={styles.profileInfoLabel}>誕生日</Text>
+            <Text style={styles.profileInfoLabel} allowFontScaling={false}>誕生日</Text>
             <TouchableOpacity
               style={styles.profileInfoDateSelectButton}
               onPress={() => setDatePickerVisible(true)}
             >
-              <Text style={styles.profileInfoDateSelect}>
+              <Text style={styles.profileInfoDateSelect} allowFontScaling={false}>
                 {selectedDate ? selectedDate.toLocaleDateString() : '日付を選択'}
               </Text>
             </TouchableOpacity>

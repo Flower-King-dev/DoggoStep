@@ -50,12 +50,12 @@ const BirthdayRegister = (): React.JSX.Element => {
         resizeMode="cover"
       >
         <View style={styles.mainContainer}>
-          <Text style={styles.title}>ワンちゃんの誕生日</Text>
+          <Text style={styles.title} allowFontScaling={false}>ワンちゃんの誕生日</Text>
           <TouchableOpacity
             style={styles.dateButton}
             onPress={() => setDatePickerVisible(true)}
           >
-            <Text style={styles.dateSelect}>
+            <Text style={styles.dateSelect} allowFontScaling={false}>
               {selectedDate ? selectedDate.toLocaleDateString() : '日付を選択'}
             </Text>
           </TouchableOpacity>

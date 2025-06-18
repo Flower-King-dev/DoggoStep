@@ -66,11 +66,11 @@ const PointHistory = (): React.JSX.Element => {
           data={pointLogs}
           renderItem={({ item }) => (
             <View style={{ padding: 16, borderBottomWidth: 1, borderColor: '#ccc' }}>
-              <Text style={{ fontSize: 16 }}>{item.desc}</Text>
-              <Text style={{ fontSize: 14, color: '#666' }}>
+              <Text style={{ fontSize: 16 }} allowFontScaling={false}>{item.desc}</Text>
+              <Text style={{ fontSize: 14, color: '#666' }} allowFontScaling={false}>
                 {new Date(item.createdAt.toDate()).toLocaleString()}
               </Text>
-              <Text style={{ fontSize: 16, color: item.point >= 0 ? 'green' : 'red' }}>
+              <Text style={{ fontSize: 16, color: item.point >= 0 ? 'green' : 'red' }} allowFontScaling={false}>
                 {item.point >= 0 ? `+${item.point}` : item.point}
               </Text>
             </View>

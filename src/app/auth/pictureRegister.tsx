@@ -90,7 +90,7 @@ const PictureRegister = (): React.JSX.Element => {
         resizeMode="cover"
       >
         <View style={styles.mainContainer}>
-          <Text style={styles.title}>ワンちゃんの写真</Text>
+          <Text style={styles.title} allowFontScaling={false}>ワンちゃんの写真</Text>
           <TouchableOpacity style={styles.imageButton} onPress={pickImage}>
             {image ?
               <Image source={{ uri: image }} style={styles.image} />

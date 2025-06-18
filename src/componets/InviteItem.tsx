@@ -32,11 +32,17 @@ const InviteItem = (props: Props): React.JSX.Element => {
     <View style={styles.inviteItem}>
       <View style={styles.inviteItemInner}>
         <View>
-          <Text style={styles.inviteItemText}>友達を招待</Text>
-          <Text style={styles.inviteItemDesc}>1人につき500ポイント</Text>
+          <Text style={styles.inviteItemText} allowFontScaling={false}>
+            友達を招待
+          </Text>
+          <Text style={styles.inviteItemDesc} allowFontScaling={false}>
+            1人につき1000ポイント
+          </Text>
         </View>
         <View>
-          <Text style={styles.inviteItemrightText}>{`code : ${inviteCode}`}</Text>
+          <Text style={styles.inviteItemrightText} allowFontScaling={false}>
+            {`code : ${inviteCode}`}
+          </Text>
         </View>
       </View>
       <View style={styles.inviteItemIconInner}>

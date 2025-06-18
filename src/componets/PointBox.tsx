@@ -18,7 +18,7 @@ const PointBox = (props: Props): React.JSX.Element => {
           <Text style={styles.pointBoxText} allowFontScaling={false}>
             現在のポイント数
           </Text>
-          <Text style={styles.pointBoxText}>
+          <Text style={styles.pointBoxText} allowFontScaling={false}>
             {`${point.toLocaleString()} P`}
           </Text>
         </View>

@@ -11,7 +11,8 @@ import { type RewardItem } from '../../types/rewardItem'
 import { type UserData } from '../../types/userData'
 import { useFocusEffect } from 'expo-router'
 
-const adBannerUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
+const adBannerUnitId = __DEV__ ? TestIds.BANNER :
+  Platform.OS === 'ios'
   ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
   : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
@@ -103,6 +104,9 @@ const Exchange = (): React.JSX.Element => {
           size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
           requestOptions={{
           requestNonPersonalizedAdsOnly: true
+          }}
+          onAdFailedToLoad={(error) => {
+            console.log('Ad load failed:', JSON.stringify(error, null, 2))
           }}
         />
       </View>

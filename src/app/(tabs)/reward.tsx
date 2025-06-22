@@ -134,6 +134,27 @@ const Reward = (): React.JSX.Element => {
     }
   }
 
+  const handleLoginBonusWithoutAdPress = async (
+    setShowModal: (value: boolean) => void,
+    setPoint: (value: number) => void
+  ) => {
+    if (auth.currentUser) {
+      const userRef = doc(db, "users", auth.currentUser.uid)
+      const pointRef = collection(db, `users/${auth.currentUser.uid}/pointLog`)
+      await updateDoc(userRef, {
+        point: increment(3),
+        isLoginBonus: true
+      })
+      await addDoc(pointRef, {
+        point: 3,
+        createdAt: Timestamp.fromDate(new Date()),
+        desc: '広告なし報酬'
+      })
+    }
+    setPoint(3)
+    setShowModal(true)
+  }
+
   const handleDailyRewardPress = async () => {
     if (isAdLoaded && rewardedRef.current) {
       setIsAdLoaded(false)
@@ -164,6 +185,27 @@ const Reward = (): React.JSX.Element => {
     } else {
       Alert.alert('広告の読込中です。')
     }
+  }
+
+  const handleStepRewardWithoutAdPress = async (
+    setShowModal: (value: boolean) => void,
+    setPoint: (value: number) => void
+  ) => {
+    if (auth.currentUser) {
+      const userRef = doc(db, "users", auth.currentUser.uid)
+      const pointRef = collection(db, `users/${auth.currentUser.uid}/pointLog`)
+      await updateDoc(userRef, {
+        point: increment(3),
+        dailyStepRewardDoneCount: increment(1)
+      })
+      await addDoc(pointRef, {
+        point: 3,
+        createdAt: Timestamp.fromDate(new Date()),
+        desc: '広告なし報酬'
+      })
+    }
+    setPoint(3)
+    setShowModal(true)
   }
 
   // SNSにシェアしたときの処理
@@ -206,9 +248,19 @@ const Reward = (): React.JSX.Element => {
           <RewardItem
             text={`累計ログイン日数 : ${userData.totalLoginCount}日目`}
             desc={`累計${userData.totalLoginCount}日ログイン中`}
-            buttonLabel={userData.isLoginBonus ? '取得済' : `広告を見て${'\n'}GET`}
+            buttonLabel={userData.isLoginBonus ? '取得済' : 'GET'}
             style={{ opacity: userData.isLoginBonus ? 0.5 : 1 }}
-            onPress={handleLoginBonusPress}
+            onPress={() => {
+                Alert.alert(
+                'ログインボーナス',
+                '広告視聴で30ポイント、視聴しない場合は3ポイントが獲得できます。どうしますか？',
+                [
+                  { text: '30ポイントGET', onPress: handleLoginBonusPress },
+                  { text: '3ポイントGET', onPress: () => handleLoginBonusWithoutAdPress(setShowModal, setPoint) },
+                  { text: 'キャンセル', style: 'cancel'}
+                ]
+                )
+            }}
             disabled={userData.isLoginBonus || !isAdLoaded}
           />
           <RewardItem
@@ -225,7 +277,7 @@ const Reward = (): React.JSX.Element => {
             buttonLabel={
           userData.dailyStepRewardDoneCount >= 40
             ? '取得済'
-            : `広告を見て${'\n'}GET`
+            : 'GET'
             }
             style={{
           opacity:
@@ -234,7 +286,17 @@ const Reward = (): React.JSX.Element => {
               ? 0.5
               : 1
             }}
-            onPress={handleStepRewardPress}
+            onPress={() => {
+              Alert.alert(
+                '歩数報酬',
+                '広告視聴で30ポイント、視聴しない場合は3ポイントが獲得できます。どうしますか？',
+                [
+                  { text: '30ポイントGET', onPress: handleStepRewardPress },
+                  { text: '3ポイントGET', onPress: () => handleStepRewardWithoutAdPress(setShowModal, setPoint) },
+                  { text: 'キャンセル', style: 'cancel' }
+                ]
+              )
+            }}
             disabled={
           userData.dailyStepRewardDoneCount >= 40 ||
           userData.dailyStepRewardCount - userData.dailyStepRewardDoneCount <= 0 ||

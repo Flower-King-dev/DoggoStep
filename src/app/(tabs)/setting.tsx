@@ -13,6 +13,7 @@ import { Feather } from '@expo/vector-icons'
 import { getFunctions, httpsCallable } from "firebase/functions"
 import { getApp } from "firebase/app"
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { getTrackingPermissionsAsync } from 'expo-tracking-transparency'
 
 import { auth, db } from '../../config'
 import Header from '../../componets/Header'
@@ -21,9 +22,12 @@ import CommonButton from '../../componets/CommonButton'
 import { type UserData } from '../../types/userData'
 import { BannerAd, TestIds } from 'react-native-google-mobile-ads'
 
+
 const adBannerUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
   ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
   : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
+
+const trackingStatus = await getTrackingPermissionsAsync()
 
 const functions = getFunctions(getApp())
 const deleteUserWithSubcollections = httpsCallable(functions, "deleteUserWithSubcollections")
@@ -300,7 +304,7 @@ const Setting = (): React.JSX.Element => {
           unitId={adBannerUnitId}
           size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
           requestOptions={{
-          requestNonPersonalizedAdsOnly: true
+            requestNonPersonalizedAdsOnly: trackingStatus.status !== 'granted'
           }}
         />
       </View>

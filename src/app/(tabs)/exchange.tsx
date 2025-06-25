@@ -3,6 +3,7 @@ import { collection, doc, getDoc, getDocs } from 'firebase/firestore'
 import { useState, useEffect, useCallback } from 'react'
 import { BannerAd, TestIds } from 'react-native-google-mobile-ads'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { getTrackingPermissionsAsync } from 'expo-tracking-transparency'
 
 import { db, auth } from '../../config'
 import ExchangeItem from '../../componets/ExchangeItem'
@@ -15,6 +16,8 @@ const adBannerUnitId = __DEV__ ? TestIds.BANNER :
   Platform.OS === 'ios'
   ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
   : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
+
+const trackingStatus = await getTrackingPermissionsAsync()
 
 const Exchange = (): React.JSX.Element => {
   const insets = useSafeAreaInsets()
@@ -103,7 +106,7 @@ const Exchange = (): React.JSX.Element => {
           unitId={adBannerUnitId}
           size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
           requestOptions={{
-          requestNonPersonalizedAdsOnly: true
+            requestNonPersonalizedAdsOnly: trackingStatus.status !== 'granted'
           }}
           onAdFailedToLoad={(error) => {
             console.log('Ad load failed:', JSON.stringify(error, null, 2))

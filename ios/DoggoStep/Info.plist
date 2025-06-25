@@ -19,7 +19,7 @@
     <key>CFBundlePackageType</key>
     <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0.2</string>
+    <string>1.0.3</string>
     <key>CFBundleSignature</key>
     <string>????</string>
     <key>CFBundleURLTypes</key>
@@ -33,7 +33,7 @@
       </dict>
     </array>
     <key>CFBundleVersion</key>
-    <string>7</string>
+    <string>12</string>
     <key>GADApplicationIdentifier</key>
     <string>ca-app-pub-3277177834083128~7533867861</string>
     <key>GADDelayAppMeasurementInit</key>
@@ -56,7 +56,7 @@
     <key>NSMicrophoneUsageDescription</key>
     <string>Allow $(PRODUCT_NAME) to access your microphone</string>
     <key>NSMotionUsageDescription</key>
-    <string>Allow $(PRODUCT_NAME) to access your device motion</string>
+    <string>このアプリでは、ワンちゃんとの散歩中の歩数を記録し、健康管理や歩数・カロリー消費を表示するためにモーションとフィットネスデータを使用します。</string>
     <key>NSPhotoLibraryUsageDescription</key>
     <string>このアプリでは、ワンちゃんのプロフィール画像のアップロードのために写真ライブラリへのアクセスが必要です。</string>
     <key>NSUserActivityTypes</key>

@@ -8,7 +8,7 @@ import {
 import { router, useFocusEffect } from 'expo-router'
 import { signOut } from 'firebase/auth'
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Feather } from '@expo/vector-icons'
 import { getFunctions, httpsCallable } from "firebase/functions"
 import { getApp } from "firebase/app"
@@ -26,8 +26,6 @@ import { BannerAd, TestIds } from 'react-native-google-mobile-ads'
 const adBannerUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
   ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
   : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
-
-const trackingStatus = await getTrackingPermissionsAsync()
 
 const functions = getFunctions(getApp())
 const deleteUserWithSubcollections = httpsCallable(functions, "deleteUserWithSubcollections")
@@ -121,6 +119,7 @@ const Setting = (): React.JSX.Element => {
   const insets = useSafeAreaInsets()
   const [deleting, setDeleting] = useState(false)
   const [showEmailModal, setShowEmailModal] = useState<boolean>(false)
+  const [trackingStatus, setTrackingStatus] = useState<{status: string}>({ status: 'unavailable' })
   const [adSize, setAdSize] =
     useState<{width: number, height: number}>({width: 320, height: 100})
   const [userData, setUserData] = useState<UserData>({
@@ -169,6 +168,13 @@ const Setting = (): React.JSX.Element => {
       }
     }, [])
   )
+  useEffect(() => {
+    const fetchTrackingStatus = async () => {
+      const status = await getTrackingPermissionsAsync()
+      setTrackingStatus(status)
+    }
+    fetchTrackingStatus()
+  }, [])
   return (
     <View style={[
       styles.container,

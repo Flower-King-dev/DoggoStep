@@ -26,13 +26,12 @@ const adBannerUnitId = __DEV__ ? TestIds.BANNER
   ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
   : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
-const trackingStatus = await getTrackingPermissionsAsync()
-
 const Reward = (): React.JSX.Element => {
   const [adSize, setAdSize] =
     useState<{width: number, height: number}>({width: 320, height: 100})
   const [showModal, setShowModal] = useState(false)
   const [point, setPoint] = useState(0)
+  const [trackingStatus, setTrackingStatus] = useState<{status: string}>({ status: 'unavailable' })
   const [userData, setUserData] = useState<UserData>({
     birthday: null,
     breed: '',
@@ -67,6 +66,13 @@ const Reward = (): React.JSX.Element => {
 
   // RewardedAdの生成とロード
 
+  useEffect(() => {
+    const fetchTrackingStatus = async () => {
+      const status = await getTrackingPermissionsAsync()
+      setTrackingStatus(status)
+    }
+    fetchTrackingStatus()
+  }, [])
 
   useEffect(() => {
     if (auth.currentUser === null) return

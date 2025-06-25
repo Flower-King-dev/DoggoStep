@@ -1,6 +1,6 @@
 import { View, Modal, Text, StyleSheet, LayoutChangeEvent, Platform } from "react-native"
 import { BannerAd, TestIds } from "react-native-google-mobile-ads"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { getTrackingPermissionsAsync } from "expo-tracking-transparency"
 
 import CommonButton from './CommonButton'
@@ -16,10 +16,9 @@ const adUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
   ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
   : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
-const trackingStatus = await getTrackingPermissionsAsync()
-
 const RewardModal = (props: Props): React.JSX.Element => {
   const { showModal, setShowModal, point, date } = props
+  const [trackingStatus, setTrackingStatus] = useState<{status: string}>({ status: 'unavailable' })
   const [adSize, setAdSize] =
     useState<{width: number, height: number}>({width: 320, height: 100})
 
@@ -27,6 +26,13 @@ const RewardModal = (props: Props): React.JSX.Element => {
     const { width, height } = e.nativeEvent.layout
     setAdSize({ width, height })
   }
+  useEffect(() => {
+    const fetchTrackingStatus = async () => {
+      const status = await getTrackingPermissionsAsync()
+      setTrackingStatus(status)
+    }
+    fetchTrackingStatus()
+  }, [])
   return (
     <Modal
       visible={showModal}

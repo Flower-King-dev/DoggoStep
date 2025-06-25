@@ -17,9 +17,8 @@ const adBannerUnitId = __DEV__ ? TestIds.BANNER :
   ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
   : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
-const trackingStatus = await getTrackingPermissionsAsync()
-
 const Exchange = (): React.JSX.Element => {
+  const [trackingStatus, setTrackingStatus] = useState<{status: string}>({ status: 'unavailable' })
   const insets = useSafeAreaInsets()
   const [adSize, setAdSize] =
     useState<{width: number, height: number}>({width: 320, height: 100})
@@ -70,6 +69,13 @@ const Exchange = (): React.JSX.Element => {
       }
     }, [])
   )
+  useEffect(() => {
+    const fetchTrackingStatus = async () => {
+      const status = await getTrackingPermissionsAsync()
+      setTrackingStatus(status)
+    }
+    fetchTrackingStatus()
+  }, [])
   useEffect(() => {
     const fetchRewardItems = async () => {
       const ref = collection(db, 'rewardItems')

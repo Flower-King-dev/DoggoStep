@@ -1,10 +1,11 @@
-import { View, Text, Image, ImageBackground, StyleSheet, ScrollView, Platform } from 'react-native'
+import { View, Text, Image, ImageBackground, StyleSheet, ScrollView, Platform, Alert } from 'react-native'
 import { router } from 'expo-router'
 import { doc, onSnapshot, updateDoc, getDoc, increment, collection, addDoc, Timestamp } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
 import { Pedometer } from 'expo-sensors'
 import * as TrackingTransparency from 'expo-tracking-transparency'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 import { db, auth } from '../../config'
 import bgImage from '../../../assets/home-bg.png'
@@ -21,26 +22,31 @@ import RewardModal from '../../componets/RewardModal'
  */
 let appStateListener: { remove: () => void } | null = null
 
-const handleStartPress = (): void => {
-  let lastCheckedDate = new Date()
+const LAST_CHECKED_DATE_KEY = 'lastCheckedDate'
+const IS_WALKING_KEY = 'isWalking'
+
+const handleStartPress = async(): Promise<void> => {
+  const now = new Date()
+  await AsyncStorage.setItem(LAST_CHECKED_DATE_KEY, now.toISOString())
 
   // 計測開始時の歩数を取得
-  Pedometer.getStepCountAsync(new Date(Date.now() - 1000 * 60 * 60 * 24), new Date())
-    .then(() => {
-      lastCheckedDate = new Date()
+  Pedometer.getStepCountAsync(new Date(Date.now() - 1000 * 60 * 60 * 24), now)
+    .then(async () => {
+      await AsyncStorage.setItem(LAST_CHECKED_DATE_KEY, new Date().toISOString())
     })
 
   // フォアグラウンド復帰時の処理
-  const handleAppStateChange = (nextAppState: string) => {
+  const handleAppStateChange = async (nextAppState: string) => {
     if (nextAppState === 'active') {
+      const lastCheckedDateStr = await AsyncStorage.getItem(LAST_CHECKED_DATE_KEY)
+      const lastCheckedDate = lastCheckedDateStr ? new Date(lastCheckedDateStr) : new Date()
       const now = new Date()
       Pedometer.getStepCountAsync(lastCheckedDate, now)
-        .then(result => {
+        .then(async result => {
           const diff = result.steps
           // 歩数の差分をDBに加算
-            if (auth.currentUser) {
+          if (auth.currentUser) {
             const ref = doc(db, 'users', auth.currentUser.uid)
-            // Firestoreの現在の歩数を取得してから加算する
             getDoc(ref).then((docSnap) => {
               if (docSnap.exists()) {
                 const currentStepCount = (docSnap.data().stepCount || 0)
@@ -49,8 +55,8 @@ const handleStartPress = (): void => {
                 })
               }
             })
-            }
-          lastCheckedDate = now
+          }
+          await AsyncStorage.setItem(LAST_CHECKED_DATE_KEY, now.toISOString())
         })
     }
   }
@@ -105,6 +111,18 @@ const Home = (): React.JSX.Element => {
     }
     requestPermission()
   }, [])
+  // 2. 初回マウント時にAsyncStorageから値を復元
+  useEffect(() => {
+    const loadIsWalking = async () => {
+      const value = await AsyncStorage.getItem(IS_WALKING_KEY)
+      if (value !== null) setIsWalking(value === 'true')
+    }
+    loadIsWalking()
+  }, [])
+  // 3. isWalkingが変わるたびに保存
+  useEffect(() => {
+    AsyncStorage.setItem(IS_WALKING_KEY, isWalking ? 'true' : 'false')
+  }, [isWalking])
   // 歩数から消費カロリーを計算
   useEffect(() => {
     const calorieCount = Math.round((userData.stepCount || 0) * 0.00948)
@@ -268,8 +286,23 @@ const Home = (): React.JSX.Element => {
             {isWalking ? (
               <CircleButton
                 onPress={() => {
-                  setIsWalking(false)
-                  handleFinishPress()
+                  Alert.alert(
+                    'お散歩を終了しますか？',
+                    'お散歩を終了すると、歩数の計測が停止します。',
+                    [
+                      {
+                        text: 'キャンセル',
+                        style: 'cancel'
+                      },
+                      {
+                        text: '終了',
+                        onPress: () => {
+                          setIsWalking(false)
+                          handleFinishPress()
+                        }
+                      }
+                    ]
+                  )
                 }}
               >
                 FINISH

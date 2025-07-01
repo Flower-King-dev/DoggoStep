@@ -1,7 +1,7 @@
 import {
   View, Text, StyleSheet,
   TextInput, Platform, TouchableOpacity,
-  Alert, Image
+  Alert, Image, ScrollView
 } from 'react-native'
 import { useState, useEffect } from 'react'
 import DropDownPicker from 'react-native-dropdown-picker'
@@ -189,7 +189,7 @@ const ProfileSetting = (): React.JSX.Element => {
         onPress={handleCancelPress}
       />
 
-      <View>
+      <ScrollView nestedScrollEnabled={true}>
 
         <View style={styles.imageContainer}>
           <TouchableOpacity style={styles.imageButton} onPress={pickImage}>
@@ -277,7 +277,7 @@ const ProfileSetting = (): React.JSX.Element => {
           />
         </View>
 
-      </View>
+      </ScrollView>
 
     </View>
   )

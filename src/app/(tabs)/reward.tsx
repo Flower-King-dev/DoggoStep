@@ -21,9 +21,9 @@ import InviteItem from "../../componets/InviteItem"
 import { type UserData } from "../../types/userData"
 import RewardModal from "../../componets/RewardModal"
 
-const adBannerUnitId = __DEV__ ? TestIds.BANNER
-  : Platform.OS === 'ios'
-  ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
+const adBannerUnitId = __DEV__ ? TestIds.BANNER :
+  Platform.OS === 'ios'
+  ? 'ca-app-pub-3277177834083128/1598695079' // iOSのバナー広告ユニットID
   : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
 const Reward = (): React.JSX.Element => {

@@ -13,7 +13,7 @@ interface Props {
 }
 
 const adUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
-  ? 'ca-app-pub-3277177834083128/2741635792' // iOSのバナー広告ユニットID
+  ? 'ca-app-pub-3277177834083128/1598695079' // iOSのバナー広告ユニットID
   : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
 const RewardModal = (props: Props): React.JSX.Element => {

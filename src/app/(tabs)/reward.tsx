@@ -135,7 +135,7 @@ const Reward = (): React.JSX.Element => {
     setShowModal: (value: boolean) => void,
     setPoint: (value: number) => void
   ): Promise<void> => {
-    const tweetText = encodeURIComponent(`今日の DoggoStep 🐶🚶‍♂️${'\n'}一緒に歩いた歩数は…なんと ${steps}歩！！${'\n'}${'\n'}毎日の散歩でポイントもらえるアプリで記録中🎁${'\n'}▼アプリはこちら${'\n'}{app_link}${'\n'}${'\n'}@DoggoStep${'\n'}${'\n'}#犬の散歩 #愛犬との暮らし #犬活 #歩数記録`)
+    const tweetText = encodeURIComponent(`今日の DoggoStep 🐶🚶‍♂️${'\n'}一緒に歩いた歩数は…なんと ${steps}歩！！${'\n'}${'\n'}毎日の散歩でポイントもらえるアプリで記録中🎁${'\n'}▼アプリはこちら${'\n'}https://apps.apple.com/jp/app/doggostep/id6747307229${'\n'}${'\n'}@DoggoStep${'\n'}${'\n'}#犬の散歩 #愛犬との暮らし #犬活 #歩数記録`)
     const tweetUrl = `https://twitter.com/intent/tweet?text=${tweetText}`
     await Linking.openURL(tweetUrl)
     if (auth.currentUser) {

@@ -1,4 +1,8 @@
-import { View, Text, Image, ImageBackground, StyleSheet, ScrollView, Platform, Alert } from 'react-native'
+import {
+  View, Text, Image, ImageBackground,
+  StyleSheet, ScrollView,
+  Platform, Alert, Linking
+} from 'react-native'
 import { router } from 'expo-router'
 import { doc, onSnapshot, updateDoc, getDoc, increment, collection, addDoc, Timestamp } from 'firebase/firestore'
 import { useEffect, useState } from 'react'
@@ -6,6 +10,7 @@ import { Pedometer } from 'expo-sensors'
 import * as TrackingTransparency from 'expo-tracking-transparency'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import AsyncStorage from '@react-native-async-storage/async-storage'
+import Constants from 'expo-constants'
 
 import { db, auth } from '../../config'
 import bgImage from '../../../assets/home-bg.png'
@@ -223,6 +228,36 @@ const Home = (): React.JSX.Element => {
       }
     }
     updateFirestoreEmailIfNeeded()
+  }, [])
+  // アプリのバージョンチェック
+  useEffect(() => {
+    const checkAppVersion = async () => {
+      const latestVersion = Platform.OS === 'ios'
+        ? '1.0.5' // iOSの最新バージョン
+        : '1.0.0' // Androidの最新バージョン
+      const currentVersion = Constants.expoConfig?.version
+
+      if (currentVersion !== latestVersion) {
+        Alert.alert(
+          'アップデートのお知らせ',
+          '新しいバージョンのアプリがあります。アップデートしてください。',
+          [
+            {
+              text: 'アップデート',
+              onPress: () => {
+                // App Store/Google PlayのアプリページURLに遷移
+                const url = Platform.OS === 'ios'
+                  ? 'https://apps.apple.com/jp/app/doggostep/id6747307229'
+                  : 'https://play.google.com/store/apps/details?id=com.smartsiteworks.doggostep'
+                Linking.openURL(url)
+              }
+            }
+          ],
+          { cancelable: false }
+        )
+      }
+    }
+    checkAppVersion()
   }, [])
   return (
     <View style={[

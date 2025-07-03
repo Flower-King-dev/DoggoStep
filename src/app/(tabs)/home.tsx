@@ -233,7 +233,7 @@ const Home = (): React.JSX.Element => {
   useEffect(() => {
     const checkAppVersion = async () => {
       const latestVersion = Platform.OS === 'ios'
-        ? '1.0.5' // iOSの最新バージョン
+        ? '1.1.0' // iOSの最新バージョン
         : '1.0.0' // Androidの最新バージョン
       const currentVersion = Constants.expoConfig?.version
 

@@ -54,7 +54,17 @@
           "android_app_id": "ca-app-pub-3277177834083128~6781051212"
         }
       ],
-      "expo-tracking-transparency"
+      "expo-tracking-transparency",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "pods": [
+              "GoogleMobileAdsMediationUnity"
+            ]
+          }
+        }
+      ]
     ],
     "extra": {
       "router": {},

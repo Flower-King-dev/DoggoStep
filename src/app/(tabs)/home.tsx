@@ -205,7 +205,6 @@ const Home = (): React.JSX.Element => {
           lastLogin: Timestamp.fromDate(new Date()),
           stepCount: 0,
           calorieCount: 0,
-          isStepShare: false,
           dailyCount: 5,
           isLoginBonus: false,
           dailyStepRewardDoneCount: 0,

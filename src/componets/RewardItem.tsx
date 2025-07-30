@@ -1,5 +1,6 @@
 import {
-  View, Text, TouchableOpacity, StyleSheet, type ViewStyle
+  View, Text, TouchableOpacity, StyleSheet, type ViewStyle,
+  Linking
 } from "react-native"
 
 interface Props {
@@ -9,15 +10,23 @@ interface Props {
   style?: ViewStyle
   onPress?: () => void
   disabled?: boolean
+  link?: string
 }
 
 const RewardItem = (props: Props): React.JSX.Element => {
-  const { text, desc, buttonLabel, style, onPress, disabled } = props
+  const { text, desc, buttonLabel, style, onPress, disabled, link } = props
   return (
     <View style={styles.rewardItem}>
       <View>
         <Text style={styles.rewardItemText} allowFontScaling={false}>{text}</Text>
         <Text style={styles.rewardItemDesc} allowFontScaling={false}>{desc}</Text>
+        {link && (
+          <TouchableOpacity onPress={() => {Linking.openURL('https://www.instagram.com/doggostep/')}}>
+            <Text style={[styles.rewardItemDesc, { color: '#007AFF' }]} allowFontScaling={false}>
+              {link}
+            </Text>
+          </TouchableOpacity>
+        )}
       </View>
       <TouchableOpacity
         style={[styles.rewardItemButton, style]}

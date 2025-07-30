@@ -7,7 +7,7 @@ interface Props {
 }
 
 const handleXPress = (inviteCode: string): void => {
-  const tweetText = encodeURIComponent(`📢紹介キャンペーン中！${'\n'}${'\n'}毎日のわんこの散歩でポイントGET🐾${'\n'}${'\n'}今なら招待コードを使うと【ボーナスポイント】がもらえるよ🎉${'\n'}${'\n'}👇アプリDLして招待コードを入力${'\n'}【${inviteCode}】${'\n'}${'\n'}ポイントでおやつやグッズと交換できる！🍖🧸${'\n'}${'\n'}#犬の散歩`)
+  const tweetText = encodeURIComponent(`📢紹介キャンペーン中！${'\n'}${'\n'}毎日のわんこの散歩でポイントGET🐾${'\n'}${'\n'}今なら招待コードを使うと【ボーナスポイント】がもらえるよ🎉${'\n'}${'\n'}👇アプリDLして招待コードを入力${'\n'}【${inviteCode}】${'\n'}${'\n'}▼アプリはこちら${'\n'}https://apps.apple.com/jp/app/doggostep/id6747307229${'\n'}${'\n'}ポイントでおやつやグッズと交換できる！🍖🧸${'\n'}${'\n'}#犬の散歩`)
   const tweetUrl = `https://twitter.com/intent/tweet?text=${tweetText}`
   Linking.openURL(tweetUrl)
 }
@@ -16,12 +16,12 @@ const handleInstaPress = (): void => {
   Linking.openURL(instaUrl)
 }
 const handleLinePress = (inviteCode: string): void => {
-  const lineText = encodeURIComponent(`📢紹介キャンペーン中！\n\n毎日のわんこの散歩でポイントGET🐾\n\n今なら招待コードを使うと【ボーナスポイント】がもらえるよ🎉\n\n👇アプリDLして招待コードを入力\n【${inviteCode}】\n\nポイントでおやつやグッズと交換できる！🍖🧸\n\n#犬の散歩`)
+  const lineText = encodeURIComponent(`📢紹介キャンペーン中！\n\n毎日のわんこの散歩でポイントGET🐾\n\n今なら招待コードを使うと【ボーナスポイント】がもらえるよ🎉\n\n👇アプリDLして招待コードを入力\n【${inviteCode}】\n\n▼アプリはこちら${'\n'}https://apps.apple.com/jp/app/doggostep/id6747307229${'\n'}${'\n'}ポイントでおやつやグッズと交換できる！🍖🧸\n\n#犬の散歩`)
   const lineUrl = `https://line.me/R/msg/text/?${lineText}`
   Linking.openURL(lineUrl)
 }
 const handleFacebookPress = (inviteCode: string): void => {
-  const facebookText = encodeURIComponent(`📢紹介キャンペーン中！\n\n毎日のわんこの散歩でポイントGET🐾\n\n今なら招待コードを使うと【ボーナスポイント】がもらえるよ🎉\n\n👇アプリDLして招待コードを入力\n【${inviteCode}】\n\nポイントでおやつやグッズと交換できる！🍖🧸\n\n#犬の散歩`)
+  const facebookText = encodeURIComponent(`📢紹介キャンペーン中！\n\n毎日のわんこの散歩でポイントGET🐾\n\n今なら招待コードを使うと【ボーナスポイント】がもらえるよ🎉\n\n👇アプリDLして招待コードを入力\n【${inviteCode}】\n\n▼アプリはこちら${'\n'}https://apps.apple.com/jp/app/doggostep/id6747307229${'\n'}${'\n'}ポイントでおやつやグッズと交換できる！🍖🧸\n\n#犬の散歩`)
   const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=&quote=${facebookText}`
   Linking.openURL(facebookUrl)
 }

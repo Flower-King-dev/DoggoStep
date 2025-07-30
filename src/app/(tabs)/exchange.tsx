@@ -1,9 +1,7 @@
-import { View, StyleSheet, FlatList, LayoutChangeEvent, Platform } from 'react-native'
+import { View, StyleSheet, FlatList, Platform } from 'react-native'
 import { collection, doc, getDoc, getDocs } from 'firebase/firestore'
 import { useState, useEffect, useCallback } from 'react'
-import { BannerAd, TestIds } from 'react-native-google-mobile-ads'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { getTrackingPermissionsAsync } from 'expo-tracking-transparency'
 
 import { db, auth } from '../../config'
 import ExchangeItem from '../../componets/ExchangeItem'
@@ -12,16 +10,8 @@ import { type RewardItem } from '../../types/rewardItem'
 import { type UserData } from '../../types/userData'
 import { useFocusEffect } from 'expo-router'
 
-const adBannerUnitId = __DEV__ ? TestIds.BANNER :
-  Platform.OS === 'ios'
-  ? 'ca-app-pub-3277177834083128/1598695079' // iOSのバナー広告ユニットID
-  : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
-
 const Exchange = (): React.JSX.Element => {
-  const [trackingStatus, setTrackingStatus] = useState<{status: string}>({ status: 'unavailable' })
   const insets = useSafeAreaInsets()
-  const [adSize, setAdSize] =
-    useState<{width: number, height: number}>({width: 320, height: 100})
   const [rewardItems, setRewardItems] = useState<RewardItem[]>([])
   const [userData, setUserData] = useState<UserData>({
     birthday: null,
@@ -47,10 +37,6 @@ const Exchange = (): React.JSX.Element => {
     address: '',
     postalCode: ''
   })
-  const onAdContainerLayout = (e: LayoutChangeEvent) => {
-    const { width, height } = e.nativeEvent.layout
-    setAdSize({ width, height })
-  }
   useFocusEffect(
     useCallback(() => {
       let isActive = true
@@ -69,13 +55,6 @@ const Exchange = (): React.JSX.Element => {
       }
     }, [])
   )
-  useEffect(() => {
-    const fetchTrackingStatus = async () => {
-      const status = await getTrackingPermissionsAsync()
-      setTrackingStatus(status)
-    }
-    fetchTrackingStatus()
-  }, [])
   useEffect(() => {
     const fetchRewardItems = async () => {
       const ref = collection(db, 'rewardItems')
@@ -107,18 +86,6 @@ const Exchange = (): React.JSX.Element => {
         renderItem={({ item }) => <ExchangeItem rewardItem={item} />}
         style={styles.itemContainer}
       />
-      <View style={styles.bottomBannerContainer} onLayout={onAdContainerLayout}>
-        <BannerAd
-          unitId={adBannerUnitId}
-          size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
-          requestOptions={{
-            requestNonPersonalizedAdsOnly: trackingStatus.status !== 'granted'
-          }}
-          onAdFailedToLoad={(error) => {
-            console.log('Ad load failed:', JSON.stringify(error, null, 2))
-          }}
-        />
-      </View>
     </View>
   )
 }
@@ -127,23 +94,7 @@ const styles = StyleSheet.create({
     flex: 1
   },
   itemContainer: {
-    paddingHorizontal: 32,
-    marginBottom: 60
-  },
-  bottomBannerContainer: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 60,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: -2
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5
+    paddingHorizontal: 32
   }
 })
 

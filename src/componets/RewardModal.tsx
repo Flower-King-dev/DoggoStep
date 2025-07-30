@@ -1,4 +1,4 @@
-import { View, Modal, Text, StyleSheet, LayoutChangeEvent, Platform, ActivityIndicator } from "react-native"
+import { View, Modal, Text, StyleSheet, Platform } from "react-native"
 import { BannerAd, TestIds } from "react-native-google-mobile-ads"
 import { useEffect, useState } from "react"
 import { getTrackingPermissionsAsync } from "expo-tracking-transparency"
@@ -19,14 +19,7 @@ const adUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
 const RewardModal = (props: Props): React.JSX.Element => {
   const { showModal, setShowModal, point, date } = props
   const [trackingStatus, setTrackingStatus] = useState<{status: string}>({ status: 'unavailable' })
-  const [adSize, setAdSize] =
-    useState<{width: number, height: number}>({width: 320, height: 100})
-  const [adReady, setAdReady] = useState(false)
 
-  const onAdContainerLayout = (e: LayoutChangeEvent) => {
-    const { width, height } = e.nativeEvent.layout
-    setAdSize({ width, height })
-  }
   useEffect(() => {
     const fetchTrackingStatus = async () => {
       const status = await getTrackingPermissionsAsync()
@@ -34,10 +27,6 @@ const RewardModal = (props: Props): React.JSX.Element => {
     }
     fetchTrackingStatus()
   }, [])
-  // showModalが開くたびにadReadyをリセット
-  useEffect(() => {
-    if (showModal) setAdReady(false)
-  }, [showModal])
   return (
     <Modal
       visible={showModal}
@@ -47,58 +36,35 @@ const RewardModal = (props: Props): React.JSX.Element => {
     >
       <View style={styles.modalContainer}>
         <View style={styles.modalInner}>
-          {!adReady ? (
-            <>
-              <ActivityIndicator size="large" />
-            </>
-          ) : (
-            <>
-              <View style={styles.textContainer}>
-                <Text style={styles.text} allowFontScaling={false}>
-                  {date ? `${date}の歩数${'\n'}${point}ポイントGET!` : `${point}ポイントGET!`}
-                </Text>
-              </View>
-              <View style={styles.adContainer} onLayout={onAdContainerLayout}>
-                <BannerAd
-                  unitId={adUnitId}
-                  size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
-                  requestOptions={{
-                    requestNonPersonalizedAdsOnly: trackingStatus.status !== 'granted'
-                  }}
-                  onAdLoaded={() => setAdReady(true)}
-                />
-              </View>
-              <View>
-                <CommonButton
-                  label='close'
-                  style={{
-                    width: 104,
-                    height: 40,
-                    borderRadius: 24,
-                    borderColor: '#999',
-                    borderWidth: 1,
-                    backgroundColor: '#fff'
-                  }}
-                  textStyle={{ color: '#555', fontSize: 16 }}
-                  onPress={() => setShowModal(false)}
-                />
-              </View>
-            </>
-          )}
-          {/* BannerAdは常にマウントしておくことでonAdLoadedが発火 */}
-          {!adReady && (
-            <View style={{height: 0, width: 0, overflow: 'hidden'}}>
-              <BannerAd
-                unitId={adUnitId}
-                size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
-                requestOptions={{
-                  requestNonPersonalizedAdsOnly: trackingStatus.status !== 'granted'
-                }}
-                onAdLoaded={() => setAdReady(true)}
-              />
-            </View>
-          )}
-
+          <View style={styles.textContainer}>
+            <Text style={styles.text} allowFontScaling={false}>
+              {date ? `${date}の歩数${'\n'}${point}ポイントGET!` : `${point}ポイントGET!`}
+            </Text>
+          </View>
+          <View style={styles.adContainer}>
+            {/* <BannerAd
+              unitId={adUnitId}
+              size='MEDIUM_RECTANGLE'
+              requestOptions={{
+                requestNonPersonalizedAdsOnly: trackingStatus.status !== 'granted'
+              }}
+            /> */}
+          </View>
+          <View>
+            <CommonButton
+              label='close'
+              style={{
+                width: 104,
+                height: 40,
+                borderRadius: 24,
+                borderColor: '#999',
+                borderWidth: 1,
+                backgroundColor: '#fff'
+              }}
+              textStyle={{ color: '#555', fontSize: 16 }}
+              onPress={() => setShowModal(false)}
+            />
+          </View>
         </View>
       </View>
     </Modal>
@@ -142,7 +108,8 @@ const styles = StyleSheet.create({
     height: 216,
     justifyContent: 'center',
     alignItems: 'center',
-    marginVertical: 32
+    marginTop: 32,
+    marginBottom: 40
   }
 })
 

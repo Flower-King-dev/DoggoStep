@@ -1,31 +1,22 @@
 import {
   View, Text, TouchableOpacity,
   Image, StyleSheet, Alert,
-  LayoutChangeEvent,
-  Modal,
-  Platform
+  Modal, Platform
 } from 'react-native'
 import { router, useFocusEffect } from 'expo-router'
 import { signOut } from 'firebase/auth'
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Feather } from '@expo/vector-icons'
 import { getFunctions, httpsCallable } from "firebase/functions"
 import { getApp } from "firebase/app"
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { getTrackingPermissionsAsync } from 'expo-tracking-transparency'
 
 import { auth, db } from '../../config'
 import Header from '../../componets/Header'
 import profileDefault from '../../../assets/profile-default.png'
 import CommonButton from '../../componets/CommonButton'
 import { type UserData } from '../../types/userData'
-import { BannerAd, TestIds } from 'react-native-google-mobile-ads'
-
-
-const adBannerUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
-  ? 'ca-app-pub-3277177834083128/1598695079' // iOSのバナー広告ユニットID
-  : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
 
 const functions = getFunctions(getApp())
 const deleteUserWithSubcollections = httpsCallable(functions, "deleteUserWithSubcollections")
@@ -119,9 +110,6 @@ const Setting = (): React.JSX.Element => {
   const insets = useSafeAreaInsets()
   const [deleting, setDeleting] = useState(false)
   const [showEmailModal, setShowEmailModal] = useState<boolean>(false)
-  const [trackingStatus, setTrackingStatus] = useState<{status: string}>({ status: 'unavailable' })
-  const [adSize, setAdSize] =
-    useState<{width: number, height: number}>({width: 320, height: 100})
   const [userData, setUserData] = useState<UserData>({
     birthday: null,
     breed: '',
@@ -146,10 +134,6 @@ const Setting = (): React.JSX.Element => {
     address: '',
     postalCode: ''
   })
-  const onAdContainerLayout = (e: LayoutChangeEvent) => {
-    const { width, height } = e.nativeEvent.layout
-    setAdSize({ width, height })
-  }
   useFocusEffect(
     useCallback(() => {
       let isActive = true
@@ -168,13 +152,6 @@ const Setting = (): React.JSX.Element => {
       }
     }, [])
   )
-  useEffect(() => {
-    const fetchTrackingStatus = async () => {
-      const status = await getTrackingPermissionsAsync()
-      setTrackingStatus(status)
-    }
-    fetchTrackingStatus()
-  }, [])
   return (
     <View style={[
       styles.container,
@@ -305,16 +282,6 @@ const Setting = (): React.JSX.Element => {
 
       </View>
 
-      <View style={styles.bottomBannerContainer} onLayout={onAdContainerLayout}>
-        <BannerAd
-          unitId={adBannerUnitId}
-          size={`${Math.round(adSize.width)}x${Math.round(adSize.height)}`}
-          requestOptions={{
-            requestNonPersonalizedAdsOnly: trackingStatus.status !== 'granted'
-          }}
-        />
-      </View>
-
     </View>
   )
 }
@@ -377,21 +344,6 @@ const styles = StyleSheet.create({
   bottomContainer: {
     paddingVertical: 16,
     alignItems: 'center'
-  },
-  bottomBannerContainer: {
-    position: 'absolute',
-    bottom: 24,
-    left: 40,
-    right: 40,
-    height: 192,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: -2
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5
   },
   emailModalContainer: {
     flex: 1,

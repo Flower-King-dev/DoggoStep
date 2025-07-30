@@ -42,13 +42,13 @@ const RewardModal = (props: Props): React.JSX.Element => {
             </Text>
           </View>
           <View style={styles.adContainer}>
-            {/* <BannerAd
+            <BannerAd
               unitId={adUnitId}
               size='MEDIUM_RECTANGLE'
               requestOptions={{
                 requestNonPersonalizedAdsOnly: trackingStatus.status !== 'granted'
               }}
-            /> */}
+            />
           </View>
           <View>
             <CommonButton

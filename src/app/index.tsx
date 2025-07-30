@@ -53,6 +53,10 @@ const Index = (): React.JSX.Element => {
                     : 'https://play.google.com/store/apps/details?id=com.smartsiteworks.doggostep'
                   Linking.openURL(url)
                 }
+              },
+              {
+                text: '後で',
+                style: 'cancel'
               }
             ],
             { cancelable: false }

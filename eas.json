@@ -2,22 +2,60 @@
   "build": {
     "production": {
       "env": {
+        "NODE_ENV": "production",
         "EXPO_PUBLIC_FB_API_KEY": "AIzaSyDNlRVKfLUKIaf10imKOc9nr274FjRMs78",
         "EXPO_PUBLIC_FB_AUTH_DOMAIN": "doggostep.firebaseapp.com",
         "EXPO_PUBLIC_FB_PROJECT_ID": "doggostep",
         "EXPO_PUBLIC_FB_STORAGE_BUCKET": "doggostep.firebasestorage.app",
         "EXPO_PUBLIC_FB_MESSAGING_SENDER_ID": "647167921031",
         "EXPO_PUBLIC_FB_APP_ID": "1:647167921031:web:c3aa5ef4773724feb3e122"
+      },
+      "ios": {
+        "simulator": false,
+        "buildConfiguration": "Release"
+      },
+      "android": {
+        "buildType": "app-bundle"
       }
     },
     "preview": {
       "extends": "production",
       "distribution": "internal",
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "ios": {
+        "simulator": true,
+        "buildConfiguration": "Debug"
+      },
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "NODE_ENV": "development"
+      },
       "ios": {
         "simulator": true
       },
       "android": {
         "buildType": "apk"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appleId": "your_apple_id@example.com",
+        "ascAppId": "6747307229",
+        "appleTeamId": "YOUR_TEAM_ID"
+      },
+      "android": {
+        "serviceAccountKeyPath": "./path/to/service-account-key.json",
+        "track": "production"
       }
     }
   }

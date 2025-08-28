@@ -14,8 +14,15 @@
       "backgroundColor": "#ffffff"
     },
     "react-native-google-mobile-ads": {
+      "android_app_id": "ca-app-pub-3277177834083128~6781051212",
       "ios_app_id": "ca-app-pub-3277177834083128~7533867861",
-      "android_app_id": "ca-app-pub-3277177834083128~6781051212"
+      "delay_app_measurement_init": true,
+      "delay_request_attribution": true
+    },
+    "react-native-unity-ads": {
+      "ios_game_id": "4374881",
+      "android_game_id": "4374880",
+      "test_mode": true
     },
     "ios": {
       "supportsTablet": false,
@@ -70,7 +77,16 @@
       "router": {},
       "eas": {
         "projectId": "fed5d65a-6a8e-4c15-9187-aea9843253a0"
-      }
+      },
+      "EXPO_PUBLIC_FB_API_KEY": "AIzaSyDNlRVKfLUKIaf10imKOc9nr274FjRMs78",
+      "EXPO_PUBLIC_FB_AUTH_DOMAIN": "doggostep.firebaseapp.com",
+      "EXPO_PUBLIC_FB_PROJECT_ID": "doggostep",
+      "EXPO_PUBLIC_FB_STORAGE_BUCKET": "doggostep.firebasestorage.app",
+      "EXPO_PUBLIC_FB_MESSAGING_SENDER_ID": "647167921031",
+      "EXPO_PUBLIC_FB_APP_ID": "1:647167921031:web:c3aa5ef4773724feb3e122",
+      "unity_game_id_ios": "4374881",
+      "unity_game_id_android": "4374880",
+      "unity_test_mode": "true"
     },
     "owner": "hiroshi-smartsiteworks"
   }

@@ -2,13 +2,19 @@ import { Alert, Linking, Platform } from "react-native"
 import { Redirect, router } from "expo-router"
 import { onAuthStateChanged } from "firebase/auth"
 import { useEffect } from "react"
-import MobileAds from "react-native-google-mobile-ads"
+// MobileAds is imported dynamically below to avoid crashing in Expo Go where the
+// native module isn't available.
 import * as Application from 'expo-application'
 import { doc, getDoc } from "firebase/firestore"
 
 import { auth, db } from "../config"
 
 const Index = (): React.JSX.Element => {
+  // 🧪 UNITY ADS TESTING MODE
+  // Set this to true to skip login and test Unity Ads directly
+  const UNITY_ADS_TESTING_MODE = true  // Change to false to return to normal app flow
+  const USE_DEBUG_ROUTES = false  // Set to true to use route debugging page
+  
   useEffect(() => {
     onAuthStateChanged(auth, (user) => {
       if (user !== null) {
@@ -17,14 +23,24 @@ const Index = (): React.JSX.Element => {
     })
   }, [])
   useEffect(() => {
-    MobileAds().initialize()
-      .then(() => {
-        console.log("Mobile Ads initialized successfully"
-        )
-      })
-      .catch((error) => {
-        console.error("Failed to initialize Mobile Ads:", error)
-      })
+    ;(async () => {
+      try {
+        // Initialize Ad Network Manager first
+        const { default: AdNetworkManager } = await import('../services/AdNetworkManager')
+        const adManager = AdNetworkManager.getInstance()
+        await adManager.initialize()
+        console.log('Ad Network Manager initialized successfully')
+        
+        // Legacy Mobile Ads initialization (keeping for backward compatibility)
+        const MobileAdsModule = (await import('react-native-google-mobile-ads')).default
+        await MobileAdsModule().initialize()
+        console.log('Mobile Ads initialized successfully')
+      } catch (error) {
+        // If the native module isn't available (Expo Go), dynamic import will
+        // fail or initialization will throw — swallow and log a warning instead
+        console.warn('Mobile Ads not available (skipping initialization):', error)
+      }
+    })()
   }, [])
 
   // アプリのバージョンチェック
@@ -71,7 +87,21 @@ const Index = (): React.JSX.Element => {
   }, [])
 
 
+  // TEMPORARY BYPASS FOR TESTING UNITY ADS
+  // Comment out this line and uncomment the testing redirect below when you want to test Unity Ads
+  
+  // Check if we're in Unity Ads testing mode
+  if (UNITY_ADS_TESTING_MODE) {
+    if (USE_DEBUG_ROUTES) {
+      return <Redirect href="debug-routes" />
+    }
+    return <Redirect href="bypass-test" />
+  }
+  
   return <Redirect href="auth/login" />
+  
+  // UNITY ADS TESTING - Uncomment this line to skip login and test Unity Ads directly:
+  // return <Redirect href="bypass-test" />
 }
 
 export default Index

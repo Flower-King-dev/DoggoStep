@@ -9,7 +9,6 @@ import {
   increment, collection, addDoc,
   Timestamp
 } from "firebase/firestore"
-import { RewardedAd, RewardedAdEventType, TestIds } from "react-native-google-mobile-ads"
 import { getTrackingPermissionsAsync } from "expo-tracking-transparency"
 
 import { db, auth } from "../../config"
@@ -18,14 +17,9 @@ import RewardItem from "../../componets/RewardItem"
 import InviteItem from "../../componets/InviteItem"
 import { type UserData } from "../../types/userData"
 import RewardModal from "../../componets/RewardModal"
-
-const adRewardedUnitId = __DEV__ ? TestIds.REWARDED :
-  Platform.OS === 'ios'
-  ? 'ca-app-pub-3277177834083128/7970314699' // iOSの実際の広告ユニットID
-  : 'ca-app-pub-3277177834083128/6552872384' // Androidの実際の広告ユニットID
+import { useUniversalRewardedAd } from "../../hooks/useUniversalRewardedAd"
 
 const Reward = (): React.JSX.Element => {
-  const [isAdLoaded, setIsAdLoaded] = useState(false)
   const [showModal, setShowModal] = useState(false)
   const [point, setPoint] = useState(0)
   const [trackingStatus, setTrackingStatus] = useState<{status: string}>({ status: 'unavailable' })
@@ -54,28 +48,18 @@ const Reward = (): React.JSX.Element => {
     postalCode: ''
   })
 
-  // RewardedAdインスタンスをuseRefで管理
-  const rewardedRef = useRef<RewardedAd | null>(null)
-
   const purposeRef = useRef<string>('')
 
-  // RewardedAdの生成とロード
-  const createAndLoadAd = () => {
-    // 既存のイベントリスナーは自動でクリーンアップされる
-    const rewarded = RewardedAd.createForAdRequest(adRewardedUnitId, {
-      requestNonPersonalizedAdsOnly: trackingStatus.status !== 'granted',
-      keywords: ['dog', 'walking', 'health']
-    })
-    rewarded.addAdEventListener(RewardedAdEventType.LOADED, () => {
-      setIsAdLoaded(true)
-    })
-    rewarded.addAdEventListener(RewardedAdEventType.EARNED_REWARD, (reward) => {
+  // Use the universal rewarded ad hook
+  const { isLoaded: isAdLoaded, showAd, currentNetwork } = useUniversalRewardedAd({
+    onEarnedReward: (reward) => {
       if (auth.currentUser) {
         const userRef = doc(db, "users", auth.currentUser.uid)
         const pointRef = collection(db, `users/${auth.currentUser.uid}/pointLog`)
-        const rewardAmount = reward.amount || 0
+        const rewardAmount = reward.amount || 1
         const rewardType = reward.type || 'unknown'
-        console.log(`Rewarded ad earned: ${rewardAmount} ${rewardType}`)
+        console.log(`Rewarded ad earned: ${rewardAmount} ${rewardType} from ${currentNetwork}`)
+        
         let desc = '広告視聴報酬'
         if (purposeRef.current === 'login') {
           desc = 'ログインボーナス'
@@ -104,10 +88,12 @@ const Reward = (): React.JSX.Element => {
         setPoint(rewardAmount)
         setShowModal(true)
       }
-    })
-    rewarded.load()
-    rewardedRef.current = rewarded
-  }
+    },
+    onFailedToLoad: (error) => {
+      console.error('Failed to load rewarded ad:', error)
+      Alert.alert('広告の読み込みに失敗しました', 'しばらく時間をおいてから再度お試しください。')
+    }
+  })
 
   useEffect(() => {
     const fetchTrackingStatus = async () => {
@@ -129,22 +115,18 @@ const Reward = (): React.JSX.Element => {
     return unsubscribe
   }, [])
 
-  useEffect(() => {
-    createAndLoadAd()
-    return () => {
-      rewardedRef.current = null
-    }
-  }, [])
-
   // 各ボタンのハンドラ
   const handleLoginBonusPress = async () => {
-    if (isAdLoaded && rewardedRef.current) {
-      setIsAdLoaded(false)
+    if (isAdLoaded) {
       purposeRef.current = 'login'
-      await rewardedRef.current.show()
-      createAndLoadAd() // 新しいインスタンスで再ロード
+      try {
+        await showAd()
+      } catch (error) {
+        console.error('Failed to show login bonus ad:', error)
+        Alert.alert('広告の表示に失敗しました。')
+      }
     } else {
-      Alert.alert('広告の読込中です。')
+      Alert.alert('広告の読込中です。', `現在のネットワーク: ${currentNetwork}`)
     }
   }
 
@@ -170,24 +152,30 @@ const Reward = (): React.JSX.Element => {
   }
 
   const handleDailyRewardPress = async () => {
-    if (isAdLoaded && rewardedRef.current) {
-      setIsAdLoaded(false)
+    if (isAdLoaded) {
       purposeRef.current = 'daily'
-      await rewardedRef.current.show()
-      createAndLoadAd()
+      try {
+        await showAd()
+      } catch (error) {
+        console.error('Failed to show daily reward ad:', error)
+        Alert.alert('広告の表示に失敗しました。')
+      }
     } else {
-      Alert.alert('広告の読込中です。')
+      Alert.alert('広告の読込中です。', `現在のネットワーク: ${currentNetwork}`)
     }
   }
 
   const handleStepRewardPress = async () => {
-    if (isAdLoaded && rewardedRef.current) {
-      setIsAdLoaded(false)
+    if (isAdLoaded) {
       purposeRef.current = 'step'
-      await rewardedRef.current.show()
-      createAndLoadAd()
+      try {
+        await showAd()
+      } catch (error) {
+        console.error('Failed to show step reward ad:', error)
+        Alert.alert('広告の表示に失敗しました。')
+      }
     } else {
-      Alert.alert('広告の読込中です。')
+      Alert.alert('広告の読込中です。', `現在のネットワーク: ${currentNetwork}`)
     }
   }
 

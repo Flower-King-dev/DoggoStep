@@ -26,5 +26,7 @@
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
 	<string>1:647167921031:ios:2283fb8a58e75589b3e122</string>
+	<key>ADMOB_APP_ID</key>
+	<string>ca-app-pub-3277177834083128~7533867861</string>
 </dict>
 </plist>

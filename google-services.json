@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "647167921031",
+    "project_id": "doggostep",
+    "storage_bucket": "doggostep.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:647167921031:android:849bdcc13bebaf0cb3e122",
+        "android_client_info": {
+          "package_name": "com.smartsiteworks.doggostep"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDGrUoAXMVKP9HjVdlKDwzyMRSdw45On-I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

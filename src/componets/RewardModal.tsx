@@ -1,9 +1,9 @@
 import { View, Modal, Text, StyleSheet, Platform } from "react-native"
-import { BannerAd, TestIds } from "react-native-google-mobile-ads"
 import { useEffect, useState } from "react"
 import { getTrackingPermissionsAsync } from "expo-tracking-transparency"
 
 import CommonButton from './CommonButton'
+import UniversalBannerAd from '../components/UniversalBannerAd'
 
 interface Props {
   showModal: boolean
@@ -12,21 +12,8 @@ interface Props {
   date?: string
 }
 
-const adUnitId = __DEV__ ? TestIds.BANNER : Platform.OS === 'ios'
-  ? 'ca-app-pub-3277177834083128/1598695079' // iOSのバナー広告ユニットID
-  : 'ca-app-pub-3277177834083128/6341969456' // Androidのバナー広告ユニットID
-
 const RewardModal = (props: Props): React.JSX.Element => {
   const { showModal, setShowModal, point, date } = props
-  const [trackingStatus, setTrackingStatus] = useState<{status: string}>({ status: 'unavailable' })
-
-  useEffect(() => {
-    const fetchTrackingStatus = async () => {
-      const status = await getTrackingPermissionsAsync()
-      setTrackingStatus(status)
-    }
-    fetchTrackingStatus()
-  }, [])
   return (
     <Modal
       visible={showModal}
@@ -42,12 +29,10 @@ const RewardModal = (props: Props): React.JSX.Element => {
             </Text>
           </View>
           <View style={styles.adContainer}>
-            <BannerAd
-              unitId={adUnitId}
+            <UniversalBannerAd 
               size='MEDIUM_RECTANGLE'
-              requestOptions={{
-                requestNonPersonalizedAdsOnly: trackingStatus.status !== 'granted'
-              }}
+              onAdLoaded={() => console.log('Banner ad loaded')}
+              onAdFailedToLoad={(error) => console.error('Banner ad failed to load:', error)}
             />
           </View>
           <View>

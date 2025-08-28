@@ -241,6 +241,28 @@ const Setting = (): React.JSX.Element => {
         </View>
 
         <View style={styles.bottomContainer}>
+          {/* Admin Controls - Only show in development */}
+          {__DEV__ && (
+            <CommonButton
+              label='広告ネットワーク管理 (DEV)'
+              style={{
+                backgroundColor: '#007AFF',
+                marginBottom: 16,
+                shadowColor: '#000',
+                shadowOpacity: 0.25,
+                shadowOffset: {
+                  width: 4,
+                  height: 4
+                },
+                shadowRadius: 8,
+                elevation: 4,
+                opacity: deleting ? 0.5 : 1
+              }}
+              textStyle={{ color: '#fff' }}
+              onPress={() => router.push('/detail/adminAdControl')}
+              disabled={deleting}
+            />
+          )}
           <CommonButton
             label='ログアウト'
             style={{
